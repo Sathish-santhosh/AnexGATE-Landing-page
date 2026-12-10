@@ -689,3 +689,21 @@ textarea:focus-visible,
 ::-webkit-scrollbar-thumb:hover {
   background: #1D4ED8;
 }
+
+/* Hero logo "breathing" zoom in / out — runs from first paint (pure CSS, before JS hydrates)
+   until the Gravity Lens WebGL effect has drawn its first frame; HeroSection then removes it. */
+@keyframes heroLogoBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-logo-breathe {
+    animation: heroLogoBreathe 1.4s ease-in-out infinite;
+    will-change: transform;
+  }
+}
