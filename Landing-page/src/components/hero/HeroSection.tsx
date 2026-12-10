@@ -8,13 +8,13 @@ import { ShieldCheck, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react
 const HERO_SLIDES = [
   {
     src: '/Hero/hero-1.jpeg',
-    alt: 'AnexGATE highway EV charging infrastructure background',
-    objectPosition: 'object-[70%_65%] sm:object-[66%_62%] lg:object-[center_64%]',
+    alt: 'AnexGATE highway EV charging infrastructure with solar canopies',
+    objectPosition: 'object-[center_62%]',
   },
   {
     src: '/Hero/hero-2.jpeg',
-    alt: 'AnexGATE enterprise data center server racks background',
-    objectPosition: 'object-[68%_45%] sm:object-[60%_45%] lg:object-[center_46%]',
+    alt: 'AnexGATE enterprise data center corridor with illuminated server racks',
+    objectPosition: 'object-[center_45%]',
   },
 ];
 
@@ -66,60 +66,22 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#F5F9FF] min-h-[560px] sm:min-h-[620px] lg:min-h-[min(82vh,820px)] pt-14 pb-20 sm:py-20 lg:py-24 flex items-center"
+      className="relative overflow-hidden bg-[#F4F8FD] gradient-hero-glow lg:min-h-[min(82vh,760px)] flex flex-col lg:flex-row lg:items-center"
     >
-      {/* Background 2-image responsive horizontal slider */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden select-none" aria-hidden="true">
-        <div
-          className="flex h-full w-full transition-transform duration-1000 ease-in-out"
-          style={{ transform: `translateX(-${activeSlide * 100}%)` }}
-        >
-          {HERO_SLIDES.map((slide) => (
-            <div key={slide.src} className="w-full min-w-full h-full flex-shrink-0 relative">
-              <img
-                src={slide.src}
-                alt={slide.alt}
-                className={`absolute inset-0 w-full h-full object-cover ${slide.objectPosition} opacity-95`}
-              />
-            </div>
-          ))}
-        </div>
+      {/* Subtle Light Blueprint Grid */}
+      <div className="pointer-events-none absolute inset-0 cyber-grid opacity-70" aria-hidden="true" />
 
-        {/* Responsive light scrim: full soft wash on mobile, directional left-to-right scrim on md+ */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#F5F9FF]/92 via-[#F5F9FF]/75 to-[#F5F9FF]/45 md:bg-gradient-to-r md:from-[#F5F9FF]/92 md:via-[#F5F9FF]/65 md:via-45% md:to-transparent" />
-        <div className="hidden md:block absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F5F9FF]/45 to-transparent" />
-      </div>
-
-      {/* Side Navigation Arrows (sm+ so mobile text keeps full horizontal width) */}
-      <button
-        type="button"
-        onClick={prevSlide}
-        aria-label="Previous slide"
-        className="hidden sm:flex items-center justify-center absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full text-slate-700 hover:text-slate-950 bg-white/75 hover:bg-white/95 backdrop-blur-md shadow-sm transition-all"
-      >
-        <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-      </button>
-
-      <button
-        type="button"
-        onClick={nextSlide}
-        aria-label="Next slide"
-        className="hidden sm:flex items-center justify-center absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full text-slate-700 hover:text-slate-950 bg-white/75 hover:bg-white/95 backdrop-blur-md shadow-sm transition-all"
-      >
-        <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-      </button>
-
-      {/* Main Left-Aligned Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-16 lg:px-20">
-        <div className="max-w-[680px] text-left flex flex-col items-start space-y-5 sm:space-y-6">
+      {/* Main Left-Aligned Hero Content (Clean Light-Theme Contrast on All Viewports) */}
+      <div className="relative z-20 max-w-7xl mx-auto w-full px-5 sm:px-10 lg:px-16 pt-12 pb-6 sm:pt-16 sm:pb-8 lg:py-20">
+        <div className="max-w-[580px] xl:max-w-[620px] text-left flex flex-col items-start space-y-5 sm:space-y-6">
           {/* Eyebrow Badge */}
-          <div className="hero-fade-item inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/90 shadow-sm text-[11px] sm:text-xs font-mono font-medium text-slate-700">
+          <div className="hero-fade-item inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-sky-200/80 shadow-sm text-[11px] sm:text-xs font-mono font-semibold text-[#1E3A8A]">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
             <span>MADE-IN-INDIA CYBERSECURITY &amp; SD-WAN • EST. 2004</span>
           </div>
 
           {/* 2-Line Headline */}
-          <h1 className="text-3xl sm:text-5xl xl:text-[56px] font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+          <h1 className="text-3xl sm:text-5xl lg:text-[44px] xl:text-[54px] font-extrabold tracking-tight text-slate-900 leading-[1.12]">
             <span className="hero-mask-line block sm:whitespace-nowrap pb-1">
               Understanding networks,
             </span>
@@ -138,14 +100,14 @@ export default function HeroSection() {
           <div className="hero-fade-item flex flex-wrap items-center justify-start gap-3 sm:gap-3.5 pt-1">
             <Link
               href="/solutions"
-              className="px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl bg-gradient-to-r from-[#1E3A8A] via-[#1E40AF] to-[#6D28D9] text-white font-bold text-sm sm:text-base inline-flex items-center gap-2 hover:brightness-105 transition-all shadow-[0_10px_28px_-6px_rgba(37,99,235,0.35),inset_0_1px_0_rgba(255,255,255,0.35)]"
+              className="px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#7C3AED] text-white font-bold text-sm sm:text-base inline-flex items-center gap-2 hover:brightness-105 transition-all glossy-btn-primary"
             >
               <span>Explore Solutions</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/about"
-              className="px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl bg-white/85 backdrop-blur-md border border-slate-200 hover:bg-white text-slate-800 font-semibold text-sm sm:text-base inline-flex items-center gap-2 hover:border-[#1D4ED8]/50 transition-all shadow-sm"
+              className="px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200 hover:bg-white text-slate-800 font-semibold text-sm sm:text-base inline-flex items-center gap-2 hover:border-[#1D4ED8]/50 transition-all shadow-sm"
             >
               <ShieldCheck className="w-4 h-4 text-[#1E3A8A]" />
               <span>Our Story</span>
@@ -154,41 +116,90 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom Controls: compact mobile arrows + dots */}
-      <div className="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
-        <button
-          type="button"
-          onClick={prevSlide}
-          aria-label="Previous slide"
-          className="sm:hidden p-1.5 rounded-full text-slate-700 bg-white/80 backdrop-blur-md shadow-sm"
+      {/* Responsive Background Slider: full-width visual strip on mobile/tablet, blended right-backdrop on lg+ */}
+      <div className="relative w-full h-[300px] sm:h-[400px] md:h-[440px] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[58%] xl:w-[56%] lg:h-full overflow-hidden select-none z-10">
+        <div
+          className="flex h-full w-full transition-transform duration-1000 ease-in-out"
+          style={{ transform: `translateX(-${activeSlide * 100}%)` }}
         >
-          <ChevronLeft className="w-4 h-4" />
-        </button>
-
-        <div className="flex items-center gap-2">
-          {HERO_SLIDES.map((slide, index) => (
-            <button
-              key={slide.src}
-              type="button"
-              aria-label={`Show slide ${index + 1}`}
-              onClick={() => setActiveSlide(index)}
-              className={`h-2 rounded-full transition-all duration-300 shadow-sm ${
-                index === activeSlide
-                  ? 'w-7 bg-[#1E3A8A]'
-                  : 'w-2 bg-white/80 hover:bg-white'
-              }`}
-            />
+          {HERO_SLIDES.map((slide) => (
+            <div key={slide.src} className="w-full min-w-full h-full flex-shrink-0 relative">
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                className={`absolute inset-0 w-full h-full object-cover ${slide.objectPosition}`}
+              />
+            </div>
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={nextSlide}
-          aria-label="Next slide"
-          className="sm:hidden p-1.5 rounded-full text-slate-700 bg-white/80 backdrop-blur-md shadow-sm"
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
+        {/* Light-Theme Feather Scrims: blend image edges cleanly into #F4F8FD without obscuring the photo */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-16 lg:hidden"
+          style={{
+            background: 'linear-gradient(to bottom, #F4F8FD 0%, rgba(244,248,253,0.65) 45%, transparent 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16"
+          style={{
+            background: 'linear-gradient(to top, rgba(244,248,253,0.9) 0%, rgba(244,248,253,0.35) 55%, transparent 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-[62%]"
+          style={{
+            background:
+              'linear-gradient(to right, #F4F8FD 0%, #F4F8FD 18%, rgba(244,248,253,0.86) 38%, rgba(244,248,253,0.32) 66%, transparent 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute inset-x-0 top-0 h-16"
+          style={{
+            background: 'linear-gradient(to bottom, rgba(244,248,253,0.75) 0%, transparent 100%)',
+          }}
+        />
+
+        {/* Unified Slide Controls (prevents overlapping text at any viewport width) */}
+        <div className="absolute bottom-4 sm:bottom-6 left-1/2 lg:left-[60%] -translate-x-1/2 z-20 flex items-center gap-2.5 px-2.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/80 shadow-md">
+          <button
+            type="button"
+            onClick={prevSlide}
+            aria-label="Previous slide"
+            className="p-1 rounded-full text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          <div className="flex items-center gap-2 px-1">
+            {HERO_SLIDES.map((slide, index) => (
+              <button
+                key={slide.src}
+                type="button"
+                aria-label={`Show slide ${index + 1}`}
+                onClick={() => setActiveSlide(index)}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  index === activeSlide
+                    ? 'w-7 bg-[#1D4ED8]'
+                    : 'w-2 bg-slate-300 hover:bg-slate-400'
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={nextSlide}
+            aria-label="Next slide"
+            className="p-1 rounded-full text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </section>
   );

@@ -5,9 +5,17 @@ import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ArrowRight, ShieldCheck, Router, Cpu, Activity } from 'lucide-react';
 
-const HERO_IMAGES = [
-  '/Hero/hero-1.jpeg',
-  '/Hero/hero-2.jpeg',
+const HERO_SLIDES = [
+  {
+    src: '/Hero/hero-1.jpeg',
+    alt: 'AnexGATE highway EV charging infrastructure with solar canopies',
+    objectPosition: 'object-[center_62%]',
+  },
+  {
+    src: '/Hero/hero-2.jpeg',
+    alt: 'AnexGATE enterprise data center corridor with illuminated server racks',
+    objectPosition: 'object-[center_45%]',
+  },
 ];
 
 export default function Hero() {
@@ -16,7 +24,7 @@ export default function Hero() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveImage((prev) => (prev + 1) % HERO_IMAGES.length);
+      setActiveImage((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5000);
     return () => clearInterval(interval);
   }, []);
@@ -32,6 +40,7 @@ export default function Hero() {
         duration: 0.8,
         stagger: 0.12,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
       });
     }, heroRef);
 
@@ -41,89 +50,98 @@ export default function Hero() {
   return (
     <section
       ref={heroRef}
-      className="relative overflow-hidden bg-[#05070B] border-b border-white/10 min-h-[620px] flex items-center"
+      className="relative overflow-hidden bg-[#F4F8FD] gradient-hero-glow border-b border-slate-200/80 lg:min-h-[640px] flex flex-col lg:flex-row lg:items-center"
     >
-      {/* Background 4-image crossfade */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        {HERO_IMAGES.map((src, index) => (
-          <img
-            key={src}
-            src={src}
-            alt=""
-            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
-              index === activeImage ? 'opacity-35' : 'opacity-0'
-            }`}
-          />
-        ))}
-        {/* Dark gradient scrim for left-side text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#05070B] via-[#05070B]/85 to-[#05070B]/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#05070B] via-transparent to-[#05070B]/60" />
-      </div>
+      <div className="pointer-events-none absolute inset-0 cyber-grid opacity-70" aria-hidden="true" />
 
-      {/* Atmospheric multi-colour gradient glows */}
-      <div
-        className="pointer-events-none absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-[#1D4ED8]/20 blur-[140px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute top-1/3 right-0 w-[460px] h-[460px] rounded-full bg-[#6A0DFF]/20 blur-[140px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-24 left-1/3 w-[380px] h-[380px] rounded-full bg-[#D10000]/15 blur-[140px]"
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-20 md:py-28">
-        {/* Left-aligned Futuristic Command Messaging */}
+      {/* Left-aligned Light-Theme Content */}
+      <div className="relative z-20 w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 pt-14 pb-6 sm:pt-16 sm:pb-8 lg:py-24">
         <div className="max-w-2xl space-y-6 text-left">
-         <h1 className="hero-stagger text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+          <h1 className="hero-stagger text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
             Understanding networks,{' '}
-            <span className="bg-gradient-to-r from-[#1D4ED8] via-[#8B5CF6] to-[#EF4444] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#1E3A8A] via-[#4F46E5] to-[#7C3AED] bg-clip-text text-transparent">
               Engineering security.
             </span>
           </h1>
 
-          <p className="hero-stagger text-lg sm:text-xl text-slate-300 max-w-2xl leading-relaxed">
+          <p className="hero-stagger text-base sm:text-xl text-slate-700 max-w-xl leading-relaxed">
             Built on deep network intelligence and indigenous security engineering—AnexGATE delivers
             unified firewalls, SD-WAN, and zero-trust OT/IT defense for resilient enterprise infrastructure.
           </p>
 
-          <div className="hero-stagger flex flex-wrap items-center gap-4 pt-2">
+          <div className="hero-stagger flex flex-wrap items-center gap-3.5 pt-1">
             <Link
               href="/solutions"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-gradient-to-r from-[#1D4ED8] to-[#6A0DFF] hover:opacity-90 text-white font-semibold text-sm shadow-[0_0_25px_rgba(10,156,255,0.4)] transition-all"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#7C3AED] hover:brightness-105 text-white font-bold text-sm glossy-btn-primary transition-all"
             >
               Explore Our Solutions <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg glass-card hover:bg-white/10 text-white font-semibold text-sm transition-all"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white/95 border border-slate-200 hover:bg-white hover:border-[#1D4ED8]/50 text-slate-800 font-semibold text-sm shadow-sm transition-all"
             >
               Discover AnexGATE
             </Link>
           </div>
 
           {/* Equipment & Telemetry Strip */}
-          <div className="hero-stagger pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-xl glass-card flex items-center gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-[#EF4444] shrink-0" />
-              <span className="text-xs font-medium text-slate-200">USG Firewalls</span>
+          <div className="hero-stagger pt-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="p-3 rounded-xl glossy-surface flex items-center gap-2.5">
+              <ShieldCheck className="w-4 h-4 text-[#E11D48] shrink-0" />
+              <span className="text-xs font-semibold text-slate-800">USG Firewalls</span>
             </div>
-            <div className="p-3 rounded-xl glass-card flex items-center gap-2.5">
+            <div className="p-3 rounded-xl glossy-surface flex items-center gap-2.5">
               <Router className="w-4 h-4 text-[#1D4ED8] shrink-0" />
-              <span className="text-xs font-medium text-slate-200">ACE SD-WAN</span>
+              <span className="text-xs font-semibold text-slate-800">ACE SD-WAN</span>
             </div>
-            <div className="p-3 rounded-xl glass-card flex items-center gap-2.5">
-              <Cpu className="w-4 h-4 text-[#8B5CF6] shrink-0" />
-              <span className="text-xs font-medium text-slate-200">AnexHub ZTP</span>
+            <div className="p-3 rounded-xl glossy-surface flex items-center gap-2.5">
+              <Cpu className="w-4 h-4 text-[#7C3AED] shrink-0" />
+              <span className="text-xs font-semibold text-slate-800">AnexHub ZTP</span>
             </div>
-            <div className="p-3 rounded-xl glass-card flex items-center gap-2.5">
-              <Activity className="w-4 h-4 text-[#10B981] shrink-0" />
-              <span className="text-xs font-medium text-slate-200">AnexConnect</span>
+            <div className="p-3 rounded-xl glossy-surface flex items-center gap-2.5">
+              <Activity className="w-4 h-4 text-[#059669] shrink-0" />
+              <span className="text-xs font-semibold text-slate-800">AnexConnect</span>
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Responsive 2-image crossfade blended cleanly into light background */}
+      <div
+        className="relative w-full h-[300px] sm:h-[400px] md:h-[440px] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%] lg:h-full overflow-hidden pointer-events-none select-none z-10"
+        aria-hidden="true"
+      >
+        {HERO_SLIDES.map((slide, index) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            className={`absolute inset-0 w-full h-full object-cover ${slide.objectPosition} transition-opacity duration-1000 ease-in-out ${
+              index === activeImage ? 'opacity-95' : 'opacity-0'
+            }`}
+          />
+        ))}
+
+        {/* Soft Light-Theme Feather Scrims */}
+        <div
+          className="absolute inset-x-0 top-0 h-16 lg:hidden"
+          style={{
+            background: 'linear-gradient(to bottom, #F4F8FD 0%, rgba(244,248,253,0.65) 45%, transparent 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-16"
+          style={{
+            background: 'linear-gradient(to top, rgba(244,248,253,0.9) 0%, rgba(244,248,253,0.35) 55%, transparent 100%)',
+          }}
+        />
+        <div
+          className="hidden lg:block absolute inset-y-0 left-0 w-1/2"
+          style={{
+            background:
+              'linear-gradient(to right, #F4F8FD 0%, rgba(244,248,253,0.9) 28%, rgba(244,248,253,0.35) 62%, transparent 100%)',
+          }}
+        />
       </div>
     </section>
   );
