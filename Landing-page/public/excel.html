@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/anexgate-icon-hero.png">
+<meta name="color-scheme" content="light">
+<title>AnexGATE · Order &amp; Collection Dashboard</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#0f172a; --ink2:#5b6b82; --grid:#e3e9f2; --axis:#c7d2e0;
+  --hair:rgba(15,23,42,.08); --wash:rgba(37,99,235,.06);
+  --glass:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.78) 100%);
+  --glass-border:rgba(255,255,255,.85);
+  --shadow:0 1px 0 rgba(255,255,255,.95) inset,0 18px 40px -22px rgba(30,64,140,.28),0 3px 10px -4px rgba(30,64,140,.10);
+  --won:#257de0; --pipe:#f47230; --recd:#00b894; --excl:#a3a3a3;
+  --u1:#1757ac; --u2:#338ced; --u3:#84b9f3; --nodate:#c2c2c2;
+  --crit:#dc3c3d; --crit-ink:#b3261e; --crit-bg:rgba(220,60,61,.10);
+  --good:#0aac23; --good-ink:#006c10; --good-bg:rgba(10,172,35,.10);
+  --warn:#fbb315; --warn-ink:#7a5000; --warn-bg:rgba(251,179,21,.18);
+  --info-bg:rgba(37,125,224,.10); --info-ink:#1757ac;
+  --brand1:#1e40af; --brand2:#3b82f6; --brand3:#06b6d4;
+  --surface:#ffffff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif}
+body{min-height:100vh;background:
+  radial-gradient(1100px 620px at 8% -12%,#dbe7ff 0%,rgba(219,231,255,0) 60%),
+  radial-gradient(900px 560px at 100% -5%,#ece6ff 0%,rgba(236,230,255,0) 58%),
+  radial-gradient(1000px 700px at 50% 115%,#d9f7ef 0%,rgba(217,247,239,0) 60%),
+  #f3f6fb;background-attachment:fixed}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--ink2)}
+.small{font-size:12px}
+[hidden]{display:none!important}
+.glass{position:relative;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow);border-radius:18px;backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%)}
+.glass::before{content:"";position:absolute;inset:1px 1px auto 1px;height:46%;border-radius:17px 17px 40% 40%/17px 17px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0));pointer-events:none}
+.glass>*{position:relative}
+button,.btn{font:inherit;font-size:13px;font-weight:550;color:var(--ink);background:linear-gradient(180deg,#ffffff,#eef3fa);border:1px solid rgba(15,23,42,.10);border-radius:10px;padding:7px 14px;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(15,23,42,.06);display:inline-flex;align-items:center;gap:7px;transition:transform .12s,box-shadow .12s}
+button:hover,.btn:hover{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 4px 12px -4px rgba(30,64,140,.25);transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible,.btn:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+.btn.primary{color:#fff;border-color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 52%),linear-gradient(135deg,var(--brand1),var(--brand2));box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 8px 20px -8px rgba(37,99,235,.65)}
+.btn.primary:hover{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 12px 26px -8px rgba(37,99,235,.75)}
+.btn.big{font-size:15px;padding:11px 24px;border-radius:12px}
+.logo{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),linear-gradient(135deg,var(--brand1),var(--brand2) 60%,var(--brand3));box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 12px 26px -10px rgba(37,99,235,.6)}
+.logo.sm{width:40px;height:40px;border-radius:12px}
+.logo svg{width:55%;height:55%}
+
+/* ---------- landing ---------- */
+.landing{min-height:100vh;display:grid;place-items:center;padding:32px 18px;position:relative;overflow:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
+.b1{width:420px;height:420px;background:#93c5fd;top:-120px;left:-80px}
+.b2{width:380px;height:380px;background:#c4b5fd;top:30%;right:-120px}
+.b3{width:460px;height:460px;background:#99f6e4;bottom:-180px;left:25%}
+.land-card{width:min(600px,100%);padding:38px 38px 30px;text-align:center}
+.land-card .logo{margin:0 auto 18px}
+.land-card h1{font-size:26px;line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
+.land-card .lead{color:var(--ink2);margin:0 auto 24px;max-width:440px;font-size:15px}
+.dropzone{display:flex;flex-direction:column;align-items:center;gap:8px;padding:30px 18px 26px;border-radius:18px;border:2px dashed rgba(37,99,235,.35);background:linear-gradient(180deg,rgba(239,246,255,.75),rgba(255,255,255,.55));cursor:pointer;transition:all .15s}
+.dropzone:hover,.dropzone.over{border-color:var(--brand2);border-style:solid;background:linear-gradient(180deg,rgba(219,234,254,.9),rgba(239,246,255,.7));transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(37,99,235,.6)}
+.dz-icon{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#e8f0fe);box-shadow:0 1px 0 #fff inset,0 8px 18px -10px rgba(37,99,235,.55);color:var(--brand2)}
+.dz-title{font-size:16px;font-weight:650;margin-top:4px}
+.dz-sub{font-size:12px;color:var(--ink2)}
+.dz-hint{font-size:12px;color:var(--ink2);margin-top:4px}
+.feat{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 14px}
+.feat span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:550;color:#33415a;padding:5px 11px;border-radius:999px;background:linear-gradient(180deg,#fff,#f1f5fb);border:1px solid rgba(15,23,42,.07);box-shadow:0 1px 0 #fff inset}
+.feat svg{width:14px;height:14px;color:var(--brand2)}
+.privacy{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:var(--ink2);margin:6px 0 0}
+.privacy svg{width:14px;height:14px}
+.busy{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;font-weight:600;color:var(--brand1)}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(37,99,235,.2);border-top-color:var(--brand2);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- app ---------- */
+.wrap{max-width:1440px;margin:0 auto;padding:18px 24px 48px}
+.appbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:14px 18px;margin-bottom:14px}
+.brand{display:flex;gap:14px;align-items:center}
+.brand h1{font-size:19px;margin:0;font-weight:700;letter-spacing:-.015em}
+.src{font-size:12px;color:var(--ink2);margin-top:2px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.banner{border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:13px;display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(255,255,255,.7);box-shadow:0 6px 18px -14px rgba(15,23,42,.35)}
+.banner.ok{background:linear-gradient(180deg,rgba(236,253,243,.95),rgba(220,247,231,.85));color:var(--good-ink)}
+.banner.warn{background:linear-gradient(180deg,rgba(255,250,235,.96),rgba(254,243,205,.88));color:var(--warn-ink)}
+.banner.err{background:linear-gradient(180deg,rgba(254,242,242,.96),rgba(254,226,226,.9));color:var(--crit-ink);text-align:left}
+.banner b{font-weight:650}
+.filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;margin-bottom:14px;position:sticky;top:8px;z-index:5;border-radius:16px}
+.filters .lbl{font-size:12px;color:var(--ink2);margin-right:-6px;font-weight:550}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:12px;background:rgba(15,23,42,.05);box-shadow:inset 0 1px 2px rgba(15,23,42,.08)}
+.seg button{border:0;border-radius:9px;padding:5px 11px;background:transparent;box-shadow:none;font-weight:550}
+.seg button:hover{transform:none;background:rgba(255,255,255,.7);box-shadow:none}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#ffffff,#f3f7fd);box-shadow:0 1px 0 #fff inset,0 2px 6px -2px rgba(15,23,42,.25)}
+.seg button[aria-pressed="false"]{color:var(--ink2)}
+.seg button[aria-pressed="false"] .sw{opacity:.35}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+.swl{display:inline-block;width:14px;height:2px;border-radius:1px;flex:none}
+select,input[type=search]{font:inherit;font-size:13px;color:var(--ink);background:linear-gradient(180deg,#fff,#f6f9fd);border:1px solid rgba(15,23,42,.10);border-radius:10px;padding:6px 11px;box-shadow:inset 0 1px 2px rgba(15,23,42,.05)}
+input[type=search]{width:230px}
+.grid{display:grid;gap:14px}
+.hero-row{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-bottom:14px}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:14px}
+.charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));margin-bottom:14px}
+.tables{grid-template-columns:repeat(auto-fit,minmax(min(100%,640px),1fr));margin-bottom:14px}
+.card{padding:18px 20px;min-width:0}
+.card>header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+.card h2{font-size:15px;margin:0 0 2px;font-weight:650;letter-spacing:-.01em}
+.card .sub{font-size:12px;color:var(--ink2);margin:2px 0 0}
+.vt{display:inline-flex;gap:3px;padding:3px;border-radius:10px;background:rgba(15,23,42,.05);box-shadow:inset 0 1px 2px rgba(15,23,42,.08);flex:none}
+.vt button{border:0;border-radius:7px;padding:3px 10px;font-size:12px;background:transparent;box-shadow:none}
+.vt button:hover{transform:none;box-shadow:none;background:rgba(255,255,255,.7)}
+.vt button[aria-pressed="true"]{background:linear-gradient(180deg,#fff,#f3f7fd);box-shadow:0 1px 0 #fff inset,0 2px 6px -2px rgba(15,23,42,.25)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin:2px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.plot{position:relative;width:100%}
+.plot svg{display:block;overflow:visible}
+.hero .label{font-size:13px;color:var(--ink2);font-weight:600;letter-spacing:.01em;text-transform:uppercase;font-size:11.5px}
+.hero .big{font-size:clamp(36px,5vw,56px);font-weight:750;letter-spacing:-.025em;line-height:1.1;margin:6px 0 4px;background:linear-gradient(90deg,#0b1f5c,#1e40af 45%,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .big.green{background:linear-gradient(90deg,#064e3b,#047857 50%,#059669);-webkit-background-clip:text;background-clip:text}
+.hero .line{font-size:13px;color:var(--ink2)}
+.hero .line b{color:var(--ink);font-weight:650}
+.hero-accent{position:absolute!important;left:0;right:0;top:0;height:4px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--brand1),var(--brand2),var(--brand3))}
+.hero-accent.green{background:linear-gradient(90deg,#047857,#10b981,#5eead4)}
+.segbar{display:flex;gap:3px;height:30px;margin:18px 0 10px;width:100%;padding:3px;border-radius:10px;background:rgba(15,23,42,.05);box-shadow:inset 0 1px 3px rgba(15,23,42,.10)}
+.segbar div{height:100%;border-radius:7px;display:flex;align-items:center;padding:0 9px;font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;min-width:0;cursor:default;background-image:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 58%);box-shadow:0 1px 0 rgba(255,255,255,.35) inset}
+.segbar div:hover{filter:brightness(1.07)}
+.meter{height:14px;border-radius:8px;padding:2px;background:rgba(15,23,42,.06);box-shadow:inset 0 1px 3px rgba(15,23,42,.12);margin:12px 0 8px}
+.meter>div{height:100%;border-radius:6px;min-width:6px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 60%),linear-gradient(90deg,#059669,var(--recd));box-shadow:0 2px 8px -2px rgba(0,184,148,.6)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:7px 14px;font-size:13px;margin-top:14px}
+.kv div:nth-child(even){text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.tile{padding:16px 16px 14px}
+.t-head{display:flex;gap:10px;align-items:center}
+.t-ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:none;background-image:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 58%);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 6px 14px -6px rgba(15,23,42,.45)}
+.t-ico svg{width:18px;height:18px}
+.t-label{font-size:12px;color:var(--ink2);font-weight:600;line-height:1.25}
+.t-val{font-size:27px;font-weight:750;margin:10px 0 0;letter-spacing:-.02em}
+.t-full{font-size:12px;color:var(--ink2)}
+.t-sub{font-size:12px;margin-top:6px;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+.chip.crit{background:var(--crit-bg);color:var(--crit-ink)}
+.chip.good{background:var(--good-bg);color:var(--good-ink)}
+.chip.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.chip.info{background:var(--info-bg);color:var(--info-ink)}
+.chip.muted{background:rgba(15,23,42,.06);color:var(--ink2)}
+.tablewrap{overflow:auto;max-height:440px;border-radius:12px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--hair);vertical-align:top}
+th{position:sticky;top:0;background:linear-gradient(180deg,#f8fafd,#eef3f9);font-weight:650;color:#475569;font-size:12px;white-space:nowrap;z-index:1}
+th:first-child{border-top-left-radius:10px}th:last-child{border-top-right-radius:10px}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--ink)}
+tbody tr:hover td{background:rgba(37,99,235,.045)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nw{white-space:nowrap}
+tfoot td{font-weight:700;border-top:1px solid var(--axis);position:sticky;bottom:0;background:linear-gradient(180deg,#f8fafd,#eef3f9)}
+tr.row-excl td{color:var(--ink2);font-style:italic}
+.empty{padding:28px 10px;text-align:center;color:var(--ink2);font-size:13px}
+svg text{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif}
+svg .grid{stroke:var(--grid);stroke-width:1}
+svg .axis{stroke:var(--axis);stroke-width:1}
+svg .tick{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
+svg .tick.now{fill:var(--ink);font-weight:700}
+svg .vlabel{fill:var(--ink);font-size:11.5px;font-weight:650}
+svg .rlabel{fill:var(--ink);font-size:12px}
+svg .hl{fill:rgba(37,99,235,.07)}
+svg .hit{fill:transparent;cursor:default}
+svg .hit:focus{outline:none}
+svg .xh{stroke:#94a3b8;stroke-width:1}
+.tip{position:fixed;z-index:50;pointer-events:none;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);border:1px solid rgba(255,255,255,.9);border-radius:12px;box-shadow:0 1px 0 #fff inset,0 14px 34px -12px rgba(15,23,42,.35);padding:10px 12px;font-size:12px;min-width:170px;max-width:300px;opacity:0;transition:opacity .08s}
+.tip.on{opacity:1}
+.tip .tt{font-weight:650;margin-bottom:6px;color:var(--ink2)}
+.tip .tr{display:flex;align-items:center;gap:8px;margin:3px 0}
+.tip .tr strong{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.tip .tr span.n{color:var(--ink2)}
+.tip .tf{margin-top:6px;padding-top:6px;border-top:1px solid var(--hair);color:var(--ink2)}
+.drop{position:fixed;inset:0;background:rgba(219,234,254,.55);backdrop-filter:blur(4px);border:3px dashed var(--brand2);display:none;align-items:center;justify-content:center;font-size:20px;font-weight:650;color:var(--brand1);z-index:60}
+.drop.on{display:flex}
+footer{font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.6;padding:14px 18px}
+footer ul{margin:6px 0 0;padding-left:18px}
+.loading .wrap{opacity:.5;transition:opacity .15s}
+@media (max-width:900px){.hero-row{grid-template-columns:1fr}.wrap{padding:12px}input[type=search]{width:100%}.land-card{padding:28px 20px 22px}}
+@media print{.filters,.actions,.vt,.blob{display:none!important}body{background:#fff}.glass{box-shadow:none;backdrop-filter:none;border-color:#ddd}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<input id="file" type="file" accept=".xlsx" hidden>
+
+<!-- ============ upload page ============ -->
+<div class="landing" id="landing">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <main class="land-card glass">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V10"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg></div>
+    <h1>AnexGATE Order &amp; Collection Dashboard</h1>
+    <p class="lead">Upload the order tracker Excel to see collections, cash flow and follow-ups at a glance.</p>
+    <label class="dropzone" id="dz" for="file" tabindex="0">
+      <span class="dz-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+      <span class="dz-title">Drag &amp; drop the Excel here</span>
+      <span class="dz-sub">or</span>
+      <span class="btn primary big">Choose Excel file</span>
+      <span class="dz-hint">.xlsx file with the Order &amp; Collection Tracker</span>
+    </label>
+    <div class="busy" id="landBusy" hidden><span class="spin"></span>Reading the Excel…</div>
+    <div class="banner err" id="landErr" hidden style="margin-top:14px"></div>
+    <div class="feat">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg>6 interactive charts</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Collection schedule</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>PO follow-ups</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Checked against Excel totals</span>
+    </div>
+    <p class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>The file is read inside this browser. Nothing is uploaded to any server.</p>
+  </main>
+</div>
+
+<!-- ============ dashboard ============ -->
+<div class="wrap" id="app" hidden>
+  <header class="appbar glass">
+    <div class="brand">
+      <div class="logo sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div>
+      <div><h1>AnexGATE · Order &amp; Collection Dashboard</h1><div class="src" id="src"></div></div>
+    </div>
+    <div class="actions">
+      <label class="btn primary" for="file" title="Upload the latest saved Excel"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Upload new file</label>
+      <button id="print" title="Print or save as PDF"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Print</button>
+    </div>
+  </header>
+
+  <div id="banners"></div>
+
+  <div class="filters glass" role="region" aria-label="Filters">
+    <span class="lbl">Show</span>
+    <div class="seg" id="fType" role="group" aria-label="Order type">
+      <button data-t="Won" aria-pressed="true"><span class="sw" style="background:var(--won)"></span>Confirmed (PO received)</button>
+      <button data-t="Pipeline" aria-pressed="true"><span class="sw" style="background:var(--pipe)"></span>Pipeline (PO awaited)</button>
+      <button data-t="Excluded" aria-pressed="false"><span class="sw" style="background:var(--excl)"></span>On hold / Lost</button>
+    </div>
+    <span class="lbl">Stage</span>
+    <select id="fStage" aria-label="Order stage"><option value="">All stages</option></select>
+    <input id="fQ" type="search" placeholder="Search customer / PO / remarks" aria-label="Search">
+    <button id="fReset">Reset</button>
+    <span class="small muted" id="fCount"></span>
+  </div>
+
+  <div class="grid hero-row">
+    <section class="card hero glass" aria-label="Still to collect">
+      <div class="hero-accent"></div>
+      <div class="label">Still to collect</div>
+      <div class="big" id="hBig">—</div>
+      <div class="line" id="hLine"></div>
+      <div class="segbar" id="hSeg" role="img"></div>
+      <div class="legend" id="hLeg"></div>
+    </section>
+    <section class="card hero glass" aria-label="Collected so far">
+      <div class="hero-accent green"></div>
+      <div class="label">Collected so far</div>
+      <div class="big green" id="cBig" style="font-size:clamp(28px,3.6vw,42px)">—</div>
+      <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" id="cMeterWrap"><div id="cMeter" style="width:0"></div></div>
+      <div class="line" id="cLine"></div>
+      <div class="kv" id="cKV"></div>
+    </section>
+  </div>
+
+  <div class="grid tiles" id="tiles"></div>
+
+  <div class="grid charts">
+    <section class="card glass" data-chart="due">
+      <header><div><h2>Still to collect, by due week</h2><p class="sub">Unpaid advance and balance amounts, placed in the week they are due. Past due = due date already gone.</p></div><div class="vt"><button aria-pressed="true">Chart</button><button aria-pressed="false">Table</button></div></header>
+      <div class="legend"></div><div class="plot"></div><div class="tablewrap" hidden></div>
+    </section>
+    <section class="card glass" data-chart="cum">
+      <header><div><h2>Cash in hand by week, if everything arrives on time</h2><p class="sub">Received so far plus amounts due up to the end of each week (cumulative). Past-due amounts are counted in the current week.</p></div><div class="vt"><button aria-pressed="true">Chart</button><button aria-pressed="false">Table</button></div></header>
+      <div class="legend"></div><div class="plot"></div><div class="tablewrap" hidden></div>
+    </section>
+    <section class="card glass" data-chart="month">
+      <header><div><h2>Month by month: received and still to come</h2><p class="sub">Money received (by receipt date) and still to collect (by due date) for each month of the FY.</p></div><div class="vt"><button aria-pressed="true">Chart</button><button aria-pressed="false">Table</button></div></header>
+      <div class="legend"></div><div class="plot"></div><div class="tablewrap" hidden></div>
+    </section>
+    <section class="card glass" data-chart="book">
+      <header><div><h2>Expected PO bookings, by order week</h2><p class="sub">Order value by the week the PO is expected. Pipeline bars in weeks already past need a follow-up.</p></div><div class="vt"><button aria-pressed="true">Chart</button><button aria-pressed="false">Table</button></div></header>
+      <div class="legend"></div><div class="plot"></div><div class="tablewrap" hidden></div>
+    </section>
+    <section class="card glass" data-chart="stage">
+      <header><div><h2>Order value by stage</h2><p class="sub">Every order stage in the funnel order of the Excel stage list. Bar label = order value.</p></div><div class="vt"><button aria-pressed="true">Chart</button><button aria-pressed="false">Table</button></div></header>
+      <div class="legend"></div><div class="plot"></div><div class="tablewrap" hidden></div>
+    </section>
+    <section class="card glass" data-chart="cust">
+      <header><div><h2>Top customers by amount still to collect</h2><p class="sub">The 10 customers with the most money still to come. Bar label = still to collect.</p></div><div class="vt"><button aria-pressed="true">Chart</button><button aria-pressed="false">Table</button></div></header>
+      <div class="legend"></div><div class="plot"></div><div class="tablewrap" hidden></div>
+    </section>
+  </div>
+
+  <div class="grid tables">
+    <section class="card glass">
+      <header><div><h2>Collection schedule: past due and next 45 days</h2><p class="sub" id="schedSub">Who pays, how much, and when.</p></div></header>
+      <div class="tablewrap" id="sched"></div>
+    </section>
+    <section class="card glass">
+      <header><div><h2>PO follow-ups</h2><p class="sub">Pipeline orders with no money received yet, by expected order week.</p></div></header>
+      <div class="tablewrap" id="poList"></div>
+    </section>
+  </div>
+
+  <section class="card glass">
+    <header><div><h2>All orders</h2><p class="sub">Click a column heading to sort. The filters above apply.</p></div></header>
+    <div class="tablewrap" id="allOrders" style="max-height:620px"></div>
+  </section>
+
+  <footer class="glass" style="margin-top:14px">
+    <b>How the numbers work</b> (same rules as the Excel):
+    <ul>
+      <li>Advance = Order value × Advance % (a blank % uses the default from the Excel settings). Balance = Order value − Advance.</li>
+      <li>Advance is due on the order date + advance days; balance on the order date + credit days. "Week 44" in the date column means the Wednesday that starts FY week 44.</li>
+      <li>Still to collect = Order value − money received. On hold / Lost orders are never counted as money to come.</li>
+      <li>To refresh, save the Excel and press <b>Upload new file</b> (or drag the file onto this page). Nothing leaves this computer.</li>
+    </ul>
+  </footer>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="drop" id="drop">Drop the Excel here</div>
+
+<script>
+'use strict';
+
+/* ------------------------------------------------------------ helpers */
+const $ = (s, r = document) => r.querySelector(s);
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids) { if (kid === null || kid === undefined || kid === false) continue; e.append(kid instanceof Node ? kid : document.createTextNode(String(kid))); }
+  return e;
+}
+function svgEl(tag, attrs = {}) { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined) e.setAttribute(k, v); return e; }
+function svgText(attrs, text) { const t = svgEl('text', attrs); t.textContent = text; return t; }
+
+const nfIN = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
+const inr = v => (v < 0 ? '−' : '') + '₹' + nfIN.format(Math.abs(Math.round(v || 0)));
+const trimN = (x, d) => String(+x.toFixed(d));
+function inrc(v) {
+  const a = Math.abs(v || 0), s = v < 0 ? '−' : '';
+  if (a >= 1e7) return s + '₹' + trimN(a / 1e7, 2) + ' Cr';
+  if (a >= 1e5) return s + '₹' + trimN(a / 1e5, a >= 1e6 ? 1 : 2) + ' L';
+  if (a >= 1e3) return s + '₹' + trimN(a / 1e3, 1) + 'K';
+  return s + '₹' + Math.round(a);
+}
+const inrAxis = v => v === 0 ? '0' : inrc(v).replace(' ', '');
+const pct = (a, b) => b > 0 ? (a / b * 100) : 0;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const pad = n => String(n).padStart(2, '0');
+const fmtD = d => d ? `${pad(d.getDate())}-${MON[d.getMonth()]}-${d.getFullYear()}` : '—';
+const fmtDs = d => d ? `${pad(d.getDate())}-${MON[d.getMonth()]}` : '—';
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const dayDiff = (a, b) => Math.round((a - b) / 864e5);
+const fromSerial = s => new Date(1899, 11, 30 + Math.floor(s));
+const colNum = c => [...c].reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0);
+const colStr = n => { let s = ''; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+function num(x) { if (x === null || x === undefined || x === '') return null; if (typeof x === 'number') return isFinite(x) ? x : null; const n = parseFloat(String(x).replace(/[₹,\s]/g, '')); return isFinite(n) ? n : null; }
+function niceTicks(max, count = 4) {
+  if (max <= 0) return [0, 1];
+  const raw = max / count, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const out = []; for (let v = 0; v < max + step * 0.999; v += step) out.push(Math.round(v));
+  if (out[out.length - 1] < max) out.push(out[out.length - 1] + step);
+  return out;
+}
+function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function inkOn(colorVar) {
+  const c = document.createElement('canvas').getContext('2d'); c.fillStyle = cssVar(colorVar) || '#888'; const hex = c.fillStyle;
+  const m = hex.match(/^#([0-9a-f]{6})$/i); if (!m) return '#ffffff';
+  const [r, g, b] = [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 0.36 ? '#0b0b0b' : '#ffffff';
+}
+
+/* ------------------------------------------------------------ xlsx reader (zip + xml, no library) */
+async function openZip(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf), td = new TextDecoder();
+  let eocd = -1;
+  for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('This file is not an .xlsx workbook.');
+  const n = dv.getUint16(eocd + 10, true); let p = dv.getUint32(eocd + 16, true);
+  const entries = {};
+  for (let k = 0; k < n; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('The .xlsx file looks damaged.');
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    entries[td.decode(u8.subarray(p + 46, p + 46 + nl))] = { method, csize, off };
+    p += 46 + nl + xl + cl;
+  }
+  return {
+    async text(name) {
+      const e = entries[name]; if (!e) return null;
+      const start = e.off + 30 + dv.getUint16(e.off + 26, true) + dv.getUint16(e.off + 28, true);
+      const data = u8.subarray(start, start + e.csize);
+      if (e.method === 0) return td.decode(data);
+      if (e.method !== 8) throw new Error('Unsupported compression in .xlsx');
+      const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      return td.decode(new Uint8Array(await new Response(stream).arrayBuffer()));
+    }
+  };
+}
+function parseCells(doc, ss) {
+  const out = {}; if (!doc) return out;
+  for (const c of doc.getElementsByTagName('c')) {
+    const r = c.getAttribute('r'); if (!r) continue;
+    const t = c.getAttribute('t'); const f = c.getElementsByTagName('f').length > 0; let v;
+    if (t === 'inlineStr') v = [...c.getElementsByTagName('t')].map(x => x.textContent).join('');
+    else {
+      const ve = c.getElementsByTagName('v')[0];
+      if (!ve) { if (f) out[r] = { v: undefined, f: true }; continue; }
+      const raw = ve.textContent;
+      if (t === 's') v = ss[+raw]; else if (t === 'str' || t === 'e') v = raw; else if (t === 'b') v = raw === '1'; else v = Number(raw);
+    }
+    out[r] = { v, f };
+  }
+  return out;
+}
+async function readWorkbook(buf) {
+  const zip = await openZip(buf), P = new DOMParser();
+  const xml = async n => { const t = await zip.text(n); return t === null ? null : P.parseFromString(t, 'application/xml'); };
+  const wbx = await xml('xl/workbook.xml'); if (!wbx) throw new Error('This file is not an Excel workbook.');
+  const rels = await xml('xl/_rels/workbook.xml.rels'); const relMap = {};
+  if (rels) for (const r of rels.getElementsByTagName('Relationship')) relMap[r.getAttribute('Id')] = r.getAttribute('Target');
+  const sheets = {};
+  for (const s of wbx.getElementsByTagName('sheet')) { let t = relMap[s.getAttribute('r:id')] || ''; t = t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, ''); sheets[s.getAttribute('name')] = t; }
+  const names = {}; for (const d of wbx.getElementsByTagName('definedName')) if (!d.hasAttribute('localSheetId')) names[d.getAttribute('name')] = d.textContent;
+  const ssx = await xml('xl/sharedStrings.xml'); const ss = [];
+  if (ssx) for (const si of ssx.getElementsByTagName('si')) { let s = ''; for (const nd of si.childNodes) { if (nd.nodeName === 't') s += nd.textContent; else if (nd.nodeName === 'r') { const t = nd.getElementsByTagName('t')[0]; if (t) s += t.textContent; } } ss.push(s); }
+  const cache = {};
+  return { sheetNames: Object.keys(sheets), names, async sheet(nm) { if (!(nm in cache)) cache[nm] = sheets[nm] ? parseCells(await xml(sheets[nm]), ss) : null; return cache[nm]; } };
+}
+function parseRef(ref) {
+  const m = String(ref || '').match(/^'?(.*?)'?!\$?([A-Z]+)\$?(\d+)(?::\$?([A-Z]+)\$?(\d+))?$/);
+  return m ? { sheet: m[1].replace(/''/g, "'"), c1: m[2], r1: +m[3], c2: m[4] || m[2], r2: +(m[5] || m[3]) } : null;
+}
+
+/* ------------------------------------------------------------ model (same rules as the Excel formulas) */
+const DEFAULT_STAGES = [['Lead', 'Pipeline'], ['Negotiation', 'Pipeline'], ['In Discussion', 'Pipeline'], ['Evaluation', 'Pipeline'], ['Extended', 'Pipeline'], ['Final Approval', 'Pipeline'], ['L1', 'Pipeline'], ['PO Expected', 'Pipeline'], ['PO Received', 'Won'], ['In Execution', 'Won'], ['Dispatched', 'Won'], ['Invoice Raised', 'Won'], ['Partially Paid', 'Won'], ['Fully Paid', 'Won'], ['Closed', 'Won'], ['On Hold', 'Excluded'], ['Lost', 'Excluded']];
+const HEAD_KEYS = [['sl', /^sl/], ['cust', /^customer/], ['proj', /^project/], ['stage', /^order stage/], ['date', /^expected order date/], ['value', /^expected order value/], ['pct', /^advance %/], ['days', /^balance credit/], ['actAdvDate', /^actual advance receipt date/], ['actAdv', /^actual advance received/], ['actBalDate', /^actual balance receipt date/], ['actBal', /^actual balance received/], ['recd', /^total received/], ['pend', /^pending/], ['status', /^status/], ['remarks', /^remarks/]];
+
+async function buildModel(wb, today) {
+  const tName = wb.sheetNames.find(n => /tracker/i.test(n)) || wb.sheetNames[0];
+  const T = await wb.sheet(tName);
+  if (!T) throw new Error('Could not read the "Order & Collection Tracker" sheet.');
+  let hdr = 0;
+  for (let r = 1; r <= 8 && !hdr; r++) for (let c = 1; c <= 30; c++) { const x = T[colStr(c) + r]; if (x && typeof x.v === 'string' && /^customer/i.test(x.v.trim())) { hdr = r; break; } }
+  if (!hdr) throw new Error('This workbook has no "Customer / Account" header – is it the AnexGATE tracker?');
+  const H = {};
+  for (let c = 1; c <= 40; c++) { const x = T[colStr(c) + hdr]; if (!x || typeof x.v !== 'string') continue; const h = x.v.trim().toLowerCase(); for (const [k, re] of HEAD_KEYS) if (!(k in H) && re.test(h)) { H[k] = colStr(c); break; } }
+  for (const k of ['cust', 'stage', 'date', 'value']) if (!H[k]) throw new Error('Missing column in the tracker: ' + k);
+
+  const nameVal = async n => { const r = parseRef(wb.names[n]); if (!r) return undefined; const s = await wb.sheet(r.sheet); const x = s && s[r.c1 + r.r1]; return x ? x.v : undefined; };
+  const fyS = num(await nameVal('FY_Start'));
+  const FYStart = fyS ? fromSerial(fyS) : new Date(2026, 3, 1);
+  const fyE = num(await nameVal('FY_End'));
+  const FYEnd = fyE ? fromSerial(fyE) : addDays(new Date(FYStart.getFullYear() + 1, FYStart.getMonth(), FYStart.getDate()), -1);
+  const defAdv = num(await nameVal('Default_Adv_Pct')) ?? 0.5;
+  const advDays = num(await nameVal('Adv_Days')) ?? 0;
+  const creditDays = num(await nameVal('Credit_Days')) ?? 30;
+  let stages = [];
+  const sr = parseRef(wb.names.Stage_Table);
+  if (sr) { const s = await wb.sheet(sr.sheet); if (s) for (let r = sr.r1; r <= sr.r2; r++) { const a = s[sr.c1 + r], b = s[colStr(colNum(sr.c1) + 1) + r]; if (a && a.v) stages.push([String(a.v).trim(), b ? String(b.v).trim() : 'Pipeline']); } }
+  if (!stages.length) stages = DEFAULT_STAGES;
+  const stageType = new Map(stages.map(([n, t]) => [n.toLowerCase(), t]));
+
+  const weekOf = d => d ? Math.floor(dayDiff(d, FYStart) / 7) + 1 : null;
+  const curWeek = weekOf(today);
+  const lastWeek = weekOf(FYEnd);
+  const resolveDate = x => {
+    if (x === null || x === undefined || x === '') return null;
+    if (typeof x === 'number') return x > 1000 ? fromSerial(x) : null;
+    const n = Number(String(x).toLowerCase().replace(/week|wk|w/g, '').trim());
+    return Number.isFinite(n) && n > 0 && String(x).trim() !== '' ? addDays(FYStart, (n - 1) * 7) : null;
+  };
+  const cellV = (col, r) => { if (!col) return null; const x = T[col + r]; return x ? x.v : null; };
+  let maxRow = hdr; for (const k of Object.keys(T)) { const m = k.match(/\d+$/); if (m) maxRow = Math.max(maxRow, +m[0]); }
+
+  const rows = []; let xlRecd = 0, xlPend = 0, xlHasCache = true;
+  for (let r = hdr + 1; r <= maxRow; r++) {
+    const cust = cellV(H.cust, r), stageRaw = cellV(H.stage, r), dateRaw = cellV(H.date, r), valueRaw = cellV(H.value, r);
+    if ((cust === null || cust === '') && (valueRaw === null || valueRaw === '') && (stageRaw === null || stageRaw === '')) continue;
+    const o = { row: r, cust: cust ? String(cust).trim() : '(no customer name)', proj: cellV(H.proj, r) ?? '', stage: stageRaw ? String(stageRaw).trim() : '', remarks: cellV(H.remarks, r) ?? '' };
+    o.sl = num(cellV(H.sl, r));
+    if (o.proj === '' || o.proj === null) o.proj = 'PRIVATE';
+    o.value = num(valueRaw);
+    o.type = o.stage ? (stageType.get(o.stage.toLowerCase()) || '?') : '';
+    o.orderDate = resolveDate(dateRaw); o.dateRaw = dateRaw;
+    o.week = weekOf(o.orderDate);
+    const g = num(cellV(H.pct, r)); o.pctBlank = g === null; o.pct = g === null ? defAdv : g;
+    const h = num(cellV(H.days, r)); o.days = h === null ? creditDays : h;
+    const excl = o.type === 'Excluded';
+    const F = o.value || 0;
+    o.advAmt = excl ? 0 : Math.round(F * o.pct);
+    o.balAmt = excl ? 0 : F - o.advAmt;
+    o.advDate = o.advAmt > 0 && o.orderDate ? addDays(o.orderDate, advDays) : null;
+    o.balDate = o.balAmt > 0 && o.orderDate ? addDays(o.orderDate, o.days) : null;
+    o.actAdv = num(cellV(H.actAdv, r)) || 0; o.actBal = num(cellV(H.actBal, r)) || 0;
+    const ad = cellV(H.actAdvDate, r), bd = cellV(H.actBalDate, r);
+    o.actAdvDate = typeof ad === 'number' && ad > 1000 ? fromSerial(ad) : null;
+    o.actBalDate = typeof bd === 'number' && bd > 1000 ? fromSerial(bd) : null;
+    o.received = o.actAdv + o.actBal;
+    o.pending = (o.value === null || excl) ? 0 : Math.max(0, F - o.received);
+    o.advLeft = Math.min(Math.max(0, o.advAmt - o.actAdv), o.pending);
+    o.balLeft = Math.max(0, o.pending - o.advLeft);
+    // Excel's own cached results, for the cross-check
+    const xs = num(cellV(H.recd, r)), xt = num(cellV(H.pend, r));
+    if (o.value !== null) { if (H.recd && T[H.recd + r] && T[H.recd + r].v === undefined) xlHasCache = false; xlRecd += xs || 0; xlPend += xt || 0; }
+    o.xlStatus = cellV(H.status, r);
+    // status (mirrors column U)
+    const wl = o.week === null ? '' : (o.week > lastWeek ? 'next FY' : o.week < 1 ? 'prev FY' : 'Week ' + o.week);
+    if (!o.stage) [o.status, o.kind] = ['⚠ Select Order Stage', 'warn'];
+    else if (dateRaw === null || dateRaw === '') [o.status, o.kind] = ['⚠ Enter Expected Order Date', 'warn'];
+    else if (o.value === null) [o.status, o.kind] = ['⚠ Enter Order Value', 'warn'];
+    else if (!o.orderDate) [o.status, o.kind] = ['⚠ Check Expected Order Date', 'warn'];
+    else if (o.type === '?') [o.status, o.kind] = ['⚠ Stage not in list – check spelling', 'warn'];
+    else if (excl) [o.status, o.kind] = [o.stage + ' – not in forecast', 'excl'];
+    else if (o.received >= F) [o.status, o.kind] = ['✔ Fully Paid', 'paid'];
+    else if (o.type === 'Pipeline' && o.received === 0) [o.status, o.kind] = o.week < curWeek ? [`PO OVERDUE (${wl}) – follow up`, 'po-late'] : [`Follow up for PO – ${wl}`, 'po'];
+    else if (o.advAmt > o.actAdv) [o.status, o.kind] = o.advDate < today ? [`OVERDUE Advance ${inr(o.advAmt - o.actAdv)} (due ${fmtDs(o.advDate)})`, 'late'] : [`Collect Advance ${inr(o.advAmt - o.actAdv)} by ${fmtDs(o.advDate)}`, 'collect'];
+    else if (o.balAmt > o.actBal) [o.status, o.kind] = o.balDate < today ? [`OVERDUE Balance ${inr(o.balAmt - o.actBal)} (due ${fmtDs(o.balDate)})`, 'late'] : [`Collect Balance ${inr(o.balAmt - o.actBal)} by ${fmtDs(o.balDate)}`, 'collect'];
+    else [o.status, o.kind] = ['✔ Fully Paid', 'paid'];
+    rows.push(o);
+  }
+  // Excel KPI block (Weekly Cash Flow ▸ Key Numbers) for the cross-check
+  const cfName = wb.sheetNames.find(n => /cash\s*flow/i.test(n));
+  const kpi = {};
+  if (cfName) { const C = await wb.sheet(cfName); if (C) for (let r = 1; r <= 120; r++) { const lab = C['J' + r]; if (lab && typeof lab.v === 'string') { const val = C['K' + r]; kpi[lab.v.trim().toLowerCase()] = val ? val.v : undefined; } } }
+  return { rows, stages, FYStart, FYEnd, curWeek, lastWeek, weekOf, defAdv, advDays, creditDays, kpi, xlRecd, xlPend, xlHasCache, sheet: tName };
+}
+
+/* ------------------------------------------------------------ state */
+const state = { model: null, source: '', types: new Set(['Won', 'Pipeline']), stage: '', q: '', sort: { key: 'sl', dir: 1 }, views: {} };
+const urlToday = new URLSearchParams(location.search).get('today');
+const TODAY = (() => { if (urlToday && /^\d{4}-\d{2}-\d{2}$/.test(urlToday)) { const [y, m, d] = urlToday.split('-').map(Number); return new Date(y, m - 1, d); } const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })();
+
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  return state.model.rows.filter(o => {
+    const t = o.type === 'Won' || o.type === 'Pipeline' || o.type === 'Excluded' ? o.type : 'Pipeline';
+    if (!state.types.has(t)) return false;
+    if (state.stage && o.stage !== state.stage) return false;
+    if (q && ![o.cust, o.proj, o.stage, o.remarks, o.status].some(s => String(s || '').toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+function dues(rows) {
+  const out = [];
+  for (const o of rows) {
+    if (o.advLeft > 0) out.push({ o, part: 'Advance', amt: o.advLeft, date: o.advDate });
+    if (o.balLeft > 0) out.push({ o, part: 'Balance', amt: o.balLeft, date: o.balDate });
+  }
+  return out;
+}
+const isWon = o => o.type === 'Won';
+
+/* ------------------------------------------------------------ tooltip */
+const tipEl = $('#tip');
+function showTip(anchor, title, rows, foot) {
+  tipEl.textContent = '';
+  if (title) tipEl.append(el('div', { class: 'tt', text: title }));
+  for (const r of rows) tipEl.append(el('div', { class: 'tr' }, r.color ? el('span', { class: r.kind === 'rect' ? 'sw' : 'swl', style: `background:${r.color}` }) : null, el('strong', { text: r.value }), el('span', { class: 'n', text: r.name })));
+  if (foot) tipEl.append(el('div', { class: 'tf', text: foot }));
+  tipEl.classList.add('on');
+  let x, y;
+  if (anchor && 'clientX' in anchor && anchor.clientX) { x = anchor.clientX + 14; y = anchor.clientY + 14; }
+  else { const b = (anchor.target || anchor).getBoundingClientRect(); x = b.left + b.width / 2 + 8; y = b.top + 8; }
+  const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  if (x + w > innerWidth - 8) x = Math.max(8, x - w - 28);
+  if (y + h > innerHeight - 8) y = Math.max(8, innerHeight - h - 8);
+  tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px';
+}
+function hideTip() { tipEl.classList.remove('on'); }
+function bindTip(node, fn, onEnter, onLeave) {
+  node.setAttribute('tabindex', '0');
+  const show = e => { const t = fn(); showTip(e, t.title, t.rows, t.foot); onEnter && onEnter(); };
+  node.addEventListener('pointerenter', show); node.addEventListener('pointermove', show);
+  node.addEventListener('focus', show);
+  const hide = () => { hideTip(); onLeave && onLeave(); };
+  node.addEventListener('pointerleave', hide); node.addEventListener('blur', hide);
+}
+
+/* ------------------------------------------------------------ charts */
+/* keep axis labels that do not collide; lower pri wins, pri < 0 = never */
+function placeLabels(items) {
+  const placed = [], out = new Set();
+  for (const it of items.filter(x => x.pri >= 0).sort((a, b) => a.pri - b.pri || a.i - b.i)) {
+    const w = it.text.length * 6.3;
+    if (placed.every(p => Math.abs(p.x - it.x) > (p.w + w) / 2 + 6)) { placed.push({ x: it.x, w }); out.add(it.i); }
+  }
+  return out;
+}
+/* glossy highlight laid over a bar (white fade; the bar keeps its own colour) */
+let gid = 0;
+function shineDef(svg, dir) {
+  const id = 'sh' + (++gid), d = svgEl('defs');
+  const g = svgEl('linearGradient', dir === 'v' ? { id, x1: 0, y1: 0, x2: 1, y2: 0 } : { id, x1: 0, y1: 0, x2: 0, y2: 1 });
+  [[0, .46], [.48, .14], [1, 0]].forEach(([o, a]) => g.append(svgEl('stop', { offset: o, 'stop-color': '#ffffff', 'stop-opacity': a })));
+  d.append(g); svg.append(d); return `url(#${id})`;
+}
+function barPath(x, y, w, h, r, dir) {
+  r = Math.max(0, Math.min(r, h, dir === 'top' ? w / 2 : h / 2));
+  if (dir === 'top') return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+  return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
+}
+/* vertical stacked columns. cfg: {cats:[{label, tip, now}], series:[{name,color}], values:[[...]], height, tipFoot(i)} */
+function columnChart(host, cfg) {
+  host.textContent = '';
+  const W = Math.max(300, host.clientWidth), PH = cfg.height || 230, m = { l: 56, r: 6, t: 20, b: 36 };
+  const H = PH + m.t + m.b, pw = W - m.l - m.r, n = cfg.cats.length;
+  const totals = cfg.cats.map((_, i) => cfg.series.reduce((a, s, k) => a + Math.max(0, cfg.values[k][i] || 0), 0));
+  const ticks = niceTicks(Math.max(...totals, 0)), top = ticks[ticks.length - 1] || 1;
+  const y = v => m.t + PH - (v / top) * PH, band = pw / n, bw = Math.min(24, Math.max(3, band * 0.62));
+  const svg = svgEl('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.aria || '' });
+  const shine = shineDef(svg, 'v');
+  for (const t of ticks) { const yy = Math.round(y(t)) + .5; svg.append(svgEl('line', { x1: m.l, x2: W - m.r, y1: yy, y2: yy, class: t === 0 ? 'axis' : 'grid' })); svg.append(svgText({ x: m.l - 8, y: yy + 4, 'text-anchor': 'end', class: 'tick' }, inrAxis(t))); }
+  const hl = svgEl('rect', { class: 'hl', y: m.t - 6, height: PH + 6, width: band, x: m.l, rx: 6, visibility: 'hidden' }); svg.insertBefore(hl, svg.firstChild);
+  const maxLbl = Math.max(...cfg.cats.map(c => c.label.length)), every = Math.max(1, Math.ceil((maxLbl * 6.3 + 8) / band));
+  const show = placeLabels(cfg.cats.map((c, i) => ({ i, x: m.l + band * i + band / 2, text: c.label, pri: i === 0 ? 0 : c.now ? 1 : i === n - 1 ? 2 : i % every === 0 ? 3 : -1 })));
+  const imax = totals.indexOf(Math.max(...totals));
+  cfg.cats.forEach((c, i) => {
+    const x0 = m.l + band * i, cx = x0 + band / 2; let acc = 0;
+    const vis = cfg.series.map((_, k) => Math.max(0, cfg.values[k][i] || 0));
+    const lastK = vis.reduce((a, v, k) => v > 0 ? k : a, -1);
+    vis.forEach((v, k) => {
+      if (v <= 0) return;
+      const yb = y(acc) - (acc > 0 ? 2 : 0); acc += v; const yt = y(acc); const h = yb - yt;
+      if (h <= 0.4) return;
+      const d = barPath(cx - bw / 2, yt, bw, h, k === lastK ? 4 : 0, 'top');
+      svg.append(svgEl('path', { d, fill: cfg.series[k].color }));
+      svg.append(svgEl('path', { d, fill: shine, 'pointer-events': 'none' }));
+    });
+    if (show.has(i)) svg.append(svgText({ x: cx, y: m.t + PH + 15, 'text-anchor': 'middle', class: 'tick' + (c.now ? ' now' : '') }, c.label));
+    if (c.now) svg.append(svgText({ x: cx, y: m.t + PH + 29, 'text-anchor': 'middle', class: 'tick now' }, show.has(i) ? 'now' : '▲ now'));
+    if (i === imax && totals[i] > 0) svg.append(svgText({ x: cx, y: y(totals[i]) - 6, 'text-anchor': 'middle', class: 'vlabel' }, inrc(totals[i])));
+    const hit = svgEl('rect', { class: 'hit', x: x0, y: m.t - 6, width: band, height: PH + 6 + 30, 'aria-label': `${c.label}: ${inr(totals[i])}` });
+    bindTip(hit, () => ({ title: c.tip || c.label, rows: cfg.series.map((s, k) => ({ color: s.color, kind: 'rect', value: inr(cfg.values[k][i] || 0), name: s.name })).concat(cfg.series.length > 1 ? [{ value: inr(totals[i]), name: 'Total' }] : []), foot: cfg.tipFoot ? cfg.tipFoot(i) : '' }),
+      () => { hl.setAttribute('x', x0); hl.setAttribute('visibility', 'visible'); }, () => hl.setAttribute('visibility', 'hidden'));
+    svg.append(hit);
+  });
+  host.append(svg);
+}
+/* horizontal stacked bars. cfg: {rows:[{label, title, vals:[], foot}], series:[{name,color}], labelFn(total)} */
+function hbarChart(host, cfg) {
+  host.textContent = '';
+  if (!cfg.rows.length) { host.append(el('div', { class: 'empty', text: 'Nothing to show for this filter.' })); return; }
+  const W = Math.max(300, host.clientWidth), rowH = 30, bw = 16, m = { t: 4, b: 6 };
+  const maxChars = Math.max(...cfg.rows.map(r => r.label.length));
+  const labelW = Math.min(Math.round(W * 0.36), Math.max(80, maxChars * 6.6 + 14)), valW = 74;
+  const totals = cfg.rows.map(r => r.vals.reduce((a, v) => a + Math.max(0, v || 0), 0));
+  const max = Math.max(...totals, 1), x = v => (v / max) * (W - labelW - valW);
+  const H = cfg.rows.length * rowH + m.t + m.b;
+  const svg = svgEl('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.aria || '' });
+  const shine = shineDef(svg, 'h');
+  svg.append(svgEl('line', { x1: labelW + .5, x2: labelW + .5, y1: m.t, y2: H - m.b, class: 'axis' }));
+  const charsFit = Math.floor((labelW - 14) / 6.6);
+  cfg.rows.forEach((r, i) => {
+    const yc = m.t + i * rowH + rowH / 2;
+    const hl = svgEl('rect', { class: 'hl', x: 0, y: yc - rowH / 2 + 1, width: W, height: rowH - 2, rx: 6, opacity: 0 }); svg.append(hl);
+    const lab = r.label.length > charsFit ? r.label.slice(0, Math.max(1, charsFit - 1)) + '…' : r.label;
+    svg.append(svgText({ x: labelW - 10, y: yc + 4, 'text-anchor': 'end', class: 'rlabel' }, lab));
+    let acc = 0; const lastK = r.vals.reduce((a, v, k) => v > 0 ? k : a, -1);
+    r.vals.forEach((v, k) => {
+      if (!(v > 0)) return;
+      const xs = labelW + 1 + x(acc) + (acc > 0 ? 2 : 0); acc += v; const xe = labelW + 1 + x(acc); const w = xe - xs;
+      if (w <= 0.4) return;
+      const d = barPath(xs, yc - bw / 2, w, bw, k === lastK ? 4 : 0, 'right');
+      svg.append(svgEl('path', { d, fill: (r.colors && r.colors[k]) || cfg.series[k].color }));
+      svg.append(svgEl('path', { d, fill: shine, 'pointer-events': 'none' }));
+    });
+    svg.append(svgText({ x: labelW + 1 + x(totals[i]) + 6, y: yc + 4, class: 'vlabel' }, cfg.labelFn ? cfg.labelFn(totals[i], r) : inrc(totals[i])));
+    const hit = svgEl('rect', { class: 'hit', x: 0, y: yc - rowH / 2, width: W, height: rowH, 'aria-label': `${r.title || r.label}: ${inr(totals[i])}` });
+    bindTip(hit, () => ({ title: r.title || r.label, rows: r.tipRows || cfg.series.map((s, k) => ({ color: s.color, kind: 'rect', value: inr(r.vals[k] || 0), name: s.name })), foot: r.foot }),
+      () => hl.setAttribute('opacity', 1), () => hl.setAttribute('opacity', 0));
+    svg.append(hit);
+  });
+  host.append(svg);
+}
+/* stacked areas over an x sequence. cfg: {xs:[{label, tip, now}], series:[{name,color,vals}]} */
+function areaChart(host, cfg) {
+  host.textContent = '';
+  const W = Math.max(300, host.clientWidth), PH = cfg.height || 230, m = { l: 56, r: 14, t: 16, b: 36 };
+  const H = PH + m.t + m.b, pw = W - m.l - m.r, n = cfg.xs.length;
+  const stacks = []; let prev = new Array(n).fill(0);
+  for (const s of cfg.series) { const cur = s.vals.map((v, i) => prev[i] + (v || 0)); stacks.push({ lo: prev, hi: cur, s }); prev = cur; }
+  const ticks = niceTicks(Math.max(...prev, 0)), top = ticks[ticks.length - 1] || 1;
+  const y = v => m.t + PH - (v / top) * PH, x = i => m.l + (n === 1 ? pw / 2 : i * pw / (n - 1));
+  const svg = svgEl('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.aria || '' });
+  for (const t of ticks) { const yy = Math.round(y(t)) + .5; svg.append(svgEl('line', { x1: m.l, x2: W - m.r, y1: yy, y2: yy, class: t === 0 ? 'axis' : 'grid' })); svg.append(svgText({ x: m.l - 8, y: yy + 4, 'text-anchor': 'end', class: 'tick' }, inrAxis(t))); }
+  const defs = svgEl('defs'), gbase = 'ag' + (++gid); svg.append(defs);
+  stacks.forEach((st, k) => { const g = svgEl('linearGradient', { id: `${gbase}-${k}`, x1: 0, y1: 0, x2: 0, y2: 1 }); g.append(svgEl('stop', { offset: 0, style: `stop-color:${st.s.color};stop-opacity:.30` })); g.append(svgEl('stop', { offset: 1, style: `stop-color:${st.s.color};stop-opacity:.05` })); defs.append(g); });
+  for (const [k, st] of stacks.entries()) {
+    const up = st.hi.map((v, i) => `${x(i)},${y(v)}`).join(' L'), down = st.lo.map((v, i) => `${x(i)},${y(v)}`).reverse().join(' L');
+    svg.append(svgEl('path', { d: `M${up} L${down} Z`, fill: `url(#${gbase}-${k})` }));
+    svg.append(svgEl('path', { d: `M${up}`, fill: 'none', stroke: st.s.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  }
+  const every = Math.max(1, Math.ceil(46 / (pw / Math.max(1, n - 1))));
+  const show = placeLabels(cfg.xs.map((c, i) => ({ i, x: x(i), text: c.label, pri: c.now ? 0 : i === n - 1 ? 1 : i % every === 0 ? 2 : -1 })));
+  cfg.xs.forEach((c, i) => { if (show.has(i)) svg.append(svgText({ x: x(i), y: m.t + PH + 15, 'text-anchor': 'middle', class: 'tick' + (c.now ? ' now' : '') }, c.label)); if (c.now) svg.append(svgText({ x: x(i), y: m.t + PH + 29, 'text-anchor': 'middle', class: 'tick' }, 'now')); });
+  // end label: the total at the last point
+  svg.append(svgText({ x: x(n - 1), y: y(prev[n - 1]) - 8, 'text-anchor': 'end', class: 'vlabel' }, inrc(prev[n - 1])));
+  const xh = svgEl('line', { class: 'xh', y1: m.t, y2: m.t + PH, x1: m.l, x2: m.l, visibility: 'hidden' }); svg.append(xh);
+  const dots = stacks.map(st => { const d = svgEl('circle', { r: 4.5, cx: m.l, cy: m.t + PH, fill: st.s.color, stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' }); svg.append(d); return d; });
+  const ov = svgEl('rect', { class: 'hit', x: m.l - 10, y: m.t, width: pw + 20, height: PH + 30, tabindex: 0, 'aria-label': cfg.aria || 'chart' });
+  let cur = -1;
+  const off = () => { hideTip(); [xh, ...dots].forEach(d => d.setAttribute('visibility', 'hidden')); };
+  const place = (i, evt) => {
+    cur = Math.max(0, Math.min(n - 1, i)); const xx = x(cur);
+    xh.setAttribute('x1', xx); xh.setAttribute('x2', xx);
+    stacks.forEach((st, k) => { dots[k].setAttribute('cx', xx); dots[k].setAttribute('cy', y(st.hi[cur])); });
+    [xh, ...dots].forEach(d => d.setAttribute('visibility', 'visible'));
+    const rows = stacks.slice().reverse().map(st => ({ color: st.s.color, value: inr(st.s.vals[cur]), name: st.s.name }));
+    rows.push({ value: inr(prev[cur]), name: 'Total' });
+    showTip(evt || { target: dots[dots.length - 1] }, cfg.xs[cur].tip || cfg.xs[cur].label, rows, cfg.tipFoot ? cfg.tipFoot(cur) : '');
+  };
+  ov.addEventListener('pointermove', e => { const b = svg.getBoundingClientRect(); const px = e.clientX - b.left; place(Math.round((px - m.l) / (pw / Math.max(1, n - 1))), e); });
+  ov.addEventListener('pointerleave', off);
+  ov.addEventListener('focus', () => place(cur < 0 ? 0 : cur));
+  ov.addEventListener('blur', off);
+  ov.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { place(cur + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { place(cur - 1); e.preventDefault(); } });
+  svg.append(ov);
+  host.append(svg);
+}
+function tableEl(head, rows, foot, opts = {}) {
+  if (!rows.length) return el('div', { class: 'empty', text: opts.empty || 'Nothing to show for this filter.' });
+  const t = el('table');
+  const thead = el('thead'), tr = el('tr');
+  head.forEach((h, i) => {
+    const hh = typeof h === 'string' ? { t: h } : h;
+    const th = el('th', { class: (hh.r ? 'r ' : '') + (opts.onSort ? 'sortable' : ''), text: hh.t + (opts.sortKey && opts.sortKey === hh.k ? (opts.sortDir > 0 ? ' ▲' : ' ▼') : ''), scope: 'col' });
+    if (opts.onSort && hh.k) { th.tabIndex = 0; th.addEventListener('click', () => opts.onSort(hh.k)); th.addEventListener('keydown', e => { if (e.key === 'Enter') opts.onSort(hh.k); }); }
+    tr.append(th);
+  });
+  thead.append(tr); t.append(thead);
+  const tb = el('tbody');
+  for (const r of rows) {
+    const row = el('tr', { class: r.cls || '' });
+    r.cells.forEach((c, i) => { const hh = typeof head[i] === 'string' ? {} : head[i]; const td = el('td', { class: (hh.r ? 'r' : '') + (hh.nw ? ' nw' : '') }); if (c instanceof Node) td.append(c); else td.textContent = c ?? ''; row.append(td); });
+    tb.append(row);
+  }
+  t.append(tb);
+  if (foot) { const tf = el('tfoot'), fr = el('tr'); foot.forEach((c, i) => { const hh = typeof head[i] === 'string' ? {} : head[i]; fr.append(el('td', { class: hh.r ? 'r' : '', text: c ?? '' })); }); tf.append(fr); t.append(tf); }
+  return t;
+}
+function chip(o) {
+  const map = { warn: ['warn', '⚠'], excl: ['muted', '–'], paid: ['good', '✔'], 'po-late': ['crit', '⚠'], po: ['info', '●'], late: ['crit', '⚠'], collect: ['info', '●'] };
+  const [cls, icon] = map[o.kind] || ['muted', ''];
+  const text = o.status.replace(/^[⚠✔]\s*/, '');
+  return el('span', { class: 'chip ' + cls }, icon + ' ', text);
+}
+
+/* ------------------------------------------------------------ chart definitions */
+const SER = { won: { name: 'Confirmed (PO received)', color: 'var(--won)' }, pipe: { name: 'Pipeline (PO awaited)', color: 'var(--pipe)' }, recd: { name: 'Received', color: 'var(--recd)' }, excl: { name: 'On hold / Lost', color: 'var(--excl)' } };
+function weekRange(M, w) { const s = addDays(M.FYStart, (w - 1) * 7); const e = addDays(s, 6) > M.FYEnd ? M.FYEnd : addDays(s, 6); return `${fmtDs(s)} – ${fmtDs(e)}`; }
+function weekBuckets(M, rows) {
+  const startW = Math.max(1, Math.min(M.curWeek, M.lastWeek + 1));
+  const cats = [{ key: 'past', label: 'Past due', tip: `Past due (before ${fmtD(TODAY)})` }];
+  for (let w = startW; w <= M.lastWeek; w++) cats.push({ key: w, label: 'W' + w, tip: `Week ${w} · ${weekRange(M, w)}`, now: w === M.curWeek });
+  cats.push({ key: 'next', label: 'Next FY', tip: `Next FY (after ${fmtD(M.FYEnd)})` });
+  return { cats, startW };
+}
+const CHARTS = {
+  due: {
+    legend: [SER.won, SER.pipe],
+    data() {
+      const M = state.model, { cats, startW } = weekBuckets(M, null), idx = new Map(cats.map((c, i) => [c.key, i]));
+      const D = dues(filtered()); const nod = D.some(d => !d.date); if (nod) cats.push({ key: 'nod', label: 'No date', tip: 'No valid date in the Excel' });
+      const won = cats.map(() => 0), pipe = cats.map(() => 0), cnt = cats.map(() => 0);
+      for (const d of D) {
+        let k; if (!d.date) k = 'nod'; else if (d.date < TODAY) k = 'past'; else if (d.date > M.FYEnd) k = 'next'; else k = Math.max(startW, M.weekOf(d.date));
+        const i = idx.has(k) ? idx.get(k) : cats.length - 1;
+        (isWon(d.o) ? won : pipe)[i] += d.amt; cnt[i]++;
+      }
+      return { cats, won, pipe, cnt };
+    },
+    draw(host) { const d = this.data(); columnChart(host, { cats: d.cats, series: [SER.won, SER.pipe], values: [d.won, d.pipe], aria: 'Still to collect by due week', tipFoot: i => `${d.cnt[i]} payment(s) due` }); },
+    table() { const d = this.data(); return { head: ['When', { t: 'Confirmed', r: 1 }, { t: 'Pipeline', r: 1 }, { t: 'Total', r: 1 }, { t: 'Payments', r: 1 }], rows: d.cats.map((c, i) => ({ cells: [c.tip, inr(d.won[i]), inr(d.pipe[i]), inr(d.won[i] + d.pipe[i]), d.cnt[i]] })), foot: ['Total', inr(sum(d.won)), inr(sum(d.pipe)), inr(sum(d.won) + sum(d.pipe)), sum(d.cnt)] }; }
+  },
+  cum: {
+    legend: [SER.recd, SER.won, SER.pipe],
+    data() {
+      const M = state.model, rows = filtered(), D = dues(rows);
+      const recd = sum(rows.map(o => o.received));
+      const startW = Math.max(1, Math.min(M.curWeek, M.lastWeek));
+      const xs = [], r = [], w = [], p = [];
+      for (let wk = startW; wk <= M.lastWeek; wk++) {
+        const end = addDays(M.FYStart, wk * 7 - 1);
+        xs.push({ label: 'W' + wk, tip: `By end of week ${wk} (${fmtD(end > M.FYEnd ? M.FYEnd : end)})`, now: wk === M.curWeek });
+        r.push(recd);
+        w.push(sum(D.filter(d => isWon(d.o) && d.date && d.date <= end).map(d => d.amt)));
+        p.push(sum(D.filter(d => !isWon(d.o) && d.date && d.date <= end).map(d => d.amt)));
+      }
+      return { xs, r, w, p };
+    },
+    draw(host) { const d = this.data(); areaChart(host, { xs: d.xs, series: [{ ...SER.recd, vals: d.r }, { ...SER.won, vals: d.w }, { ...SER.pipe, vals: d.p }], aria: 'Cumulative cash in hand by week' }); },
+    table() { const d = this.data(); return { head: ['By end of', { t: 'Received', r: 1 }, { t: 'Confirmed due', r: 1 }, { t: 'Pipeline due', r: 1 }, { t: 'Total', r: 1 }], rows: d.xs.map((x, i) => ({ cells: [x.tip.replace('By end of ', ''), inr(d.r[i]), inr(d.w[i]), inr(d.p[i]), inr(d.r[i] + d.w[i] + d.p[i])] })) }; }
+  },
+  month: {
+    legend: [SER.recd, SER.won, SER.pipe],
+    data() {
+      const M = state.model, rows = filtered(), D = dues(rows);
+      const months = []; for (let i = 0; i < 12; i++) months.push(new Date(M.FYStart.getFullYear(), M.FYStart.getMonth() + i, 1));
+      const cats = [{ key: 'before', label: 'Earlier', tip: `Before ${MON[months[0].getMonth()]} ${months[0].getFullYear()}` }]
+        .concat(months.map(d => ({ key: d.getFullYear() * 12 + d.getMonth(), label: MON[d.getMonth()] + " '" + String(d.getFullYear()).slice(2), tip: `${MON[d.getMonth()]} ${d.getFullYear()}`, now: d.getFullYear() === TODAY.getFullYear() && d.getMonth() === TODAY.getMonth() })))
+        .concat([{ key: 'after', label: 'Next FY', tip: `After ${fmtD(M.FYEnd)}` }]);
+      const idx = new Map(cats.map((c, i) => [c.key, i])), first = cats[1].key, last = cats[12].key;
+      const pos = d => { const k = d.getFullYear() * 12 + d.getMonth(); return k < first ? 0 : k > last ? cats.length - 1 : idx.get(k); };
+      const r = cats.map(() => 0), w = cats.map(() => 0), p = cats.map(() => 0);
+      for (const o of rows) { if (o.actAdv && o.actAdvDate) r[pos(o.actAdvDate)] += o.actAdv; if (o.actBal && o.actBalDate) r[pos(o.actBalDate)] += o.actBal; }
+      for (const d of D) if (d.date) (isWon(d.o) ? w : p)[pos(d.date)] += d.amt;
+      // drop empty edge buckets
+      const keep = cats.map((c, i) => !(c.key === 'before' || c.key === 'after') || r[i] + w[i] + p[i] > 0);
+      const f = a => a.filter((_, i) => keep[i]);
+      return { cats: f(cats), r: f(r), w: f(w), p: f(p) };
+    },
+    draw(host) { const d = this.data(); columnChart(host, { cats: d.cats, series: [SER.recd, SER.won, SER.pipe], values: [d.r, d.w, d.p], aria: 'Received and still to come by month' }); },
+    table() { const d = this.data(); return { head: ['Month', { t: 'Received', r: 1 }, { t: 'Confirmed to come', r: 1 }, { t: 'Pipeline to come', r: 1 }, { t: 'Total', r: 1 }], rows: d.cats.map((c, i) => ({ cells: [c.tip, inr(d.r[i]), inr(d.w[i]), inr(d.p[i]), inr(d.r[i] + d.w[i] + d.p[i])] })), foot: ['Total', inr(sum(d.r)), inr(sum(d.w)), inr(sum(d.p)), inr(sum(d.r) + sum(d.w) + sum(d.p))] }; }
+  },
+  book: {
+    legend: [SER.won, SER.pipe],
+    data() {
+      const M = state.model, rows = filtered().filter(o => o.type !== 'Excluded' && o.value);
+      const startW = Math.max(1, Math.min(M.curWeek, M.lastWeek + 1));
+      const cats = [{ key: 'before', label: 'Earlier', tip: `Before week ${startW} (PO date already passed)` }];
+      for (let w = startW; w <= M.lastWeek; w++) cats.push({ key: w, label: 'W' + w, tip: `Week ${w} · ${weekRange(M, w)}`, now: w === M.curWeek });
+      cats.push({ key: 'next', label: 'Next FY', tip: 'Next FY' });
+      const idx = new Map(cats.map((c, i) => [c.key, i]));
+      const w = cats.map(() => 0), p = cats.map(() => 0), cnt = cats.map(() => 0);
+      for (const o of rows) { if (o.week === null) continue; const i = o.week < startW ? 0 : o.week > M.lastWeek ? cats.length - 1 : idx.get(o.week); (isWon(o) ? w : p)[i] += o.value; cnt[i]++; }
+      if (w[0] + p[0] === 0) { cats.shift(); w.shift(); p.shift(); cnt.shift(); }
+      return { cats, w, p, cnt };
+    },
+    draw(host) { const d = this.data(); columnChart(host, { cats: d.cats, series: [SER.won, SER.pipe], values: [d.w, d.p], aria: 'Expected PO bookings by week', tipFoot: i => `${d.cnt[i]} order(s)` }); },
+    table() { const d = this.data(); return { head: ['Order week', { t: 'Confirmed', r: 1 }, { t: 'Pipeline', r: 1 }, { t: 'Total', r: 1 }, { t: 'Orders', r: 1 }], rows: d.cats.map((c, i) => ({ cells: [c.tip, inr(d.w[i]), inr(d.p[i]), inr(d.w[i] + d.p[i]), d.cnt[i]] })), foot: ['Total', inr(sum(d.w)), inr(sum(d.p)), inr(sum(d.w) + sum(d.p)), sum(d.cnt)] }; }
+  },
+  stage: {
+    legend: [SER.won, SER.pipe, SER.excl],
+    data() {
+      const rows = filtered(), order = state.model.stages.map(s => s[0]);
+      const g = new Map(); for (const o of rows) { const k = o.stage || '(blank)'; const a = g.get(k) || { n: 0, v: 0, pend: 0, recd: 0, type: o.type }; a.n++; a.v += o.value || 0; a.pend += o.pending; a.recd += o.received; g.set(k, a); }
+      const keys = [...g.keys()].sort((a, b) => { const ia = order.indexOf(a), ib = order.indexOf(b); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib); });
+      return keys.map(k => ({ stage: k, ...g.get(k) }));
+    },
+    draw(host) {
+      const col = t => t === 'Won' ? SER.won.color : t === 'Excluded' ? SER.excl.color : SER.pipe.color;
+      const tname = t => t === 'Won' ? 'Confirmed' : t === 'Excluded' ? 'On hold / Lost' : t === '?' ? 'Not in stage list' : 'Pipeline';
+      hbarChart(host, { aria: 'Order value by stage', series: [SER.pipe], rows: this.data().map(s => ({ label: s.stage, vals: [s.v], colors: [col(s.type)], title: `${s.stage} · ${tname(s.type)}`, tipRows: [{ value: inr(s.v), name: 'Order value', color: col(s.type), kind: 'rect' }, { value: inr(s.pend), name: 'Still to collect' }, { value: inr(s.recd), name: 'Received' }], foot: `${s.n} order(s)` })) });
+    },
+    table() { const d = this.data(); return { head: ['Stage', 'Type', { t: 'Orders', r: 1 }, { t: 'Order value', r: 1 }, { t: 'Received', r: 1 }, { t: 'Still to collect', r: 1 }], rows: d.map(s => ({ cells: [s.stage, s.type === 'Won' ? 'Confirmed' : s.type, s.n, inr(s.v), inr(s.recd), inr(s.pend)] })), foot: ['Total', '', sum(d.map(s => s.n)), inr(sum(d.map(s => s.v))), inr(sum(d.map(s => s.recd))), inr(sum(d.map(s => s.pend)))] }; }
+  },
+  cust: {
+    legend: [SER.won, SER.pipe],
+    data() {
+      const g = new Map(); for (const o of filtered()) { if (!(o.pending > 0)) continue; const a = g.get(o.cust) || { w: 0, p: 0, n: 0 }; (isWon(o) ? (a.w += o.pending) : (a.p += o.pending)); a.n++; g.set(o.cust, a); }
+      return [...g.entries()].map(([c, a]) => ({ cust: c, ...a, t: a.w + a.p })).sort((a, b) => b.t - a.t);
+    },
+    draw(host) {
+      const all = this.data(), top = all.slice(0, 10), rest = all.slice(10);
+      hbarChart(host, { aria: 'Top customers by amount still to collect', series: [SER.won, SER.pipe], rows: top.map(c => ({ label: c.cust, title: c.cust, vals: [c.w, c.p], foot: `${c.n} order(s)` })) });
+      if (rest.length) host.append(el('div', { class: 'small muted', style: 'margin-top:4px', text: `+ ${rest.length} more customer(s) with ${inr(sum(rest.map(c => c.t)))} still to collect – see Table.` }));
+    },
+    table() { const d = this.data(); return { head: ['Customer', { t: 'Orders', r: 1 }, { t: 'Confirmed', r: 1 }, { t: 'Pipeline', r: 1 }, { t: 'Still to collect', r: 1 }], rows: d.map(c => ({ cells: [c.cust, c.n, inr(c.w), inr(c.p), inr(c.t)] })), foot: ['Total', sum(d.map(c => c.n)), inr(sum(d.map(c => c.w))), inr(sum(d.map(c => c.p))), inr(sum(d.map(c => c.t)))] }; }
+  }
+};
+const sum = a => a.reduce((x, y) => x + (y || 0), 0);
+
+/* ------------------------------------------------------------ render */
+function renderLegend(node, items) { node.textContent = ''; for (const s of items) node.append(el('span', {}, el('span', { class: 'sw', style: `background:${s.color}` }), s.name)); }
+function renderCard(card) {
+  const id = card.dataset.chart, def = CHARTS[id], mode = state.views[id] || 'chart';
+  const plot = $('.plot', card), tw = $('.tablewrap', card), leg = $('.legend', card);
+  renderLegend(leg, def.legend);
+  const [bc, bt] = card.querySelectorAll('.vt button'); bc.setAttribute('aria-pressed', mode === 'chart'); bt.setAttribute('aria-pressed', mode === 'table');
+  if (mode === 'chart') { plot.hidden = false; tw.hidden = true; leg.hidden = false; def.draw(plot); plot.dataset.w = plot.clientWidth; }
+  else { plot.hidden = true; leg.hidden = true; tw.hidden = false; tw.textContent = ''; const t = def.table(); tw.append(tableEl(t.head, t.rows, t.foot)); }
+}
+const ICONS = {
+  rupee: '<path d="M7 4h10M7 8.5h10M13 4c3.8 0 3.8 9 0 9H7l7 7"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  alert: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>',
+  clip: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'
+};
+const ICOBG = { blue: '#1e40af,#3b82f6', indigo: '#4338ca,#818cf8', cyan: '#0e7490,#22d3ee', red: '#b91c1c,#f87171', slate: '#475569,#94a3b8', orange: '#c2410c,#fb923c', sky: '#0369a1,#38bdf8' };
+function tile(label, value, full, sub, icon, tone) {
+  const ico = el('div', { class: 't-ico', style: `background-image:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 58%),linear-gradient(135deg,${ICOBG[tone]})` });
+  ico.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${ICONS[icon]}</svg>`;
+  return el('section', { class: 'card tile glass' }, el('div', { class: 't-head' }, ico, el('div', { class: 't-label', text: label })), el('div', { class: 't-val', text: value }), full ? el('div', { class: 't-full num', text: full }) : null, sub ? el('div', { class: 't-sub' }, sub) : null);
+}
+function render() {
+  const M = state.model, rows = filtered(), D = dues(rows);
+  $('#fCount').textContent = `${rows.length} of ${M.rows.length} orders`;
+  const value = sum(rows.filter(o => o.type !== 'Excluded').map(o => o.value)), recd = sum(rows.map(o => o.received)), pend = sum(rows.map(o => o.pending));
+  const pendW = sum(rows.filter(isWon).map(o => o.pending)), pendP = pend - pendW;
+  const in30 = addDays(TODAY, 30);
+  const B = { past: 0, n30: 0, later: 0, next: 0, nod: 0 };
+  for (const d of D) { if (!d.date) B.nod += d.amt; else if (d.date < TODAY) B.past += d.amt; else if (d.date <= in30) B.n30 += d.amt; else if (d.date <= M.FYEnd) B.later += d.amt; else B.next += d.amt; }
+  // hero
+  $('#hBig').textContent = inr(pend);
+  const hl = $('#hLine'); hl.textContent = '';
+  hl.append('of ', el('b', { text: inr(value) }), ' order value  ·  Confirmed ', el('b', { text: inrc(pendW) }), '  ·  Pipeline ', el('b', { text: inrc(pendP) }));
+  const segs = [['past', '⚠ Past due', '--crit'], ['n30', 'Due in next 30 days', '--u1'], ['later', 'Due later this FY', '--u2'], ['next', 'Next FY', '--u3'], ['nod', 'No date', '--nodate']].filter(s => B[s[0]] > 0 || ['past', 'n30', 'later'].includes(s[0]));
+  const seg = $('#hSeg'), leg = $('#hLeg'); seg.textContent = ''; leg.textContent = '';
+  const tot = sum(segs.map(s => B[s[0]]));
+  seg.setAttribute('aria-label', segs.map(s => `${s[1].replace('⚠ ', '')} ${inr(B[s[0]])}`).join(', '));
+  for (const [k, name, v] of segs) {
+    if (B[k] > 0) {
+      const share = B[k] / tot; const blk = el('div', { style: `flex:${share} 1 0%;background:var(${v});color:${inkOn(v)}`, tabindex: 0, 'aria-label': `${name}: ${inr(B[k])}` });
+      seg.append(blk);
+      requestAnimationFrame(() => { const label = inrc(B[k]); if (blk.clientWidth > label.length * 7.2 + 16) blk.textContent = label; });
+      bindTip(blk, () => ({ title: name.replace('⚠ ', ''), rows: [{ color: `var(${v})`, kind: 'rect', value: inr(B[k]), name: `${(share * 100).toFixed(1)}% of still to collect` }] }));
+    }
+    leg.append(el('span', {}, el('span', { class: 'sw', style: `background:var(${v})` }), `${name}  ${inrc(B[k])}`));
+  }
+  if (tot === 0) seg.append(el('div', { style: 'flex:1;background:var(--wash);color:var(--ink2)', text: 'Nothing left to collect' }));
+  // collected
+  const cp = pct(recd, value);
+  $('#cBig').textContent = inr(recd);
+  $('#cMeter').style.width = Math.min(100, cp) + '%'; $('#cMeterWrap').setAttribute('aria-valuenow', cp.toFixed(1));
+  $('#cLine').textContent = `${cp.toFixed(1)}% of order value collected`;
+  const kv = $('#cKV'); kv.textContent = '';
+  const advExp = sum(rows.map(o => o.advAmt)), balExp = sum(rows.map(o => o.balAmt)), advRec = sum(rows.map(o => o.actAdv)), balRec = sum(rows.map(o => o.actBal));
+  [['Advance expected', inr(advExp)], ['Advance received', inr(advRec)], ['Balance expected', inr(balExp)], ['Balance received', inr(balRec)]].forEach(([a, b]) => kv.append(el('div', { text: a }), el('div', { text: b })));
+  // tiles
+  const cw = M.curWeek, wkS = addDays(M.FYStart, (cw - 1) * 7), wkE = addDays(wkS, 6);
+  const thisWeek = D.filter(d => d.date && d.date >= wkS && d.date <= wkE && d.date >= TODAY);
+  const n30 = D.filter(d => d.date && d.date >= TODAY && d.date <= in30);
+  const past = D.filter(d => d.date && d.date < TODAY);
+  const pipeOpen = rows.filter(o => o.type === 'Pipeline' && o.received === 0 && o.value), poLate = pipeOpen.filter(o => o.kind === 'po-late');
+  const won = rows.filter(isWon), pipe = rows.filter(o => o.type === 'Pipeline');
+  const tiles = $('#tiles'); tiles.textContent = '';
+  tiles.append(
+    tile('Order value', inrc(value), inr(value), `${rows.filter(o => o.type !== 'Excluded').length} orders · Confirmed ${inrc(sum(won.map(o => o.value)))} · Pipeline ${inrc(sum(pipe.map(o => o.value)))}`, 'rupee', 'blue'),
+    tile('Due this week', inrc(sum(thisWeek.map(d => d.amt))), inr(sum(thisWeek.map(d => d.amt))), `Week ${cw} · ${fmtDs(wkS)} – ${fmtDs(wkE)} · ${thisWeek.length} payment(s)`, 'cal', 'indigo'),
+    tile('Due in next 30 days', inrc(sum(n30.map(d => d.amt))), inr(sum(n30.map(d => d.amt))), `${n30.length} payment(s) by ${fmtDs(in30)}`, 'clock', 'cyan'),
+    tile('Past due', inrc(sum(past.map(d => d.amt))), inr(sum(past.map(d => d.amt))), past.length ? el('span', { class: 'chip crit' }, `⚠ ${past.length} payment(s) late`) : el('span', { class: 'chip good' }, '✔ Nothing late'), 'alert', past.length ? 'red' : 'slate'),
+    tile('PO follow-ups', String(pipeOpen.length), `${inr(sum(pipeOpen.map(o => o.value)))} awaiting PO`, poLate.length ? el('span', { class: 'chip crit' }, `⚠ ${poLate.length} PO week passed`) : el('span', { class: 'chip good' }, '✔ None overdue'), 'clip', 'orange'),
+    tile('Confirmed still to collect', inrc(pendW), inr(pendW), `${won.length} confirmed order(s)`, 'check', 'sky')
+  );
+  document.querySelectorAll('[data-chart]').forEach(renderCard);
+  renderSchedule(rows); renderPO(rows); renderAll(rows);
+}
+function renderSchedule(rows) {
+  const lim = addDays(TODAY, 45);
+  const D = dues(rows).filter(d => d.date && d.date <= lim).sort((a, b) => a.date - b.date);
+  const box = $('#sched'); box.textContent = '';
+  box.append(tableEl([{ t: 'Due date', nw: 1 }, { t: 'When', nw: 1 }, 'Customer', 'Project / PO', 'Part', { t: 'Amount', r: 1 }, 'Type'], D.map(d => {
+    const dd = dayDiff(d.date, TODAY);
+    const when = dd < 0 ? el('span', { class: 'chip crit' }, `⚠ ${-dd} day(s) late`) : dd === 0 ? el('span', { class: 'chip warn' }, 'Today') : el('span', { class: 'chip ' + (dd <= 7 ? 'info' : 'muted') }, `in ${dd} day(s)`);
+    return { cells: [fmtD(d.date), when, d.o.cust, String(d.o.proj), d.part, inr(d.amt), isWon(d.o) ? 'Confirmed' : 'Pipeline'] };
+  }), ['Total', '', `${D.length} payment(s)`, '', '', inr(sum(D.map(d => d.amt))), ''], { empty: 'No payments due in the next 45 days.' }));
+  $('#schedSub').textContent = `Who pays, how much, and when, up to ${fmtD(lim)}.`;
+}
+function renderPO(rows) {
+  const P = rows.filter(o => o.type === 'Pipeline' && o.received === 0 && o.value).sort((a, b) => (a.week ?? 999) - (b.week ?? 999) || b.value - a.value);
+  const box = $('#poList'); box.textContent = '';
+  const poChip = o => {
+    if (o.kind === 'po-late') return el('span', { class: 'chip crit' }, '⚠ PO week passed');
+    if (o.kind !== 'po') return chip(o);
+    const wks = o.week - state.model.curWeek;
+    return el('span', { class: 'chip ' + (wks <= 1 ? 'warn' : 'info') }, wks <= 0 ? '● This week' : `● In ${wks} week${wks > 1 ? 's' : ''}`);
+  };
+  box.append(tableEl([{ t: 'Week', nw: 1 }, { t: 'Order date', nw: 1 }, 'Customer', 'Stage', { t: 'Value', r: 1 }, { t: 'Follow up', nw: 1 }], P.map(o => ({ cells: [o.week ? 'W' + o.week : '—', fmtD(o.orderDate), o.cust, o.stage, inr(o.value), poChip(o)] })),
+    ['Total', '', `${P.length} order(s)`, '', inr(sum(P.map(o => o.value))), ''], { empty: 'No pipeline orders waiting for a PO.' }));
+}
+const ALL_COLS = [
+  { k: 'sl', t: 'Sl', r: 1, v: o => o.sl ?? '', s: o => o.sl ?? o.row },
+  { k: 'cust', t: 'Customer', v: o => o.cust, s: o => o.cust.toLowerCase() },
+  { k: 'proj', t: 'Project / PO', v: o => String(o.proj), s: o => String(o.proj).toLowerCase() },
+  { k: 'stage', t: 'Stage', v: o => o.stage, s: o => o.stage },
+  { k: 'week', t: 'Week', r: 1, v: o => o.week ? 'W' + o.week : '—', s: o => o.week ?? 999 },
+  { k: 'value', t: 'Order value', r: 1, v: o => inr(o.value), s: o => o.value || 0 },
+  { k: 'pct', t: 'Adv %', r: 1, v: o => Math.round(o.pct * 100) + '%' + (o.pctBlank ? '*' : ''), s: o => o.pct },
+  { k: 'advAmt', t: 'Advance', r: 1, v: o => inr(o.advAmt), s: o => o.advAmt },
+  { k: 'advDate', t: 'Adv. due', nw: 1, v: o => o.type === 'Excluded' ? '—' : o.advAmt > 0 ? fmtD(o.advDate) : 'No advance', s: o => o.advDate ? +o.advDate : 9e15 },
+  { k: 'balAmt', t: 'Balance', r: 1, v: o => inr(o.balAmt), s: o => o.balAmt },
+  { k: 'balDate', t: 'Bal. due', nw: 1, v: o => o.type === 'Excluded' ? '—' : o.balAmt > 0 ? fmtD(o.balDate) : 'No balance', s: o => o.balDate ? +o.balDate : 9e15 },
+  { k: 'received', t: 'Received', r: 1, v: o => inr(o.received), s: o => o.received },
+  { k: 'pending', t: 'Still to collect', r: 1, v: o => inr(o.pending), s: o => o.pending },
+  { k: 'status', t: 'Status / next action', v: o => chip(o), s: o => o.status }
+];
+function renderAll(rows) {
+  const c = ALL_COLS.find(x => x.k === state.sort.key) || ALL_COLS[0], dir = state.sort.dir;
+  const sorted = rows.slice().sort((a, b) => { const x = c.s(a), y = c.s(b); return (x < y ? -1 : x > y ? 1 : 0) * dir; });
+  const box = $('#allOrders'); box.textContent = '';
+  box.append(tableEl(ALL_COLS, sorted.map(o => ({ cls: o.type === 'Excluded' ? 'row-excl' : '', cells: ALL_COLS.map(col => col.v(o)) })),
+    ['', `${rows.length} order(s)`, '', '', '', inr(sum(rows.map(o => o.value))), '', inr(sum(rows.map(o => o.advAmt))), '', inr(sum(rows.map(o => o.balAmt))), '', inr(sum(rows.map(o => o.received))), inr(sum(rows.map(o => o.pending))), ''],
+    { sortKey: state.sort.key, sortDir: dir, onSort: k => { state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : 1 }; renderAll(filtered()); } }));
+  box.append(el('div', { class: 'small muted', style: 'padding:6px 2px', text: '* Advance % left blank in the Excel, so the default from Settings is used.' }));
+}
+function renderBanners() {
+  const M = state.model, b = $('#banners'); b.textContent = '';
+  const issues = M.rows.filter(o => o.kind === 'warn');
+  if (issues.length) b.append(el('div', { class: 'banner warn' }, el('span', { text: '⚠' }), el('div', {}, el('b', { text: `${issues.length} row(s) in the Excel need attention: ` }), issues.slice(0, 6).map(o => `row ${o.row} (${o.cust}) – ${o.status.replace('⚠ ', '')}`).join(' · ') + (issues.length > 6 ? ' …' : ''))));
+  // cross-check against the Excel's own calculated totals
+  const val = sum(M.rows.filter(o => o.type !== 'Excluded').map(o => o.value)), recd = sum(M.rows.map(o => o.received)), pend = sum(M.rows.map(o => o.pending));
+  const k = M.kpi, kv = k['active pipeline value'], kr = k['total received so far'], kp = k['pending collection'];
+  const ka = k['total advance expected'], kb = k['total balance expected'];
+  const adv = sum(M.rows.map(o => o.advAmt)), bal = sum(M.rows.map(o => o.balAmt));
+  if (typeof kv === 'number' && typeof kr === 'number' && typeof kp === 'number') {
+    const ok = Math.abs(kv - val) < 1 && Math.abs(kr - recd) < 1 && Math.abs(kp - pend) < 1 &&
+      (typeof ka !== 'number' || Math.abs(ka - adv) < 1) && (typeof kb !== 'number' || Math.abs(kb - bal) < 1);
+    if (ok) b.append(el('div', { class: 'banner ok' }, el('span', { text: '✔' }), el('div', {}, el('b', { text: 'Matches the Excel. ' }), `Order value ${inr(val)}, received ${inr(recd)} and still to collect ${inr(pend)} are the same as Weekly Cash Flow ▸ Key Numbers (advance and balance totals too).`)));
+    else b.append(el('div', { class: 'banner warn' }, el('span', { text: '⚠' }), el('div', {}, el('b', { text: 'Different from the Excel totals. ' }), `Dashboard: ${inr(val)} / ${inr(recd)} / ${inr(pend)} · Excel: ${inr(kv)} / ${inr(kr)} / ${inr(kp)}. Open the Excel, let it recalculate, save, and load it again.`)));
+  } else b.append(el('div', { class: 'banner warn' }, el('span', { text: 'ℹ' }), el('div', { text: 'The Excel was saved without calculated values (Key Numbers are empty), so the dashboard calculated everything itself. Open and save the file in Excel to enable the cross-check.' })));
+}
+function fillStageFilter() {
+  const sel = $('#fStage'), cur = state.stage; sel.textContent = ''; sel.append(el('option', { value: '', text: 'All stages' }));
+  const used = new Set(state.model.rows.map(o => o.stage).filter(Boolean));
+  const names = state.model.stages.map(s => s[0]).filter(s => used.has(s)).concat([...used].filter(s => !state.model.stages.some(x => x[0] === s)));
+  for (const s of names) sel.append(el('option', { value: s, text: s }));
+  sel.value = names.includes(cur) ? cur : ''; state.stage = sel.value;
+}
+
+/* ------------------------------------------------------------ loading (upload page first, dashboard after) */
+function b64ToBuf(b64) { const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
+function showError(msg) {
+  if ($('#app').hidden) { const e = $('#landErr'); e.hidden = false; e.textContent = ''; e.append(el('span', { text: '✘' }), el('div', {}, el('b', { text: 'Could not read that file. ' }), msg)); }
+  else $('#banners').prepend(el('div', { class: 'banner err' }, el('span', { text: '✘' }), el('div', {}, el('b', { text: 'Could not read that file. ' }), msg)));
+}
+async function load(buf) {
+  document.body.classList.add('loading');
+  $('#landErr').hidden = true;
+  try {
+    const wb = await readWorkbook(buf);
+    const model = await buildModel(wb, TODAY);
+    if (!model.rows.length) throw new Error('The tracker sheet has no orders yet.');
+    state.model = model;
+    $('#landing').hidden = true; $('#app').hidden = false;
+    const M = state.model, fy = `FY ${M.FYStart.getFullYear()}-${String(M.FYEnd.getFullYear()).slice(2)}`;
+    $('#src').textContent = `${M.rows.length} orders  ·  ${fy}  ·  Today ${fmtD(TODAY)} (week ${M.curWeek})  ·  Updated ${new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}`;
+    fillStageFilter(); renderBanners(); render();
+    window.scrollTo(0, 0);
+  } catch (err) {
+    showError(String(err && err.message || err));
+  } finally { document.body.classList.remove('loading'); }
+}
+async function loadFile(file) {
+  if (!file) return;
+  if (!/\.xlsx$/i.test(file.name)) { showError('Please choose the tracker saved as an Excel .xlsx file.'); return; }
+  const busy = $('#landBusy'); if ($('#app').hidden) busy.hidden = false;
+  try { await load(await file.arrayBuffer()); } finally { busy.hidden = true; }
+}
+
+/* ------------------------------------------------------------ events */
+$('#file').addEventListener('change', e => { loadFile(e.target.files[0]); e.target.value = ''; });
+$('#dz').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#file').click(); } });
+$('#print').addEventListener('click', () => window.print());
+$('#fType').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const t = b.dataset.t; if (state.types.has(t)) { if (state.types.size > 1) state.types.delete(t); } else state.types.add(t); document.querySelectorAll('#fType button').forEach(x => x.setAttribute('aria-pressed', state.types.has(x.dataset.t))); render(); });
+$('#fStage').addEventListener('change', e => { state.stage = e.target.value; render(); });
+let qT; $('#fQ').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { state.q = e.target.value; render(); }, 150); });
+$('#fReset').addEventListener('click', () => { state.types = new Set(['Won', 'Pipeline']); state.stage = ''; state.q = ''; $('#fQ').value = ''; $('#fStage').value = ''; document.querySelectorAll('#fType button').forEach(x => x.setAttribute('aria-pressed', state.types.has(x.dataset.t))); render(); });
+document.querySelectorAll('[data-chart]').forEach(card => {
+  const [bc, bt] = card.querySelectorAll('.vt button');
+  bc.addEventListener('click', () => { state.views[card.dataset.chart] = 'chart'; renderCard(card); });
+  bt.addEventListener('click', () => { state.views[card.dataset.chart] = 'table'; renderCard(card); });
+  new ResizeObserver(() => { const p = $('.plot', card); if (state.model && !$('#app').hidden && !p.hidden && Math.abs(p.clientWidth - (+p.dataset.w || 0)) > 4) { hideTip(); renderCard(card); } }).observe($('.plot', card));
+});
+let dragN = 0;
+const isFileDrag = e => [...(e.dataTransfer?.types || [])].includes('Files');
+addEventListener('dragenter', e => { if (!isFileDrag(e)) return; dragN++; if ($('#app').hidden) $('#dz').classList.add('over'); else $('#drop').classList.add('on'); });
+addEventListener('dragleave', () => { dragN = Math.max(0, dragN - 1); if (!dragN) { $('#drop').classList.remove('on'); $('#dz').classList.remove('over'); } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); dragN = 0; $('#drop').classList.remove('on'); $('#dz').classList.remove('over'); loadFile(e.dataTransfer.files[0]); });
+addEventListener('scroll', hideTip, { passive: true });
+window.addEventListener('error', e => showError('Dashboard error: ' + e.message));
+</script>
+</body>
+</html>
