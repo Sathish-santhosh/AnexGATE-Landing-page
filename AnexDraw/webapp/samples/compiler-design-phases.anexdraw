@@ -1,0 +1,23 @@
+<mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1400" pageHeight="900" adaptiveColors="none">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="src" value="Source Code&#xa;(x = a + b * 10;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontStyle=1;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="60" y="60" width="170" height="58" as="geometry"/></mxCell>
+    <mxCell id="lex" value="1. Lexical Analyzer&#xa;(Scanner -> Tokens)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A9CFF;fontColor=#0F172A;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="290" y="60" width="180" height="58" as="geometry"/></mxCell>
+    <mxCell id="syn" value="2. Syntax Analyzer&#xa;(Parser -> Parse Tree/AST)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#0F172A;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="530" y="60" width="190" height="58" as="geometry"/></mxCell>
+    <mxCell id="sem" value="3. Semantic Analyzer&#xa;(Type Check &amp; Scope)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;fontColor=#0F172A;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="780" y="60" width="185" height="58" as="geometry"/></mxCell>
+    <mxCell id="icg" value="4. Intermediate Code Gen&#xa;(Three-Address Code / IR)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7C3AED;fontColor=#4C1D95;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="780" y="210" width="185" height="62" as="geometry"/></mxCell>
+    <mxCell id="opt" value="5. Code Optimizer&#xa;(Dead Code, Loop Opt)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="530" y="210" width="190" height="62" as="geometry"/></mxCell>
+    <mxCell id="cg" value="6. Target Code Gen&#xa;(Assembly / Machine Code)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="280" y="210" width="190" height="62" as="geometry"/></mxCell>
+    <mxCell id="sym" value="Symbol Table Manager&#xa;(Identifiers, Types, Scope)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;fontColor=#0369A1;fontStyle=1;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="290" y="345" width="300" height="56" as="geometry"/></mxCell>
+    <mxCell id="err" value="Error Handler&#xa;(Lexical, Syntax, Semantic Errors)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE4E6;strokeColor=#E11D48;fontColor=#881337;fontStyle=1;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="650" y="345" width="315" height="56" as="geometry"/></mxCell>
+    <mxCell id="e1" style="strokeColor=#0284C7;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="src" target="lex"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e2" style="strokeColor=#2563EB;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="lex" target="syn"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e3" style="strokeColor=#7C3AED;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="syn" target="sem"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e4" style="strokeColor=#7C3AED;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="sem" target="icg"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e5" style="strokeColor=#D97706;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="icg" target="opt"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e6" style="strokeColor=#059669;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="opt" target="cg"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e7" style="dashed=1;strokeColor=#64748B;strokeWidth=1.5;" edge="1" parent="1" source="sym" target="syn"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e8" style="dashed=1;strokeColor=#E11D48;strokeWidth=1.5;" edge="1" parent="1" source="opt" target="err"><mxGeometry relative="1" as="geometry"/></mxCell>
+  </root>
+</mxGraphModel>

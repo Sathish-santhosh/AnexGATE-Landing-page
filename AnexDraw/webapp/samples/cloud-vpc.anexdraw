@@ -1,0 +1,40 @@
+<mxGraphModel dx="1500" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1500" pageHeight="850" adaptiveColors="none">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- VPC Zones -->
+    <mxCell id="vpc" value="Enterprise Cloud VPC (10.20.0.0/16)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=12;fillColor=none;strokeColor=#0A9CFF;fontColor=#0284C7;fontStyle=1;strokeWidth=2;dashed=1;" vertex="1" parent="1"><mxGeometry x="250" y="50" width="1120" height="580" as="geometry"/></mxCell>
+    <mxCell id="az1" value="Availability Zone A (10.20.1.0/24)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=12;fillColor=none;strokeColor=#7C3AED;fontColor=#7C3AED;dashed=1;" vertex="1" parent="1"><mxGeometry x="280" y="100" width="1060" height="230" as="geometry"/></mxCell>
+    <mxCell id="az2" value="Availability Zone B (10.20.2.0/24)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=12;fillColor=none;strokeColor=#10B981;fontColor=#059669;dashed=1;" vertex="1" parent="1"><mxGeometry x="280" y="365" width="1060" height="230" as="geometry"/></mxCell>
+
+    <!-- External -->
+    <mxCell id="inet" value="Internet +&#xa;Zero-Trust Edge" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="40" y="295" width="150" height="90" as="geometry"/></mxCell>
+
+    <!-- AZ-A -->
+    <mxCell id="igw1" value="IGW / Edge&#xa;Firewall A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="320" y="150" width="140" height="60" as="geometry"/></mxCell>
+    <mxCell id="alb1" value="ALB Node A&#xa;(SSL Termination)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#0284C7;fontColor=#1E3A8A;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="530" y="150" width="150" height="60" as="geometry"/></mxCell>
+    <mxCell id="app1" value="App Cluster A&#xa;(Private Compute)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="760" y="150" width="160" height="60" as="geometry"/></mxCell>
+    <mxCell id="db1" value="Primary DB&#xa;(AZ-A Writer)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#FFFFFF;strokeColor=#10B981;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="1020" y="140" width="130" height="80" as="geometry"/></mxCell>
+    <mxCell id="nat1" value="NAT Gateway A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#F59E0B;fontColor=#0F172A;" vertex="1" parent="1"><mxGeometry x="1200" y="150" width="115" height="60" as="geometry"/></mxCell>
+
+    <!-- AZ-B -->
+    <mxCell id="igw2" value="IGW / Edge&#xa;Firewall B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="320" y="425" width="140" height="60" as="geometry"/></mxCell>
+    <mxCell id="alb2" value="ALB Node B&#xa;(Active-Active)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#0284C7;fontColor=#1E3A8A;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="530" y="425" width="150" height="60" as="geometry"/></mxCell>
+    <mxCell id="app2" value="App Cluster B&#xa;(Auto-Scaling)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="760" y="425" width="160" height="60" as="geometry"/></mxCell>
+    <mxCell id="db2" value="Standby DB&#xa;(AZ-B Replica)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#FFFFFF;strokeColor=#10B981;fontColor=#0F172A;strokeWidth=2;dashed=1;" vertex="1" parent="1"><mxGeometry x="1020" y="415" width="130" height="80" as="geometry"/></mxCell>
+    <mxCell id="nat2" value="NAT Gateway B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#F59E0B;fontColor=#0F172A;" vertex="1" parent="1"><mxGeometry x="1200" y="425" width="115" height="60" as="geometry"/></mxCell>
+
+    <!-- Edges -->
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;strokeWidth=2;exitX=1;exitY=0.25;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="inet" target="igw1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="318"/><mxPoint x="220" y="180"/></Array></mxGeometry></mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;strokeWidth=2;exitX=1;exitY=0.75;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="inet" target="igw2"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="363"/><mxPoint x="220" y="455"/></Array></mxGeometry></mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#0284C7;strokeWidth=2;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="igw1" target="alb1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#7C3AED;strokeWidth=2;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="alb1" target="app1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#10B981;strokeWidth=2;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="app1" target="db1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#0284C7;strokeWidth=2;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="igw2" target="alb2"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#7C3AED;strokeWidth=2;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="alb2" target="app2"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#10B981;strokeWidth=2;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="app2" target="db2"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e9" value="Sync Replication" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#10B981;fontColor=#059669;strokeWidth=2;dashed=1;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="db1" target="db2"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#F59E0B;dashed=1;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="db1" target="nat1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#F59E0B;dashed=1;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="db2" target="nat2"><mxGeometry relative="1" as="geometry"/></mxCell>
+  </root>
+</mxGraphModel>

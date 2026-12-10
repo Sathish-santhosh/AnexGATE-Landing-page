@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" fill="none">
+  <defs>
+    <linearGradient id="shieldGrad" x1="110" y1="18" x2="210" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="100%" stop-color="#DDD6FE"/>
+    </linearGradient>
+  </defs>
+  <circle cx="160" cy="70" r="52" stroke="#7C3AED" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M160 22l42 16v30c0 27-18 46-42 54-24-8-42-27-42-54V38l42-16Z" fill="url(#shieldGrad)" stroke="#7C3AED" stroke-width="2"/>
+  <path d="M146 70l10 10 20-22" stroke="#7C3AED" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="48" r="5" fill="#0A9CFF" fill-opacity="0.25" stroke="#0A9CFF" stroke-width="1.5"/>
+  <circle cx="228" cy="48" r="5" fill="#10B981" fill-opacity="0.25" stroke="#10B981" stroke-width="1.5"/>
+  <circle cx="92" cy="92" r="5" fill="#10B981" fill-opacity="0.25" stroke="#10B981" stroke-width="1.5"/>
+  <circle cx="228" cy="92" r="5" fill="#0A9CFF" fill-opacity="0.25" stroke="#0A9CFF" stroke-width="1.5"/>
+</svg>

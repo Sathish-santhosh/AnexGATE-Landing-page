@@ -1,0 +1,170 @@
+/* 55 CSS Hero Background Effects from anexgate-100-light.html */
+:root {
+  --ag-n: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+  --ag-wa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='%2338bdf8' fill-opacity='.4' d='M0 60Q150 0 300 60T600 60T900 60T1200 60V120H0Z'/%3E%3C/svg%3E");
+  --ag-wb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='%23f472b6' fill-opacity='.3' d='M0 60Q150 0 300 60T600 60T900 60T1200 60V120H0Z'/%3E%3C/svg%3E");
+  --ag-wc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='%2314b8a6' fill-opacity='.35' d='M0 60Q150 0 300 60T600 60T900 60T1200 60V120H0Z'/%3E%3C/svg%3E");
+}
+
+.ag100-wrap { position: absolute; inset: 0; overflow: hidden; }
+.ag100-wrap.inv { filter: invert(1) hue-rotate(180deg); }
+.ag100-bg { position: absolute; inset: 0; overflow: hidden; }
+.ag100-bg::before, .ag100-bg::after { content: ""; position: absolute; inset: 0; }
+
+@keyframes agRot { to { transform: rotate(1turn); } }
+@keyframes agFl { 50% { transform: translate(40px, -50px) scale(1.15); } }
+@keyframes agHue { to { filter: hue-rotate(360deg); } }
+@keyframes agG { 0%, 100% { background-position: 0 50%; } 50% { background-position: 100% 50%; } }
+@keyframes agMv { to { background-position: 1200px 0; } }
+@keyframes agMvd { to { background-position: 240px 240px; } }
+@keyframes agBr { 50% { opacity: .35; } }
+@keyframes agSw { from { transform: translateX(-100%) skewX(-20deg); } to { transform: translateX(400%) skewX(-20deg); } }
+@keyframes agZm { to { transform: scale(1.5); } }
+@keyframes agGr { 25% { transform: translate(-30px, 20px); } 50% { transform: translate(20px, -40px); } 75% { transform: translate(-10px, 30px); } }
+@keyframes agFl2 { from { transform: translate(-10vw, -10vh); } to { transform: translate(90vw, 40vh); } }
+@keyframes agOrb { from { transform: rotate(0) translateX(20vw) rotate(0); } to { transform: rotate(1turn) translateX(20vw) rotate(-1turn); } }
+@keyframes agRise { to { transform: translateY(-80vh) scale(1.3); } }
+@keyframes agCl { to { transform: translateX(160vw); } }
+@keyframes agSway { from { transform: rotate(-25deg); } to { transform: rotate(25deg); } }
+@keyframes agSway2 { from { transform: skewX(-15deg) scaleY(.7); } to { transform: skewX(15deg) scaleY(1.1); } }
+@keyframes agScan { to { transform: translateY(500%); } }
+@keyframes agSlx { to { transform: translateX(162px); } }
+@keyframes agGl { 20% { transform: translate(8px, -14px); } 40% { transform: translate(-12px, 10px); } 60% { transform: translate(6px, 22px); } 80% { transform: translate(-4px, -8px); } }
+@keyframes agBeat { 50% { filter: brightness(1.5) saturate(1.3); } }
+@keyframes heroLogoCircleZoom {
+  0%, 100% { transform: scale(0.94); opacity: 0.85; }
+  50% { transform: scale(1.10); opacity: 1; }
+}
+@keyframes heroRingZoom {
+  0%, 100% { transform: scale(0.90); opacity: 0.35; }
+  50% { transform: scale(1.18); opacity: 0.80; }
+}
+@keyframes agBx { to { transform: translateX(100vw); } }
+@keyframes agEq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+@keyframes agRing { from { transform: scale(.2); opacity: 1; } to { transform: scale(4); opacity: 0; } }
+
+.ag100-bg.e6 { background: #f0f9ff; }
+.ag100-bg.e6::before { background: repeating-radial-gradient(circle at 30% 40%, transparent 0 30px, #3B82F633 31px 34px); animation: agZm 8s ease-in-out infinite alternate; }
+.ag100-bg.e7 { background: linear-gradient(#0ea5e922 1px, transparent 1px) 0 0/60px 60px, linear-gradient(90deg, #0ea5e922 1px, transparent 1px) 0 0/60px 60px; background-color: #eef5ff; animation: agMvd 10s linear infinite; }
+.ag100-bg.e8 { background: radial-gradient(#6366f166 2px, transparent 2.5px) 0 0/30px 30px; background-color: #f5f7ff; animation: agMvd 12s linear infinite; }
+.ag100-bg.e10 { background: conic-gradient(#dbeafe 25%, #fff 0 50%, #dbeafe 0 75%, #fff 0) 0 0/80px 80px; animation: agMvd 10s linear infinite; }
+.ag100-bg.e11 { background: linear-gradient(90deg, #ffd1ff, #c1f0ff, #d1ffd6, #fff3b0, #ffd1ff) 0 0/1200px 100%; animation: agMv 12s linear infinite; }
+.ag100-bg.e12 { background: radial-gradient(circle at 30% 20%, #fff, #e9d5ff 40%, #bfdbfe 70%, #fbcfe8); }
+.ag100-bg.e12::before { inset: auto; top: 0; left: 0; width: 60vmax; height: 60vmax; background: radial-gradient(#fff, transparent 60%); animation: agFl2 10s ease-in-out infinite alternate; }
+.ag100-bg.e13 { background: #0b0f1f; box-shadow: inset 0 0 150px #6366f1, inset 0 0 320px #ec4899; animation: agHue 8s linear infinite; }
+.ag100-bg.e14 { background: radial-gradient(circle 260px at var(--x, 50%) var(--y, 40%), #fff, transparent), radial-gradient(circle 520px at var(--x, 50%) var(--y, 40%), #a5b4fc99, transparent), #e8edff; }
+.ag100-bg.e15 { background: #f1f5f9; }
+.ag100-bg.e15::before, .ag100-bg.e15::after { inset: auto; left: 50%; top: 50%; width: 40vmax; height: 40vmax; margin: -20vmax; background: radial-gradient(#60a5fa99, transparent 70%); animation: agOrb 12s linear infinite; }
+.ag100-bg.e15::after { background: radial-gradient(#f472b699, transparent 70%); animation-delay: -6s; }
+.ag100-bg.e16 { background: #fffbeb; }
+.ag100-bg.e16::before { inset: -60%; background: repeating-conic-gradient(#fde68a 0 8deg, #fff7ed 8deg 16deg); animation: agRot 60s linear infinite; }
+.ag100-bg.e16::after { background: radial-gradient(circle at 50% 120%, #fff, transparent 60%); }
+.ag100-bg.e18 { background: linear-gradient(120deg, #c7d2fe, #fbcfe8); }
+.ag100-bg.e18::before { background: linear-gradient(60deg, #fff6 0 30%, transparent 30% 55%, #fff4 55% 70%, transparent 70%); animation: agFl 14s ease-in-out infinite; }
+.ag100-bg.e19 { background: var(--ag-n), linear-gradient(135deg, #fff7ed, #ffe4e6); }
+.ag100-bg.e19::before { inset: -100px; background: var(--ag-n); animation: agGr .6s steps(4) infinite; }
+.ag100-bg.e20 { background: linear-gradient(#e0f7ff, #fff); }
+.ag100-bg.e20::before, .ag100-bg.e20::after { inset: auto 0 0; height: 160px; background: var(--ag-wa) repeat-x 0 0/1200px 160px; animation: agMv 14s linear infinite; }
+.ag100-bg.e20::after { height: 120px; background-image: var(--ag-wb); background-size: 1200px 120px; animation-duration: 9s; animation-direction: reverse; }
+.ag100-bg.e21 { background: repeating-linear-gradient(90deg, #c7d2fe 0 8%, #e0e7ff 8% 16%); }
+.ag100-bg.e21::before { background: repeating-linear-gradient(90deg, transparent 0 10%, #fff9 10% 20%); animation: agBr 4s ease-in-out infinite; }
+.ag100-bg.e22 { background: linear-gradient(#fff1f2, #ffedd5); }
+.ag100-bg.e22::before, .ag100-bg.e22::after { inset: auto; left: 20%; bottom: -20vmax; width: 30vmax; height: 30vmax; border-radius: 50%; background: radial-gradient(#fb923c, #f472b6); filter: blur(40px); opacity: .6; animation: agRise 12s ease-in-out infinite alternate; }
+.ag100-bg.e22::after { left: auto; right: 15%; background: radial-gradient(#a78bfa, #3B82F6); animation-delay: -6s; }
+.ag100-bg.e23 { background: #fffaf0; }
+.ag100-bg.e23::before { background: radial-gradient(ellipse at 0 0, #fb923cbb, transparent 55%), radial-gradient(ellipse at 100% 100%, #f472b6bb, transparent 55%); animation: agBr 6s ease-in-out infinite; }
+.ag100-bg.e24 { background: linear-gradient(135deg, #a5b4fc, #f9a8d4, #fde68a); }
+.ag100-bg.e24::before, .ag100-bg.e24::after { inset: auto; top: 15%; left: 10%; width: 40vw; height: 60vh; background: #fff5; backdrop-filter: blur(20px); border: 1px solid #fff9; border-radius: 32px; animation: agFl 10s ease-in-out infinite; }
+.ag100-bg.e24::after { left: auto; right: 10%; top: 25%; animation-delay: -5s; }
+.ag100-bg.e25 { background: linear-gradient(#7dd3fc, #e0f2fe); }
+.ag100-bg.e25::before, .ag100-bg.e25::after { inset: auto; top: 15%; left: -30%; width: 60vw; height: 20vh; border-radius: 50%; background: #fff; filter: blur(30px); animation: agCl 40s linear infinite; }
+.ag100-bg.e25::after { top: 55%; opacity: .8; animation-duration: 60s; animation-delay: -20s; }
+.ag100-bg.e26 { background: #f8fafc; }
+.ag100-bg.e26::before { background: repeating-linear-gradient(100deg, #bfdbfe99 0 6%, transparent 6% 12%, #fbcfe899 12% 16%, transparent 16% 24%); background-size: 200% 100%; filter: blur(8px); animation: agG 12s ease-in-out infinite; }
+.ag100-bg.e27 { background: radial-gradient(#052e1c, #020a06); }
+.ag100-bg.e27::before { inset: -30%; border-radius: 50%; background: conic-gradient(transparent 70%, #22c55e99); animation: agRot 5s linear infinite; }
+.ag100-bg.e27::after { background: repeating-radial-gradient(circle, #22c55e44 0 1px, transparent 1px 80px); }
+.ag100-bg.e28 { background: linear-gradient(#1e1b4b, #be185d 60%, #fb923c); }
+.ag100-bg.e28::before { background: radial-gradient(circle at 50% 100%, #fde68a, transparent 55%); animation: agBr 5s ease-in-out infinite; }
+.ag100-bg.e29 { background: #0a0a1a; }
+.ag100-bg.e29::before, .ag100-bg.e29::after { inset: auto; bottom: -10%; left: 30%; height: 150%; width: 15%; transform-origin: 50% 100%; background: linear-gradient(0deg, transparent, #60a5fa88); animation: agSway 6s ease-in-out infinite alternate; }
+.ag100-bg.e29::after { left: 55%; background: linear-gradient(0deg, transparent, #f472b688); animation-direction: alternate-reverse; }
+.ag100-bg.e30 { background: radial-gradient(circle at 70% 30%, #422006, #0c0a09 60%); }
+.ag100-bg.e30::before { background: linear-gradient(110deg, transparent 40%, #fbbf2466 50%, transparent 60%); background-size: 250% 100%; animation: agG 5s ease-in-out infinite; }
+.ag100-bg.e31 { background: linear-gradient(#050816, #1e1b4b); }
+.ag100-bg.e31::before { inset: 50% -50% -50%; background: linear-gradient(#22d3ee99 1px, transparent 1px) 0 0/60px 60px, linear-gradient(90deg, #22d3ee99 1px, transparent 1px) 0 0/60px 60px; transform: perspective(300px) rotateX(60deg); animation: agMvd 8s linear infinite; }
+.ag100-bg.e32 { background: linear-gradient(#1a0033, #5b0f6b 60%, #ff5e8a); }
+.ag100-bg.e32::before { inset: auto; left: 50%; bottom: 22%; width: 36vmin; height: 36vmin; margin-left: -18vmin; border-radius: 50%; background: linear-gradient(#fde047, #ec4899); animation: agBr 4s ease-in-out infinite; }
+.ag100-bg.e32::after { inset: auto 0 0; height: 22%; background: repeating-linear-gradient(90deg, #f0abfc66 0 2px, transparent 2px 60px), #12002b; border-top: 2px solid #f0abfc; }
+.ag100-bg.e33 { background: linear-gradient(#020617, #0f172a); }
+.ag100-bg.e33::before { background: linear-gradient(100deg, transparent 20%, #34d39999 40%, #22d3ee99 55%, #a78bfa99 70%, transparent 85%); filter: blur(50px); transform-origin: 50% 100%; animation: agSway2 9s ease-in-out infinite alternate; }
+.ag100-bg.e34 { background: radial-gradient(ellipse at 20% 30%, #7c3aed99, transparent 50%), radial-gradient(ellipse at 80% 70%, #db277799, transparent 50%), radial-gradient(ellipse at 60% 20%, #0ea5e966, transparent 40%), #05030f; animation: agHue 30s linear infinite; }
+.ag100-bg.e35 { background: radial-gradient(#fffc 1px, transparent 1.5px) 0 0/40px 40px, radial-gradient(#93c5fd99 1px, transparent 1.5px) 20px 20px/40px 40px, #030712; }
+.ag100-bg.e35::before { background: radial-gradient(#fff 1.5px, transparent 2px) 10px 5px/60px 60px; animation: agBr 3s ease-in-out infinite; }
+.ag100-bg.e36 { background: radial-gradient(#0a3a12, #010801); }
+.ag100-bg.e36::before { background: repeating-linear-gradient(transparent 0 2px, #0008 2px 4px); }
+.ag100-bg.e36::after { inset: 0 0 auto; height: 20%; background: linear-gradient(transparent, #22c55e44, transparent); animation: agScan 4s linear infinite; }
+.ag100-bg.e37 { background: #05010d; }
+.ag100-bg.e37::before { inset: -50%; background: repeating-linear-gradient(115deg, transparent 0 80px, #f43f5e99 80px 82px, transparent 82px 160px, #22d3ee99 160px 162px); animation: agSlx 3s linear infinite; }
+.ag100-bg.e38 { background: #0a0a0a; }
+.ag100-bg.e38::before { inset: -40px; background: repeating-linear-gradient(0deg, #ff004455 0 6px, transparent 6px 40px, #00ffff44 40px 46px, transparent 46px 120px); animation: agGl 1.2s steps(6) infinite; }
+.ag100-bg.e39 { background: repeating-radial-gradient(circle at 50% 120%, #0b1437 0 20px, #1E40AF 24px, #0b1437 44px); animation: agHue 10s linear infinite; }
+.ag100-bg.e39::before { background: repeating-radial-gradient(circle at 50% -20%, transparent 0 30px, #a855f799 34px, transparent 50px); mix-blend-mode: screen; animation: agZm 10s ease-in-out infinite alternate; }
+.ag100-bg.e40 { background: linear-gradient(#020617, #0c4a6e); }
+.ag100-bg.e40::before, .ag100-bg.e40::after { inset: auto 0 0; height: 200px; background: var(--ag-wc) repeat-x 0 0/1200px 200px; animation: agMv 16s linear infinite reverse; }
+.ag100-bg.e40::after { height: 140px; background-image: var(--ag-wa); background-size: 1200px 140px; animation: agMv 10s linear infinite; }
+
+.ag100-bg.f1 { background: linear-gradient(135deg, #e0e7ff, #fce7f3); }
+.ag100-bg.f1::before { width: 20%; background: linear-gradient(90deg, transparent, #fff, transparent); animation: agSw 4s ease-in-out infinite; }
+.ag100-bg.f1::after { width: 8%; left: 10%; background: linear-gradient(90deg, transparent, #fffc, transparent); animation: agSw 4s .3s ease-in-out infinite; }
+.ag100-bg.f2 { background: linear-gradient(135deg, #f1f5f9, #cbd5e1); }
+.ag100-bg.f2::before { inset: -40%; background: conic-gradient(#fff, #94a3b8, #fff, #cbd5e1, #fff, #64748b, #fff); opacity: .55; filter: blur(30px); animation: agRot 20s linear infinite; }
+.ag100-bg.f3 { background: #05060f; }
+.ag100-bg.f3::before { inset: -60%; background: conic-gradient(transparent 70%, #22d3ee, #a855f7, transparent); animation: agRot 7s linear infinite; }
+.ag100-bg.f3::after { inset: 3px; background: #05060f; border-radius: 24px; box-shadow: inset 0 0 80px #7c3aed66; }
+.ag100-bg.f4 { background: linear-gradient(#0b1030, #1a0b3b); }
+.ag100-bg.f4::before, .ag100-bg.f4::after { inset: auto; left: 8%; top: 10%; width: 28vmax; height: 28vmax; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fff9, #fff0 18%), radial-gradient(#6366f1, #1e1b4b 75%); box-shadow: inset -20px -30px 60px #0008, 0 0 80px #6366f155; animation: agFl 9s ease-in-out infinite; }
+.ag100-bg.f4::after { left: auto; right: 6%; top: auto; bottom: 8%; width: 20vmax; height: 20vmax; background: radial-gradient(circle at 30% 25%, #fff9, #fff0 18%), radial-gradient(#ec4899, #4c0519 75%); animation-delay: -4s; }
+.ag100-bg.f5 { background: #f4f7ff; }
+.ag100-bg.f5::before, .ag100-bg.f5::after { inset: auto; left: 20%; top: 12%; width: 55vmin; height: 55vmin; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fff, #fff0 20%), conic-gradient(#f9a8d4, #a5f3fc, #bbf7d0, #fde68a, #f9a8d4); opacity: .7; animation: agFl 10s ease-in-out infinite; }
+.ag100-bg.f5::after { left: auto; right: 15%; top: auto; bottom: 10%; width: 30vmin; height: 30vmin; background: radial-gradient(circle at 30% 25%, #fff, #fff0 20%), conic-gradient(#c4b5fd, #7dd3fc, #fbcfe8, #c4b5fd); animation-duration: 12s; animation-delay: -3s; }
+.ag100-bg.f6 { background: radial-gradient(circle at 20% 20%, #fda4af, transparent 40%), radial-gradient(circle at 80% 20%, #a5b4fc, transparent 40%), radial-gradient(circle at 50% 90%, #86efac, transparent 45%), #fff7ed; background-size: 140% 140%; animation: agG 10s ease infinite; }
+.ag100-bg.f6::before { background: linear-gradient(#fffa, transparent 45%); }
+.ag100-bg.f7 { background: repeating-linear-gradient(90deg, #e5e7eb 0 2px, #f3f4f6 2px 4px, #d1d5db 4px 5px); }
+.ag100-bg.f7::before { background: linear-gradient(105deg, transparent 35%, #fffc 50%, transparent 65%); background-size: 250% 100%; animation: agG 6s ease-in-out infinite; }
+.ag100-bg.f8 { background: conic-gradient(#0c0c0c 25%, #1b1b1b 0 50%, #0c0c0c 0 75%, #1b1b1b 0) 0 0/16px 16px; }
+.ag100-bg.f8::before { background: linear-gradient(110deg, transparent 35%, #fff4 50%, transparent 65%); background-size: 250% 100%; animation: agG 5s ease-in-out infinite; }
+.ag100-bg.f9 { background: radial-gradient(#fff 1px, transparent 1.5px) 0 0/80px 80px, #02030a; }
+.ag100-bg.f9::before { background: radial-gradient(#93c5fd 1px, transparent 1.5px) 0 0/40px 40px; animation: agMvd 30s linear infinite; }
+.ag100-bg.f9::after { background: radial-gradient(#fff9 1px, transparent 1.5px) 0 0/60px 60px; animation: agMvd 18s linear infinite reverse; }
+.ag100-bg.f10 { background: #070816; }
+.ag100-bg.f10::before { inset: -50%; background: repeating-linear-gradient(60deg, transparent 0 120px, #3B82F677 120px 124px, transparent 124px 240px, #a855f777 240px 244px); animation: agRot 40s linear infinite; }
+.ag100-bg.f11 { background: linear-gradient(90deg, #e2e8f0, #f8fafc 20%, #cbd5e1 40%, #f8fafc 60%, #e2e8f0 80%, #f1f5f9); }
+.ag100-bg.f11::before { background: linear-gradient(90deg, transparent 40%, #fffb 50%, transparent 60%); background-size: 200% 100%; animation: agG 6s ease-in-out infinite; }
+.ag100-bg.f12 { background: radial-gradient(circle, #7c3aed, #0b0720 65%); animation: agBeat 3s ease-in-out infinite; }
+.ag100-bg.f13 { background: radial-gradient(circle 350px at var(--x, 50%) var(--y, 50%), #6366f1aa, transparent), radial-gradient(circle 120px at var(--x, 50%) var(--y, 50%), #a5b4fc, transparent), #06070f; }
+.ag100-bg.f13::before { background: linear-gradient(#fff1 1px, transparent 1px) 0 0/40px 40px, linear-gradient(90deg, #fff1 1px, transparent 1px) 0 0/40px 40px; }
+.ag100-bg.f14 { background: #030712; }
+.ag100-bg.f14::before { inset: 0 auto 0 0; width: 3px; background: #22d3ee; box-shadow: 0 0 40px 20px #22d3ee66; animation: agBx 4s linear infinite; }
+.ag100-bg.f14::after { background: linear-gradient(#22d3ee15 1px, transparent 1px) 0 0/40px 40px, linear-gradient(90deg, #22d3ee15 1px, transparent 1px) 0 0/40px 40px; }
+.ag100-bg.f15 { background: #fff; }
+.ag100-bg.f15::before { inset: -20%; background: linear-gradient(115deg, transparent 30%, #a5b4fc 40%, #f9a8d4 50%, #fde68a 60%, transparent 70%); filter: blur(40px); animation: agFl 12s ease-in-out infinite alternate; }
+.ag100-bg.f16 { background: radial-gradient(circle at 20% 20%, #7c3aed, transparent 50%), radial-gradient(circle at 80% 80%, #06b6d4, transparent 50%), #050510; }
+.ag100-bg.f16::before, .ag100-bg.f16::after { inset: auto; top: 20%; left: 12%; width: 36vw; height: 56vh; background: linear-gradient(135deg, #fff3, #fff1); backdrop-filter: blur(18px); border: 1px solid #fff4; border-radius: 28px; animation: agFl 11s ease-in-out infinite; }
+.ag100-bg.f16::after { left: auto; right: 12%; top: 28%; animation-delay: -5s; }
+.ag100-bg.f17 { background: linear-gradient(135deg, #22d3ee44 25%, transparent 25%) 0 0/40px 40px, linear-gradient(315deg, #a855f744 25%, transparent 25%) 0 0/40px 40px; background-color: #07061a; animation: agMvd 20s linear infinite; }
+.ag100-bg.f18 { background: linear-gradient(#050816, #0b1030); }
+.ag100-bg.f18::before, .ag100-bg.f18::after { inset: auto 0 0; height: 45%; background: repeating-linear-gradient(90deg, #22d3ee 0 14px, transparent 14px 28px); -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); transform-origin: bottom; animation: agEq 1.6s ease-in-out infinite alternate; }
+.ag100-bg.f18::after { background: repeating-linear-gradient(90deg, transparent 0 7px, #a855f7 7px 21px, transparent 21px 28px); animation-duration: 2.3s; animation-delay: -.7s; }
+.ag100-bg.f19 { background: #f5f3ff; }
+.ag100-bg.f19::before, .ag100-bg.f19::after { inset: auto; left: 50%; top: 50%; width: 20vmax; height: 20vmax; margin: -10vmax; border-radius: 50%; border: 2px solid #8b5cf6; box-shadow: 0 0 40px #8b5cf655, inset 0 0 40px #8b5cf633; animation: agRing 5s ease-out infinite; }
+.ag100-bg.f19::after { border-color: #06b6d4; animation-delay: -2.5s; }
+.ag100-bg.f20 { background: linear-gradient(#fef3c7, #fce7f3 50%, #e0e7ff); }
+.ag100-bg.f20::before { inset: auto 0 -20% 0; height: 70%; background: radial-gradient(ellipse at 50% 100%, #fb923c99, #f472b655 40%, transparent 70%); animation: agBr 6s ease-in-out infinite; }
+.ag100-bg.f20::after { background: linear-gradient(#fff9, transparent 50%); }
+.ag100-bg.f21 { background: #fff; }
+.ag100-bg.f21::before { inset: -60%; background: repeating-conic-gradient(#fbcfe8 0 12deg, #bae6fd 12deg 24deg, #fef9c3 24deg 36deg); opacity: .7; animation: agRot 70s linear infinite; }
+.ag100-bg.f21::after { background: radial-gradient(circle, #fff, transparent 60%); }
+.ag100-bg.f22 { background: linear-gradient(#dbeafe, #f8fafc); }
+.ag100-bg.f22::before { inset: -60% -20% auto; height: 100%; border-radius: 50%; background: linear-gradient(#fff, #fff0); animation: agBr 5s ease-in-out infinite; }
+.ag100-bg.f22::after { background: radial-gradient(ellipse at 50% 110%, #7dd3fcaa, transparent 60%); animation: agFl 10s ease-in-out infinite; }

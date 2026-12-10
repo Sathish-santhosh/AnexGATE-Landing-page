@@ -1,0 +1,21 @@
+<mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1400" pageHeight="900" adaptiveColors="none">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="usr" value="Web / Mobile Users&#xa;(HTTPS / Anycast DNS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;fontColor=#0F172A;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="40" y="165" width="160" height="78" as="geometry"/></mxCell>
+    <mxCell id="cdn" value="Edge CDN &amp; WAF&#xa;Static Assets + Rate Limit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0A9CFF;fontColor=#0C4A6E;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="255" y="165" width="170" height="78" as="geometry"/></mxCell>
+    <mxCell id="lb" value="L7 Load Balancer&#xa;Round Robin / Health Check" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#1E3A8A;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="480" y="165" width="170" height="78" as="geometry"/></mxCell>
+    <mxCell id="app" value="Stateless App Servers&#xa;(Auto-Scaling Pods xN)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;fontColor=#4C1D95;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="710" y="165" width="175" height="78" as="geometry"/></mxCell>
+    <mxCell id="redis" value="Redis Cache Cluster&#xa;Cache-Aside (Sub-ms)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE4E6;strokeColor=#E11D48;fontColor=#881337;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="710" y="40" width="175" height="74" as="geometry"/></mxCell>
+    <mxCell id="mq" value="Kafka Message Queue&#xa;Async Workers &amp; Events" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="710" y="305" width="175" height="74" as="geometry"/></mxCell>
+    <mxCell id="dbp" value="Primary SQL DB&#xa;(Writes + Shards)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;fontStyle=1;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="960" y="105" width="145" height="84" as="geometry"/></mxCell>
+    <mxCell id="dbr" value="Read Replicas&#xa;(Analytics / Reads)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#F0FDFA;strokeColor=#0D9488;fontColor=#134E4A;fontStyle=1;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="960" y="245" width="145" height="84" as="geometry"/></mxCell>
+    <mxCell id="e1" value="TLS" style="strokeColor=#0284C7;strokeWidth=2;flowAnimation=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="usr" target="cdn"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e2" value="Dynamic" style="strokeColor=#2563EB;strokeWidth=2;flowAnimation=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cdn" target="lb"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e3" style="strokeColor=#7C3AED;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="lb" target="app"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e4" value="Hit/Miss" style="strokeColor=#E11D48;strokeWidth=2;flowAnimation=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="app" target="redis"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e5" value="Publish" style="strokeColor=#D97706;strokeWidth=2;flowAnimation=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="app" target="mq"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e6" value="Write" style="strokeColor=#059669;strokeWidth=2;flowAnimation=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="app" target="dbp"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e7" value="Replication" style="strokeColor=#0D9488;dashed=1;strokeWidth=2;flowAnimation=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="dbp" target="dbr"><mxGeometry relative="1" as="geometry"/></mxCell>
+  </root>
+</mxGraphModel>

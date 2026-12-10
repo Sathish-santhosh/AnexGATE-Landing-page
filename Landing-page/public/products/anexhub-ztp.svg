@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" fill="none">
+  <defs>
+    <linearGradient id="hubBody" x1="50" y1="45" x2="270" y2="105" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+  </defs>
+  <rect x="48" y="48" width="224" height="52" rx="10" fill="url(#hubBody)" stroke="#059669" stroke-width="1.8"/>
+  <rect x="64" y="64" width="38" height="20" rx="4" fill="#065F46"/>
+  <path d="M84 68l-6 7h5l-1 6 7-8h-5l0-5Z" fill="#34D399"/>
+  <g fill="#FFFFFF" stroke="#059669" stroke-width="1.2">
+    <rect x="118" y="62" width="24" height="24" rx="4"/>
+    <rect x="150" y="62" width="24" height="24" rx="4"/>
+    <rect x="182" y="62" width="24" height="24" rx="4"/>
+    <rect x="214" y="62" width="24" height="24" rx="4"/>
+  </g>
+  <circle cx="130" cy="74" r="3.5" fill="#10B981"/>
+  <circle cx="162" cy="74" r="3.5" fill="#10B981"/>
+  <circle cx="194" cy="74" r="3.5" fill="#0A9CFF"/>
+  <circle cx="226" cy="74" r="3.5" fill="#10B981"/>
+  <text x="160" y="34" text-anchor="middle" fill="#059669" font-family="monospace" font-size="9" font-weight="700">ZERO-TOUCH PROVISIONING</text>
+</svg>

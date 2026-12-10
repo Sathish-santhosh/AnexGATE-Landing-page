@@ -1,0 +1,1730 @@
+/* AnexDRAW Canva-Inspired Premium Left Workspace & Prism Pearl Glass Theme */
+:root {
+	--anex-accent-sky: #0A9CFF;
+	--anex-accent-blue: #2563EB;
+	--anex-accent-indigo: #6366F1;
+	--anex-accent-violet: #7C3AED;
+	--anex-ink: #0F172A;
+	--anex-ink-muted: #475569;
+	--anex-ink-soft: #64748B;
+	--anex-glass-border: rgba(255, 255, 255, 0.96);
+	--anex-divider: rgba(148, 163, 184, 0.24);
+}
+
+@keyframes anexPaneSlideIn {
+	from {
+		opacity: 0;
+		transform: translateX(-6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes anexHeroPopIn {
+	from {
+		opacity: 0;
+		transform: translate(-50%, 8px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, 0) scale(1);
+	}
+}
+
+@keyframes anexIconFloat {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-2px); }
+}
+
+@keyframes anexSparkleSpin {
+	0%, 100% { transform: scale(1) rotate(0deg); }
+	50% { transform: scale(1.18) rotate(12deg); }
+}
+
+@keyframes anexBubbleRise {
+	0% { transform: translateY(2px); opacity: 0.55; }
+	50% { transform: translateY(-2px); opacity: 1; }
+	100% { transform: translateY(2px); opacity: 0.55; }
+}
+
+@keyframes anexCursorBlink {
+	0%, 49% { opacity: 1; }
+	50%, 100% { opacity: 0.25; }
+}
+
+/* Soft Canva-inspired pearl-cyan-lavender glossy header aura */
+body.geEditor .geMenubarContainer {
+	background: linear-gradient(90deg, rgba(224, 242, 254, 0.90) 0%, rgba(243, 240, 255, 0.84) 50%, rgba(236, 248, 255, 0.92) 100%) !important;
+	backdrop-filter: blur(28px) saturate(200%) !important;
+	-webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.24) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.geEditor .geToolbarContainer {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 248, 255, 0.92) 100%) !important;
+	border-bottom: 1px solid rgba(99, 102, 241, 0.14) !important;
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 14px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Collapse legacy Draw.io Hsplit column & give full unobstructed right canvas */
+body.geEditor.anex-left-active > .geHsplit {
+	display: none !important;
+	width: 0 !important;
+}
+
+body.geEditor.anex-left-active > .geDiagramContainer {
+	grid-column: 2 / -1 !important;
+	margin-left: 0 !important;
+}
+
+body.geEditor.anex-left-active > .geSidebarContainer.geFormatContainer {
+	display: none !important;
+}
+
+/* Two-Tier Left Workspace Container anchored cleanly in Draw.io grid row 3, col 1 */
+#anex-left-workspace {
+	grid-column: 1;
+	grid-row: 3;
+	display: flex;
+	flex-direction: row;
+	align-items: stretch;
+	height: 100%;
+	min-height: 0;
+	position: relative;
+	z-index: 6;
+	color-scheme: light;
+	font-family: 'Inter', system-ui, -apple-system, sans-serif;
+	user-select: none;
+}
+
+/* Tier A: Far-Left Canva-Style Glossy Icon Navigation Rail */
+.anex-left-rail {
+	width: 74px;
+	flex: 0 0 74px;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3px;
+	padding: 8px 6px 8px 6px;
+	box-sizing: border-box;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 247, 255, 0.95) 55%, rgba(235, 243, 255, 0.97) 100%);
+	backdrop-filter: blur(32px) saturate(200%);
+	-webkit-backdrop-filter: blur(32px) saturate(200%);
+	border-right: 1px solid rgba(148, 163, 184, 0.24);
+	box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.98), 4px 0 22px rgba(15, 23, 42, 0.05);
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+.anex-left-rail::-webkit-scrollbar {
+	width: 0;
+	height: 0;
+}
+
+.anex-rail-item {
+	position: relative;
+	width: 62px;
+	padding: 5px 4px 4px 4px;
+	border: 1px solid transparent;
+	border-radius: 13px;
+	background: transparent;
+	color: var(--anex-ink-muted);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+	cursor: pointer;
+	flex-shrink: 0;
+	transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+	box-sizing: border-box;
+}
+
+.anex-rail-item::before {
+	content: '';
+	position: absolute;
+	left: -4px;
+	top: 10px;
+	bottom: 10px;
+	width: 3.5px;
+	border-radius: 0 4px 4px 0;
+	background: linear-gradient(180deg, #38BDF8 0%, #2563EB 50%, #7C3AED 100%);
+	box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
+	transform: scaleY(0);
+	opacity: 0;
+	transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.18s ease;
+}
+
+.anex-rail-item.active::before {
+	transform: scaleY(1);
+	opacity: 1;
+}
+
+.anex-rail-icon {
+	position: relative;
+	width: 34px;
+	height: 30px;
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 246, 254, 0.88) 100%);
+	border: 1px solid rgba(148, 163, 184, 0.22);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 2px 6px rgba(15, 23, 42, 0.05);
+	transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, color 0.18s ease, box-shadow 0.2s ease, border-color 0.18s ease;
+	overflow: hidden;
+}
+
+.anex-rail-icon::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(145deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 55%);
+	pointer-events: none;
+}
+
+.anex-rail-label {
+	font-size: 9.8px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	line-height: 1.1;
+	white-space: nowrap;
+}
+
+.anex-rail-item:hover {
+	background: rgba(255, 255, 255, 0.94);
+	border-color: rgba(99, 102, 241, 0.24);
+	color: var(--anex-ink);
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 5px 14px rgba(15, 23, 42, 0.06);
+	transform: translateY(-0.5px);
+}
+
+.anex-rail-item:hover .anex-rail-icon {
+	background: linear-gradient(145deg, rgba(224, 242, 254, 0.98) 0%, rgba(237, 233, 254, 0.98) 100%);
+	border-color: rgba(59, 130, 246, 0.35);
+	color: var(--anex-accent-blue);
+	transform: scale(1.07);
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 5px 14px rgba(37, 99, 235, 0.18);
+}
+
+.anex-rail-item.active {
+	background: linear-gradient(145deg, rgba(224, 242, 254, 0.95) 0%, rgba(237, 233, 254, 0.92) 100%);
+	border-color: rgba(59, 130, 246, 0.42);
+	color: #1D4ED8;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 6px 18px rgba(37, 99, 235, 0.16);
+}
+
+.anex-rail-item.active .anex-rail-icon {
+	background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 52%, #7C3AED 100%);
+	border-color: rgba(255, 255, 255, 0.55);
+	color: #FFFFFF;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 6px 16px rgba(37, 99, 235, 0.36);
+}
+
+/* Bespoke Micro-Animations inside Rail & Tab Icons */
+.anex-rail-icon svg *,
+.anex-pane-hdr-icon svg * {
+	transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.anex-rail-item:hover .anex-ico-diamond,
+.anex-rail-item.active .anex-ico-diamond,
+.anex-drawer-pane.active .anex-pane-hdr-icon .anex-ico-diamond {
+	transform: rotate(22deg) scale(1.12);
+}
+
+.anex-rail-item:hover .anex-ico-plus,
+.anex-rail-item.active .anex-ico-plus,
+.anex-drawer-pane.active .anex-pane-hdr-icon .anex-ico-plus {
+	transform: rotate(90deg) scale(1.1);
+}
+
+.anex-rail-item.active .anex-ico-cursor,
+.anex-drawer-pane.active .anex-pane-hdr-icon .anex-ico-cursor {
+	animation: anexCursorBlink 1.15s infinite;
+}
+
+.anex-rail-item:hover .anex-ico-knob1,
+.anex-rail-item.active .anex-ico-knob1,
+.anex-drawer-pane.active .anex-pane-hdr-icon .anex-ico-knob1 {
+	transform: translateX(3px);
+}
+
+.anex-rail-item:hover .anex-ico-knob2,
+.anex-rail-item.active .anex-ico-knob2,
+.anex-drawer-pane.active .anex-pane-hdr-icon .anex-ico-knob2 {
+	transform: translateX(-3px);
+}
+
+.anex-rail-item:hover .anex-ico-knob3,
+.anex-rail-item.active .anex-ico-knob3,
+.anex-drawer-pane.active .anex-pane-hdr-icon .anex-ico-knob3 {
+	transform: translateX(2px);
+}
+
+.anex-rail-item:hover .anex-ico-card-back,
+.anex-rail-item.active .anex-ico-card-back,
+.anex-drawer-pane.active .anex-pane-hdr-icon .anex-ico-card-back {
+	transform: rotate(-10deg) translate(-1px, -1px);
+}
+
+.anex-rail-item:hover .anex-ico-spark,
+.anex-rail-item.active .anex-ico-spark,
+.anex-drawer-pane.active .anex-pane-hdr-icon .anex-ico-spark {
+	animation: anexSparkleSpin 1.6s ease-in-out infinite;
+}
+
+.anex-rail-item:hover .anex-ico-hand,
+.anex-rail-item.active .anex-ico-hand,
+.anex-drawer-pane.active .anex-pane-hdr-icon .anex-ico-hand {
+	transform: rotate(-35deg);
+}  
+
+.anex-rail-item:hover .anex-ico-upload-arrow,
+.anex-rail-item.active .anex-ico-upload-arrow,
+.anex-drawer-pane.active .anex-pane-hdr-icon .anex-ico-upload-arrow {
+	animation: anexIconFloat 1.1s ease-in-out infinite;
+}
+
+.anex-rail-item:hover .anex-ico-bubble1,
+.anex-rail-item.active .anex-ico-bubble1,
+.anex-drawer-pane.active .anex-pane-hdr-icon .anex-ico-bubble1 {
+	animation: anexBubbleRise 1.3s ease-in-out infinite;
+}
+
+.anex-rail-item:hover .anex-ico-bubble2,
+.anex-rail-item.active .anex-ico-bubble2,
+.anex-drawer-pane.active .anex-pane-hdr-icon .anex-ico-bubble2 {
+	animation: anexBubbleRise 1.3s 0.45s ease-in-out infinite;
+}
+
+.anex-rail-badge {
+	position: absolute;
+	top: 4px;
+	right: 7px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #0A9CFF 0%, #7C3AED 100%);
+	box-shadow: 0 0 0 2px #FFFFFF;
+	display: none;
+	z-index: 2;
+}
+
+.anex-rail-item.has-selection .anex-rail-badge {
+	display: block;
+}
+
+.anex-rail-spacer {
+	flex: 1 1 auto;
+	min-height: 4px;
+}
+
+.anex-rail-bottom-row {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	width: 100%;
+	flex-shrink: 0;
+}
+
+.anex-rail-util {
+	width: 54px;
+	height: 27px;
+	border-radius: 9px;
+	border: 1px solid rgba(148, 163, 184, 0.30);
+	background: linear-gradient(180deg, #FFFFFF 0%, #EFF5FE 100%);
+	color: var(--anex-ink-muted);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	font-size: 10px;
+	font-weight: 700;
+	cursor: pointer;
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 6px rgba(15, 23, 42, 0.05);
+	transition: all 0.16s ease;
+}
+
+.anex-rail-util:hover {
+	background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%);
+	color: #0284C7;
+	border-color: rgba(10, 156, 255, 0.48);
+	transform: translateY(-0.5px);
+}
+
+/* Tier B: Contextual Adjacent Glossy Drawer */
+.anex-left-drawer {
+	width: 304px;
+	min-width: 0;
+	height: 100%;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 250, 255, 0.94) 55%, rgba(238, 244, 254, 0.97) 100%);
+	backdrop-filter: blur(34px) saturate(200%);
+	-webkit-backdrop-filter: blur(34px) saturate(200%);
+	border-right: 1px solid rgba(148, 163, 184, 0.28);
+	box-shadow: inset 1px 0 0 #FFFFFF, 10px 0 30px rgba(15, 23, 42, 0.07);
+	overflow: hidden;
+	will-change: width;
+	transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#anex-left-workspace.collapsed .anex-left-drawer {
+	width: 0 !important;
+	border-right: none;
+	box-shadow: none;
+}
+
+.anex-drawer-pane {
+	display: none;
+	flex-direction: column;
+	width: 304px;
+	height: 100%;
+	min-height: 0;
+	box-sizing: border-box;
+	contain: layout style;
+}
+
+.anex-drawer-pane.active {
+	display: flex;
+	animation: anexPaneSlideIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anex-pane-hdr {
+	flex: 0 0 auto;
+	padding: 10px 12px 9px 12px;
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(238, 246, 255, 0.92) 55%, rgba(243, 240, 255, 0.92) 100%);
+	border-bottom: 1px solid rgba(99, 102, 241, 0.14);
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 10px rgba(15, 23, 42, 0.03);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.anex-pane-hdr-left {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	min-width: 0;
+}
+
+.anex-pane-hdr-icon {
+	width: 28px;
+	height: 28px;
+	border-radius: 9px;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 52%, #7C3AED 100%);
+	color: #FFFFFF;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 10px rgba(37, 99, 235, 0.24);
+}
+
+.anex-pane-hdr-icon svg {
+	width: 15px;
+	height: 15px;
+}
+
+.anex-pane-title-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5px;
+	min-width: 0;
+}
+
+.anex-pane-title {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--anex-ink);
+	letter-spacing: -0.01em;
+}
+
+.anex-pane-sub {
+	font-size: 10px;
+	color: var(--anex-ink-soft);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.anex-pane-scroll {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	overflow-x: hidden;
+	padding: 10px 11px 14px 11px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.anex-pane-scroll > * {
+	flex-shrink: 0;
+}
+
+.anex-pane-scroll::-webkit-scrollbar {
+	width: 6px;
+}
+
+.anex-pane-scroll::-webkit-scrollbar-thumb {
+	background: rgba(100, 116, 139, 0.28);
+	border-radius: 999px;
+}
+
+/* Native Draw.io Sidebar & Moved Format Panel docked seamlessly inside Left Drawer */
+.anex-edit-scroll .geSidebarContainer.geFormatContainer {
+	position: relative !important;
+	top: auto !important;
+	left: auto !important;
+	right: auto !important;
+	bottom: auto !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	flex: 0 0 auto !important;
+	height: auto !important;
+	min-height: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	display: block !important;
+	overflow: visible !important;
+}
+
+.anex-drawer-pane > .geSidebarContainer {
+	position: relative !important;
+	top: auto !important;
+	left: auto !important;
+	right: auto !important;
+	bottom: auto !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	flex: 1 1 auto !important;
+	height: 100% !important;
+	min-height: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	display: flex !important;
+	flex-direction: column !important;
+	overflow: hidden !important;
+}
+
+.anex-drawer-pane > .geSidebarContainer.geFormatContainer {
+	overflow-y: auto !important;
+	overflow-x: hidden !important;
+	display: block !important;
+	flex: 1 1 auto !important;
+	height: auto !important;
+}
+
+/* Tab & Filter Pill Icons + Hover Animation */
+.anex-tab-ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.anex-filter-pill:hover .anex-tab-ico,
+.anex-filter-pill.active .anex-tab-ico,
+.anex-action-btn:hover .anex-tab-ico,
+.anex-layout-tile:hover svg {
+	transform: scale(1.14) translateY(-0.5px);
+}
+
+.anex-layout-tile svg {
+	transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Friendly Helper Tip Pill */
+.anex-helper-tip {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 10px;
+	border-radius: 11px;
+	border: 1px solid rgba(59, 130, 246, 0.22);
+	background: linear-gradient(135deg, rgba(240, 249, 255, 0.96) 0%, rgba(245, 243, 255, 0.92) 100%);
+	color: #1E3A8A;
+	font-size: 10.5px;
+	line-height: 1.35;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 2px 6px rgba(37, 99, 235, 0.04);
+}
+
+/* Quick Add Tray inside Elements & Edit Super-App Controls */
+.anex-quick-bar {
+	flex: 0 0 auto;
+	padding: 9px 10px;
+	background: linear-gradient(180deg, rgba(250, 252, 255, 0.98) 0%, rgba(238, 246, 255, 0.90) 100%);
+	border-bottom: 1px solid var(--anex-divider);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.anex-quick-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 5px;
+}
+
+.anex-quick-block {
+	padding: 7px 4px;
+	border-radius: 10px;
+	border: 1px solid rgba(148, 163, 184, 0.28);
+	background: linear-gradient(180deg, #FFFFFF 0%, #F1F6FE 100%);
+	color: var(--anex-ink);
+	font-size: 10px;
+	font-weight: 600;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	cursor: pointer;
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 4px rgba(15, 23, 42, 0.04);
+	transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease, box-shadow 0.16s ease, color 0.15s ease;
+}
+
+.anex-quick-block svg {
+	transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.anex-quick-block:hover {
+	border-color: #0A9CFF;
+	color: #0369A1;
+	background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%);
+	transform: translateY(-1.5px);
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 5px 14px rgba(10, 156, 255, 0.18);
+}
+
+.anex-quick-block:hover svg {
+	transform: scale(1.15);
+}
+
+/* Edit Live Selection & Quick Swatch Bar */
+.anex-edit-scroll {
+	padding: 0 !important;
+	gap: 0 !important;
+}
+
+.anex-edit-quick-wrap {
+	flex: 0 0 auto;
+	padding: 9px 10px;
+	border-bottom: 1px solid var(--anex-divider);
+	background: linear-gradient(180deg, rgba(250, 252, 255, 0.97) 0%, rgba(241, 247, 255, 0.91) 100%);
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+}
+
+.anex-selection-banner {
+	padding: 6px 9px;
+	border-radius: 9px;
+	font-size: 10.5px;
+	font-weight: 600;
+	border: 1px solid rgba(148, 163, 184, 0.25);
+	background: rgba(255, 255, 255, 0.92);
+	color: var(--anex-ink-muted);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+}
+
+.anex-selection-banner.active {
+	border-color: rgba(59, 130, 246, 0.35);
+	background: linear-gradient(135deg, rgba(224, 242, 254, 0.90) 0%, rgba(237, 233, 254, 0.90) 100%);
+	color: #1D4ED8;
+}
+
+.anex-swatch-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 5px;
+}
+
+.anex-style-chip {
+	height: 26px;
+	border-radius: 8px;
+	border: 1.5px solid rgba(148, 163, 184, 0.35);
+	font-size: 9.5px;
+	font-weight: 700;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 4px rgba(15, 23, 42, 0.06);
+	transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+}
+
+.anex-style-chip:hover {
+	transform: translateY(-1.5px) scale(1.03);
+	box-shadow: 0 5px 12px rgba(37, 99, 235, 0.20);
+}
+
+/* Text Typography Cards */
+.anex-text-card {
+	width: 100%;
+	padding: 10px 12px;
+	border-radius: 12px;
+	border: 1px solid rgba(148, 163, 184, 0.28);
+	background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FE 100%);
+	color: var(--anex-ink);
+	text-align: left;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 6px rgba(15, 23, 42, 0.04);
+	transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.14s ease, box-shadow 0.15s ease;
+}
+
+.anex-text-card:hover {
+	border-color: #2563EB;
+	background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+	transform: translateY(-1.5px);
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 6px 14px rgba(37, 99, 235, 0.14);
+}
+
+.anex-step-badge-row {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 6px;
+}
+
+.anex-step-badge-btn {
+	height: 32px;
+	border-radius: 999px;
+	border: 1px solid rgba(37, 99, 235, 0.36);
+	background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 58%, #6366F1 100%);
+	color: #FFFFFF;
+	font-size: 12px;
+	font-weight: 800;
+	cursor: pointer;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 8px rgba(37, 99, 235, 0.22);
+	transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.anex-step-badge-btn:hover {
+	transform: scale(1.1);
+}
+
+/* Docked Quick Header Tabs & Cards inside Left Panes */
+.anex-glass-card {
+	border-radius: 14px;
+	border: 1px solid rgba(255, 255, 255, 0.98);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(244, 248, 255, 0.92) 100%);
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 16px rgba(15, 23, 42, 0.05);
+	padding: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.anex-sec-title {
+	font-size: 10.5px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: #0284C7;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.anex-search-box {
+	width: 100%;
+	height: 32px;
+	padding: 0 11px;
+	border-radius: 10px !important;
+	border: 1px solid rgba(148, 163, 184, 0.34) !important;
+	background: rgba(255, 255, 255, 0.98) !important;
+	color: var(--anex-ink) !important;
+	font-size: 11.5px;
+	box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+	box-sizing: border-box;
+	outline: none;
+}
+
+.anex-search-box:focus {
+	border-color: rgba(99, 102, 241, 0.55) !important;
+	box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14) !important;
+}
+
+.anex-filter-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+
+.anex-filter-pill {
+	height: 25px;
+	padding: 0 9px;
+	border-radius: 999px;
+	border: 1px solid rgba(148, 163, 184, 0.30);
+	background: rgba(255, 255, 255, 0.95);
+	color: var(--anex-ink-muted);
+	font-size: 10.5px;
+	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	white-space: nowrap;
+}
+
+.anex-filter-pill:hover {
+	border-color: rgba(10, 156, 255, 0.48);
+	background: #EFF6FF;
+	color: #0369A1;
+}
+
+.anex-filter-pill.active {
+	background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 55%, #6366F1 100%);
+	border-color: rgba(37, 99, 235, 0.72);
+	color: #FFFFFF;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 10px rgba(37, 99, 235, 0.24);
+}
+
+/* Auto-Layout Cards Grid */
+.anex-layout-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 7px;
+}
+
+.anex-layout-tile {
+	padding: 9px 8px;
+	border-radius: 11px;
+	border: 1px solid rgba(148, 163, 184, 0.28);
+	background: linear-gradient(180deg, #FFFFFF 0%, #F1F6FE 100%);
+	color: var(--anex-ink);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 5px;
+	cursor: pointer;
+	text-align: center;
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 6px rgba(15, 23, 42, 0.04);
+	transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anex-layout-tile:hover {
+	border-color: #0A9CFF;
+	background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%);
+	color: #0369A1;
+	transform: translateY(-1.5px);
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 6px 14px rgba(10, 156, 255, 0.18);
+}
+
+.anex-layout-tile span {
+	font-size: 10.5px;
+	font-weight: 600;
+}
+
+/* Canvas Theme Swatches */
+.anex-theme-swatches {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 6px;
+}
+
+.anex-swatch-btn {
+	height: 36px;
+	border-radius: 10px;
+	border: 2px solid rgba(255, 255, 255, 0.96);
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+	cursor: pointer;
+	position: relative;
+	transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.14s ease;
+}
+
+.anex-swatch-btn:hover {
+	transform: scale(1.08);
+}
+
+.anex-swatch-btn.active {
+	border-color: #2563EB;
+	box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25), 0 4px 12px rgba(37, 99, 235, 0.24);
+}
+
+.anex-toggle-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 11.5px;
+	font-weight: 500;
+	color: var(--anex-ink);
+	padding: 2px 0;
+}
+
+.anex-common-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 5px;
+}
+
+.anex-common-grid .anex-action-btn {
+	min-width: 0;
+	padding: 0 5px;
+}
+
+.anex-mini-btn-row {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 5px;
+}
+
+.anex-action-btn {
+	position: relative;
+	overflow: hidden;
+	height: 29px;
+	padding: 0 9px;
+	border-radius: 9px;
+	border: 1px solid rgba(148, 163, 184, 0.32);
+	background: linear-gradient(180deg, #FFFFFF 0%, #EFF5FE 100%);
+	color: var(--anex-ink);
+	font-size: 11px;
+	font-weight: 600;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 5px rgba(15, 23, 42, 0.04);
+	transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anex-action-btn:hover {
+	background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%);
+	border-color: rgba(10, 156, 255, 0.55);
+	color: #0369A1;
+	transform: translateY(-0.5px);
+}
+
+.anex-action-btn.primary {
+	background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 55%, #6366F1 100%);
+	border-color: rgba(37, 99, 235, 0.72);
+	color: #FFFFFF;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(37, 99, 235, 0.24);
+}
+
+.anex-action-btn.primary::after {
+	content: '';
+	position: absolute;
+	top: -20%;
+	left: -80%;
+	width: 45%;
+	height: 140%;
+	background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.38) 50%, rgba(255,255,255,0) 100%);
+	transform: skewX(-20deg);
+	transition: left 0.45s ease;
+	pointer-events: none;
+}
+
+.anex-action-btn.primary:hover::after {
+	left: 130%;
+}
+
+.anex-action-btn.primary:hover {
+	filter: brightness(1.06);
+	color: #FFFFFF;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 16px rgba(37, 99, 235, 0.34);
+}
+
+/* Upload Dropzone & Uploaded Asset Grid */
+.anex-upload-drop {
+	border: 1.5px dashed rgba(59, 130, 246, 0.48);
+	border-radius: 14px;
+	padding: 14px 12px;
+	text-align: center;
+	background: linear-gradient(160deg, rgba(239, 246, 255, 0.90) 0%, rgba(245, 243, 255, 0.88) 100%);
+	color: var(--anex-ink);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	transition: all 0.16s ease;
+}
+
+.anex-upload-drop svg {
+	transition: transform 0.2s ease;
+}
+
+.anex-upload-drop:hover svg {
+	animation: anexIconFloat 1.1s ease-in-out infinite;
+}
+
+.anex-upload-drop.dragover,
+.anex-upload-drop:hover {
+	border-color: #2563EB;
+	background: linear-gradient(160deg, rgba(219, 234, 254, 0.95) 0%, rgba(237, 233, 254, 0.95) 100%);
+	box-shadow: 0 6px 18px rgba(37, 99, 235, 0.14);
+}
+
+.anex-upload-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 8px;
+}
+
+.anex-upload-thumb {
+	position: relative;
+	border-radius: 11px;
+	border: 1px solid rgba(148, 163, 184, 0.28);
+	background: #FFFFFF;
+	padding: 6px;
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	cursor: pointer;
+	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+	transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.anex-upload-thumb:hover {
+	border-color: #2563EB;
+	transform: translateY(-1.5px);
+	box-shadow: 0 6px 14px rgba(37, 99, 235, 0.16);
+}
+
+.anex-upload-thumb img {
+	width: 100%;
+	height: 62px;
+	object-fit: contain;
+	border-radius: 7px;
+	background: #F8FAFC;
+}
+
+.anex-thumb-del {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	border: 1px solid rgba(148, 163, 184, 0.4);
+	background: rgba(255, 255, 255, 0.95);
+	color: #475569;
+	font-size: 11px;
+	line-height: 1;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	padding: 0;
+}
+
+.anex-upload-thumb:hover .anex-thumb-del {
+	display: flex;
+}
+
+.anex-thumb-del:hover {
+	background: #FEE2E2;
+	color: #DC2626;
+}
+
+.anex-upload-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px;
+	font-size: 10px;
+	color: var(--anex-ink-muted);
+}
+
+.anex-upload-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+}
+
+/* Recent & Cloud Item Cards */
+.anex-recent-card {
+	border-radius: 12px;
+	border: 1px solid rgba(148, 163, 184, 0.26);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 248, 255, 0.92) 100%);
+	padding: 9px 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 8px rgba(15, 23, 42, 0.04);
+	transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.anex-recent-card:hover {
+	border-color: rgba(37, 99, 235, 0.42);
+	transform: translateY(-1px);
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 6px 16px rgba(37, 99, 235, 0.10);
+}
+
+.anex-recent-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+}
+
+.anex-recent-title {
+	font-size: 11.5px;
+	font-weight: 700;
+	color: var(--anex-ink);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.anex-recent-badge {
+	flex-shrink: 0;
+	padding: 1px 6px;
+	border-radius: 999px;
+	font-size: 9.5px;
+	font-weight: 700;
+	background: rgba(14, 165, 233, 0.12);
+	color: #0284C7;
+}
+
+.anex-recent-badge.cloud {
+	background: rgba(99, 102, 241, 0.14);
+	color: #4F46E5;
+}
+
+.anex-recent-sub {
+	font-size: 10px;
+	color: var(--anex-ink-soft);
+}
+
+/* Inline Templates Panel inside Left Drawer */
+.anex-tpl-group {
+	border-radius: 12px;
+	border: 1px solid rgba(148, 163, 184, 0.24);
+	background: rgba(255, 255, 255, 0.96);
+	overflow: hidden;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.anex-tpl-grp-hdr {
+	width: 100%;
+	padding: 8px 10px;
+	border: none;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(238, 246, 255, 0.94) 100%);
+	color: var(--anex-ink);
+	font-size: 11.5px;
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	cursor: pointer;
+	text-align: left;
+}
+
+.anex-tpl-grp-hdr:hover {
+	background: #E0F2FE;
+	color: #0369A1;
+}
+
+.anex-tpl-row-wrap {
+	display: flex;
+	align-items: center;
+	border-top: 1px solid rgba(148, 163, 184, 0.16);
+	transition: background-color 0.12s ease;
+}
+
+.anex-tpl-row-wrap:hover {
+	background: rgba(14, 165, 233, 0.10);
+}
+
+.anex-tpl-row {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 7px 6px 7px 10px;
+	border: none;
+	background: transparent;
+	color: #1E293B;
+	font-size: 11px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.anex-tpl-row:hover {
+	color: #0369A1;
+}
+
+.anex-tpl-star {
+	flex: 0 0 26px;
+	height: 28px;
+	border: none;
+	background: transparent;
+	color: #94A3B8;
+	font-size: 13px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 4px 0 0;
+	transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.anex-tpl-star:hover {
+	transform: scale(1.2);
+}
+
+.anex-tpl-star.starred {
+	color: #F59E0B;
+}
+
+.anex-tpl-tag {
+	flex-shrink: 0;
+	padding: 2px 6px;
+	border-radius: 5px;
+	font-size: 9px;
+	font-weight: 700;
+	background: rgba(99, 102, 241, 0.10);
+	color: #4F46E5;
+}
+
+.anex-lab-subtabs {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 5px;
+}
+
+/* Empty-Canvas Friendly Quick Start Pill Bar */
+#anex-empty-hero {
+	position: fixed;
+	z-index: 9995;
+	display: none;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 18px;
+	border-radius: 18px;
+	border: 1px solid rgba(255, 255, 255, 0.96);
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(238, 246, 255, 0.92) 55%, rgba(243, 240, 255, 0.94) 100%);
+	backdrop-filter: blur(28px) saturate(195%);
+	-webkit-backdrop-filter: blur(28px) saturate(195%);
+	box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12), 0 0 24px rgba(14, 165, 233, 0.12), inset 0 1.5px 0 #FFFFFF;
+	max-width: min(560px, 92vw);
+	color-scheme: light;
+	animation: anexHeroPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anex-hero-hdr {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+}
+
+.anex-hero-title {
+	font-size: 13.5px;
+	font-weight: 800;
+	background: linear-gradient(135deg, #0F172A 0%, #0284C7 55%, #6366F1 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.anex-hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 7px;
+}
+
+/* Beginner Guide & Shortcuts Modal */
+#anex-guide-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 10050;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background: rgba(15, 23, 42, 0.28);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	color-scheme: light;
+}
+
+#anex-guide-modal {
+	width: 560px;
+	max-width: 94vw;
+	max-height: 86vh;
+	border-radius: 18px;
+	border: 1px solid rgba(255, 255, 255, 0.96);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(242, 248, 255, 0.95) 100%);
+	box-shadow: 0 28px 72px rgba(15, 23, 42, 0.22), inset 0 1.5px 0 #FFFFFF;
+	color: var(--anex-ink);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.anex-guide-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 9px;
+}
+
+.anex-shortcut-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 5px 8px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.9);
+	border: 1px solid rgba(148, 163, 184, 0.22);
+	font-size: 11px;
+}
+
+.anex-kbd {
+	padding: 2px 6px;
+	border-radius: 5px;
+	background: #EFF6FF;
+	border: 1px solid rgba(37, 99, 235, 0.24);
+	color: #1D4ED8;
+	font-family: monospace;
+	font-size: 10px;
+	font-weight: 700;
+}
+
+/* Smooth transition upgrades across workspace elements */
+.anex-glass-card,
+.anex-tpl-group,
+.anex-filter-pill,
+.anex-quick-block,
+.anex-style-chip,
+.anex-layout-tile,
+.anex-tpl-row-wrap {
+	transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anex-edit-img-card {
+	border-color: rgba(14, 165, 233, 0.38);
+	background: linear-gradient(145deg, rgba(240, 249, 255, 0.96) 0%, rgba(245, 243, 255, 0.94) 100%);
+}
+
+/* Left Image Studio */
+.anex-img-studio {
+	gap: 7px;
+	border-color: rgba(14, 165, 233, 0.38);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(240, 249, 255, 0.94) 100%);
+	animation: anexPaneSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anex-img-stage {
+	position: relative;
+	width: 100%;
+	height: 128px;
+	border-radius: 11px;
+	border: 1px solid rgba(148, 163, 184, 0.32);
+	background-color: #F8FAFC;
+	background-image:
+		linear-gradient(45deg, rgba(148, 163, 184, 0.16) 25%, transparent 25%),
+		linear-gradient(-45deg, rgba(148, 163, 184, 0.16) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, rgba(148, 163, 184, 0.16) 75%),
+		linear-gradient(-45deg, transparent 75%, rgba(148, 163, 184, 0.16) 75%);
+	background-size: 16px 16px;
+	background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6px;
+	box-sizing: border-box;
+	overflow: hidden;
+	cursor: crosshair;
+}
+
+#anex-img-preview-canvas {
+	max-width: 100%;
+	max-height: 100px;
+	object-fit: contain;
+	border-radius: 4px;
+	filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
+}
+
+.anex-img-stage-hud {
+	position: absolute;
+	left: 6px;
+	right: 6px;
+	bottom: 5px;
+	padding: 2px 7px;
+	border-radius: 7px;
+	background: rgba(255, 255, 255, 0.88);
+	backdrop-filter: blur(8px);
+	border: 1px solid rgba(148, 163, 184, 0.24);
+	font-size: 9.5px;
+	font-weight: 600;
+	color: #334155;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	pointer-events: none;
+}
+
+#anex-img-pick-swatch {
+	width: 11px;
+	height: 11px;
+	border-radius: 50%;
+	border: 1px solid rgba(15, 23, 42, 0.28);
+	flex-shrink: 0;
+}
+
+.anex-img-subbox {
+	padding: 7px 8px;
+	border-radius: 10px;
+	background: rgba(248, 250, 252, 0.86);
+	border: 1px solid rgba(148, 163, 184, 0.22);
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.anex-slider-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 10px;
+	color: #475569;
+}
+
+.anex-slider-row > span:first-child {
+	width: 52px;
+	flex-shrink: 0;
+	font-weight: 600;
+}
+
+.anex-slider-row input[type="range"] {
+	flex: 1;
+	min-width: 0;
+	accent-color: #0284C7;
+	height: 4px;
+	cursor: pointer;
+}
+
+.anex-slider-row > strong {
+	width: 30px;
+	text-align: right;
+	font-size: 10px;
+	color: #0284C7;
+	font-weight: 700;
+}
+
+.anex-chk-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 2px 6px;
+	border-radius: 999px;
+	border: 1px solid rgba(148, 163, 184, 0.28);
+	background: #FFFFFF;
+	font-size: 9.5px;
+	font-weight: 600;
+	color: #334155;
+	cursor: pointer;
+}
+
+.anex-img-palette-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 10px;
+	font-weight: 600;
+	color: #475569;
+	padding-top: 2px;
+}
+
+.anex-img-pal-dot {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	border: 1.5px solid #FFFFFF;
+	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.12);
+	cursor: pointer;
+	padding: 0;
+	transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.anex-img-pal-dot:hover {
+	transform: scale(1.22);
+}
+
+.anex-thumb-ins {
+	position: absolute;
+	left: 5px;
+	top: 5px;
+	padding: 2px 6px;
+	border-radius: 6px;
+	border: 1px solid rgba(2, 132, 199, 0.35);
+	background: rgba(255, 255, 255, 0.94);
+	color: #0284C7;
+	font-size: 9px;
+	font-weight: 700;
+	cursor: pointer;
+	opacity: 0;
+	transform: translateY(-2px);
+	transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.anex-upload-thumb:hover .anex-thumb-ins {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* Quick Command Palette (Ctrl+K) */
+#anex-cmd-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 10060;
+	display: none;
+	align-items: flex-start;
+	justify-content: center;
+	padding-top: 12vh;
+	background: rgba(15, 23, 42, 0.24);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	color-scheme: light;
+}
+
+#anex-cmd-modal {
+	width: 520px;
+	max-width: 92vw;
+	border-radius: 18px;
+	border: 1px solid rgba(255, 255, 255, 0.96);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(242, 248, 255, 0.96) 100%);
+	box-shadow: 0 28px 72px rgba(15, 23, 42, 0.22), 0 0 28px rgba(14, 165, 233, 0.14), inset 0 1.5px 0 #FFFFFF;
+	overflow: hidden;
+	animation: anexHeroPopIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anex-cmd-input-wrap {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 12px 14px;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+	background: rgba(255, 255, 255, 0.96);
+}
+
+#anex-cmd-input {
+	flex: 1;
+	border: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	font-size: 13px;
+	font-weight: 500;
+	color: #0F172A !important;
+	outline: none;
+}
+
+#anex-cmd-results {
+	max-height: 330px;
+	overflow-y: auto;
+	padding: 6px;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.anex-cmd-row {
+	width: 100%;
+	padding: 8px 10px;
+	border: none;
+	border-radius: 10px;
+	background: transparent;
+	color: #0F172A;
+	font-size: 12px;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 0.14s ease, transform 0.14s ease;
+}
+
+.anex-cmd-row:hover,
+.anex-cmd-row.active {
+	background: linear-gradient(90deg, rgba(14, 165, 233, 0.12) 0%, rgba(99, 102, 241, 0.10) 100%);
+	color: #0369A1;
+}
+
+/* Create Tab: 3-Step Process Bar, Doc Chips & Page Plan Cards */
+.anex-process-steps {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 5px;
+}
+
+.anex-proc-step {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	padding: 5px 6px;
+	border-radius: 8px;
+	border: 1px solid rgba(148, 163, 184, 0.25);
+	background: rgba(248, 250, 252, 0.9);
+	color: #64748B;
+	font-size: 9.5px;
+	font-weight: 600;
+}
+
+.anex-proc-step strong {
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #E2E8F0;
+	color: #475569;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 9.5px;
+	flex-shrink: 0;
+}
+
+.anex-proc-step.active {
+	border-color: rgba(14, 165, 233, 0.42);
+	background: linear-gradient(135deg, #EFF6FF 0%, #E0F2FE 100%);
+	color: #0369A1;
+}
+
+.anex-proc-step.active strong {
+	background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%);
+	color: #FFFFFF;
+}
+
+.anex-doc-chip {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 6px 8px;
+	border-radius: 9px;
+	border: 1px solid rgba(14, 165, 233, 0.28);
+	background: rgba(255, 255, 255, 0.94);
+}
+
+.anex-doc-meta {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+
+.anex-doc-meta strong {
+	font-size: 11px;
+	color: #0F172A;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.anex-doc-meta span {
+	font-size: 9.5px;
+	color: #64748B;
+}
+
+.anex-plan-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 7px;
+	padding: 7px 8px;
+	border-radius: 10px;
+	border: 1px solid rgba(148, 163, 184, 0.26);
+	background: rgba(255, 255, 255, 0.95);
+	cursor: pointer;
+	transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.anex-plan-row:hover {
+	border-color: rgba(37, 99, 235, 0.45);
+	background: #F8FBFF;
+}
+
+.anex-plan-row input[type="checkbox"] {
+	margin-top: 2px;
+	accent-color: #2563EB;
+	cursor: pointer;
+}
+
+.anex-plan-info {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.anex-plan-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+}
+
+.anex-plan-top strong {
+	font-size: 11px;
+	color: #0F172A;
+}
+
+.anex-plan-top span {
+	font-size: 9.5px;
+	font-weight: 700;
+	color: #0284C7;
+	flex-shrink: 0;
+}
+
+.anex-plan-sub {
+	font-size: 10px;
+	color: #475569;
+	line-height: 1.3;
+}
+
+.anex-plan-src {
+	font-size: 9px;
+	color: #7C3AED;
+	font-weight: 600;
+}
+
+.anex-page-pill {
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.anex-drawer-pane.active,
+	#anex-empty-hero,
+	.anex-rail-item *,
+	.anex-pane-hdr-icon *,
+	.anex-tab-ico,
+	.anex-action-btn::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

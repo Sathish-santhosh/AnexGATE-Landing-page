@@ -1,0 +1,19 @@
+<mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1400" pageHeight="900" adaptiveColors="none">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="hdr" value="Software Development Lifecycle (SDLC) &amp; Agile Sprint Loop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontSize=15;fontStyle=1;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="160" y="30" width="740" height="44" as="geometry"/></mxCell>
+    <mxCell id="s1" value="1. Plan &amp; Gather&#xa;User Stories + SRS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A9CFF;fontColor=#0F172A;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="60" y="135" width="165" height="74" as="geometry"/></mxCell>
+    <mxCell id="s2" value="2. System Design&#xa;HLD / LLD / Schema" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#1E3A8A;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="295" y="135" width="165" height="74" as="geometry"/></mxCell>
+    <mxCell id="s3" value="3. Development&#xa;Code + PR Reviews" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7C3AED;fontColor=#4C1D95;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="530" y="135" width="165" height="74" as="geometry"/></mxCell>
+    <mxCell id="s4" value="4. Testing &amp; QA&#xa;Unit + Integration" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="765" y="135" width="165" height="74" as="geometry"/></mxCell>
+    <mxCell id="s5" value="5. CI/CD Deploy&#xa;Canary / Production" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="530" y="295" width="180" height="74" as="geometry"/></mxCell>
+    <mxCell id="s6" value="6. Monitor &amp; Retro&#xa;Telemetry + Next Sprint" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE4E6;strokeColor=#E11D48;fontColor=#881337;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="260" y="295" width="190" height="74" as="geometry"/></mxCell>
+    <mxCell id="e1" style="strokeColor=#0284C7;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="s1" target="s2"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e2" style="strokeColor=#2563EB;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="s2" target="s3"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e3" style="strokeColor=#7C3AED;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="s3" target="s4"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="s4" target="s5"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e5" style="strokeColor=#E11D48;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="s5" target="s6"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e6" value="Feedback" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#0A9CFF;dashed=1;strokeWidth=2;flowAnimation=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s6" target="s1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="142" y="332"/></Array></mxGeometry></mxCell>
+  </root>
+</mxGraphModel>

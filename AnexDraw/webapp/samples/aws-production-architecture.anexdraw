@@ -1,0 +1,129 @@
+<mxGraphModel dx="1800" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1800" pageHeight="1000" adaptiveColors="none">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- VPC & Subnet Containers (transparent fill so grid shows through) -->
+    <mxCell id="vpc" value="AWS Production VPC (10.0.0.0/16) — Multi-AZ" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=12;fillColor=none;strokeColor=#0A9CFF;fontColor=#0284C7;fontStyle=1;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="410" y="40" width="1340" height="820" as="geometry"/>
+    </mxCell>
+    <mxCell id="pub_sub" value="Public Subnet (10.0.1.0/24)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=12;fillColor=none;strokeColor=#0284C7;fontColor=#0284C7;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="440" y="85" width="245" height="740" as="geometry"/>
+    </mxCell>
+    <mxCell id="app_sub" value="Private App &amp; Compute Subnet (10.0.2.0/24)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=12;fillColor=none;strokeColor=#7C3AED;fontColor=#7C3AED;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="735" y="85" width="490" height="740" as="geometry"/>
+    </mxCell>
+    <mxCell id="db_sub" value="Private Data &amp; DB Subnet (10.0.3.0/24)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=12;fillColor=none;strokeColor=#10B981;fontColor=#059669;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="1285" y="85" width="435" height="740" as="geometry"/>
+    </mxCell>
+
+    <!-- Edge / External Network -->
+    <mxCell id="users" value="Users / Clients&#xa;(Web &amp; Mobile)" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="130" width="140" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="r53" value="Amazon Route 53&#xa;(DNS &amp; Failover)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A9CFF;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="255" width="140" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="waf" value="AWS WAF &amp; Shield&#xa;(DDoS Protection)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EF4444;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="365" width="140" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="cf" value="CloudFront CDN&#xa;(Global Edge Cache)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#0284C7;fontColor=#1E3A8A;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="230" y="250" width="145" height="70" as="geometry"/>
+    </mxCell>
+
+    <!-- Public Subnet Nodes -->
+    <mxCell id="igw" value="Internet Gateway&#xa;(IGW)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="485" y="130" width="155" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="alb" value="Application Load&#xa;Balancer (ALB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#0284C7;fontColor=#1E3A8A;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="485" y="252" width="155" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="nat" value="NAT Gateway&#xa;(Multi-AZ Outbound)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="485" y="405" width="155" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="bastion" value="Bastion / WireGuard&#xa;Zero-Trust VPN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D946EF;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="485" y="555" width="155" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="fw" value="AWS Network&#xa;Firewall (IDS/IPS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EF4444;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="485" y="695" width="155" height="55" as="geometry"/>
+    </mxCell>
+
+    <!-- Private App Subnet Nodes -->
+    <mxCell id="apigw" value="API Gateway&#xa;(REST / GraphQL / WS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#5B21B6;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="770" y="130" width="165" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="cognito" value="Cognito + IAM&#xa;(JWT / OAuth2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="1025" y="130" width="165" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="eks_auth" value="EKS / ECS Cluster&#xa;(Auth &amp; RBAC Service)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="770" y="255" width="165" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="lambda" value="AWS Lambda&#xa;(Async Event Workers)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D946EF;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="1025" y="255" width="165" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="eks_api" value="EKS / ECS Cluster&#xa;(Core API Service)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="770" y="400" width="165" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="sqs" value="SQS Queue + SNS&#xa;(Dead-Letter &amp; Fanout)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D946EF;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="1025" y="400" width="165" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="eks_ws" value="EKS / ECS Cluster&#xa;(Billing &amp; Analytics)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="770" y="555" width="165" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="evb" value="EventBridge&#xa;(Cron &amp; Bus Rules)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D946EF;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="1025" y="555" width="165" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="cw" value="CloudWatch + X-Ray&#xa;(Logs, Metrics &amp; Traces)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A9CFF;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="895" y="695" width="175" height="60" as="geometry"/>
+    </mxCell>
+
+    <!-- Private DB Subnet Nodes -->
+    <mxCell id="redis" value="ElastiCache Redis&#xa;(Cluster Cache)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#EF4444;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="1315" y="120" width="145" height="75" as="geometry"/>
+    </mxCell>
+    <mxCell id="pg_primary" value="RDS PostgreSQL&#xa;(Primary Multi-AZ)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFFFFF;strokeColor=#10B981;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="1315" y="255" width="145" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="pg_replica" value="RDS PostgreSQL&#xa;(Read Replica)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFFFFF;strokeColor=#10B981;fontColor=#0F172A;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="1555" y="255" width="135" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="dynamo" value="DynamoDB&#xa;(Sessions &amp; Audit)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#0A9CFF;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="1315" y="395" width="145" height="75" as="geometry"/>
+    </mxCell>
+    <mxCell id="opensearch" value="OpenSearch&#xa;(Log Indexing)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#0A9CFF;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="1555" y="395" width="135" height="75" as="geometry"/>
+    </mxCell>
+    <mxCell id="s3" value="Amazon S3 Bucket&#xa;(Assets &amp; Snapshots)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#10B981;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="1315" y="555" width="155" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="kms" value="AWS KMS + Secrets&#xa;(TLS &amp; Key Rotation)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#F59E0B;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="1555" y="555" width="140" height="60" as="geometry"/>
+    </mxCell>
+
+    <!-- Zero-Collision Orthogonal Edges with Explicit Connection Dots -->
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.25;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="users" target="cf"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="205" y="170"/><mxPoint x="205" y="268"/></Array></mxGeometry></mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0A9CFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="r53" target="cf"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#EF4444;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.75;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="waf" target="cf"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="205" y="395"/><mxPoint x="205" y="303"/></Array></mxGeometry></mxCell>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="cf" target="alb"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="igw" target="alb"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7C3AED;strokeWidth=2;exitX=1;exitY=0.25;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="alb" target="apigw"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="705" y="269"/><mxPoint x="705" y="160"/></Array></mxGeometry></mxCell>
+    <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7C3AED;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="alb" target="eks_auth"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7C3AED;strokeWidth=2;exitX=1;exitY=0.75;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="alb" target="eks_api"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="705" y="302"/><mxPoint x="705" y="430"/></Array></mxGeometry></mxCell>
+    <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7C3AED;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="apigw" target="cognito"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7C3AED;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="apigw" target="eks_auth"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#D946EF;strokeWidth=2;exitX=0.75;exitY=1;entryX=0.5;entryY=0;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="apigw" target="lambda"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="894" y="220"/><mxPoint x="1108" y="220"/></Array></mxGeometry></mxCell>
+    <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#EF4444;strokeWidth=2;exitX=0.75;exitY=0;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="eks_auth" target="redis"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="894" y="232"/><mxPoint x="1255" y="232"/><mxPoint x="1255" y="158"/></Array></mxGeometry></mxCell>
+    <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#D946EF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="eks_api" target="sqs"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#D946EF;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="sqs" target="lambda"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#10B981;strokeWidth=2;exitX=0.5;exitY=0;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="eks_api" target="pg_primary"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="853" y="355"/><mxPoint x="1255" y="355"/><mxPoint x="1255" y="295"/></Array></mxGeometry></mxCell>
+    <mxCell id="e16" value="Sync" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#10B981;fontColor=#059669;strokeWidth=2;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="pg_primary" target="pg_replica"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0A9CFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="lambda" target="dynamo"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1240" y="285"/><mxPoint x="1240" y="433"/></Array></mxGeometry></mxCell>
+    <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#D946EF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="sqs" target="evb"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#10B981;strokeWidth=2;exitX=0.5;exitY=1;entryX=0;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="eks_ws" target="s3"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="853" y="655"/><mxPoint x="1255" y="655"/><mxPoint x="1255" y="585"/></Array></mxGeometry></mxCell>
+    <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#10B981;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="pg_primary" target="s3"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1388" y="360"/><mxPoint x="1505" y="360"/><mxPoint x="1505" y="510"/><mxPoint x="1393" y="510"/></Array></mxGeometry></mxCell>
+    <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0A9CFF;strokeWidth=1;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="evb" target="cw"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1108" y="655"/><mxPoint x="983" y="655"/></Array></mxGeometry></mxCell>
+    <mxCell id="e22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0A9CFF;strokeWidth=1;dashed=1;exitX=1;exitY=0.5;entryX=0.5;entryY=1;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="cw" target="opensearch"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1623" y="725"/><mxPoint x="1623" y="495"/></Array></mxGeometry></mxCell>
+    <mxCell id="e23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#F59E0B;strokeWidth=1;dashed=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="kms" target="s3"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e24" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;strokeWidth=1;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="nat" target="bastion"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e25" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#EF4444;strokeWidth=1;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="bastion" target="fw"><mxGeometry relative="1" as="geometry"/></mxCell>
+  </root>
+</mxGraphModel>     

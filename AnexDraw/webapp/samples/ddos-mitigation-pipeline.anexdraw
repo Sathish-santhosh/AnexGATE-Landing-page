@@ -1,0 +1,17 @@
+<mxGraphModel dx="1500" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1500" pageHeight="800" adaptiveColors="none">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="atk" value="Botnet + Legitimate&#xa;Incoming Traffic" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EF4444;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="40" y="210" width="160" height="90" as="geometry"/></mxCell>
+    <mxCell id="any" value="BGP Anycast Edge&#xa;(Global PoP Ingestion)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#0284C7;fontColor=#1E3A8A;fontStyle=1;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="260" y="225" width="165" height="60" as="geometry"/></mxCell>
+    <mxCell id="l34" value="L3/L4 SYN &amp; UDP Flood&#xa;Scrubbing Center" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#F59E0B;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="490" y="225" width="175" height="60" as="geometry"/></mxCell>
+    <mxCell id="drop1" value="Blackhole / Null0&#xa;(Malicious Drops)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EF4444;fontColor=#EF4444;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="490" y="380" width="175" height="60" as="geometry"/></mxCell>
+    <mxCell id="l7" value="L7 WAF + Rate Limiter&#xa;(Bot Challenge)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="735" y="225" width="175" height="60" as="geometry"/></mxCell>
+    <mxCell id="orig" value="Protected Origin&#xa;(Clean GRE Tunnel)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#10B981;strokeColor=#0284C7;fontColor=#FFFFFF;fontStyle=1;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="985" y="225" width="175" height="60" as="geometry"/></mxCell>
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#EF4444;strokeWidth=2;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="atk" target="any"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#0284C7;strokeWidth=2;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="any" target="l34"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e3" value="Dropped" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#EF4444;fontColor=#EF4444;strokeWidth=2;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="l34" target="drop1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e4" value="Clean L3/L4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#7C3AED;fontColor=#7C3AED;strokeWidth=2;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="l34" target="l7"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e5" value="Clean HTTPS" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#10B981;fontColor=#059669;strokeWidth=2;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;" edge="1" parent="1" source="l7" target="orig"><mxGeometry relative="1" as="geometry"/></mxCell>
+  </root>
+</mxGraphModel>

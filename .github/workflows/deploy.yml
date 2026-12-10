@@ -1,0 +1,74 @@
+name: CI & Deploy AnexGATE to Server
+
+on:
+  push:
+    branches:
+      - test
+
+jobs:
+  landing-page-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Landing-page
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: Landing-page/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check (tsc --noEmit)
+        run: npx tsc --noEmit
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: Next.js production build check
+        env:
+          NEXT_PUBLIC_ANEXDRAW_URL: http://192.168.2.200:3006
+        run: npm run build
+
+  anexdraw-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: AnexDraw
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: AnexDraw/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript build check
+        run: npm run build
+
+      - name: Run unit tests
+        run: npm test
+
+  deploy:
+    needs: [landing-page-checks, anexdraw-checks]
+    runs-on: self-hosted
+    steps:
+      - name: Pull & Restart Docker on Server
+        run: |
+          cd ~/landing-page
+          git fetch origin test
+          git reset --hard FETCH_HEAD
+          docker compose up -d --build --force-recreate --renew-anon-volumes
+          docker image prune -f

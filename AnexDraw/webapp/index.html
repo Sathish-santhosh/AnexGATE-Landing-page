@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AnexDRAW - Flowchart Maker &amp; Online Diagram Software</title>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+    <meta name="Description" content="AnexDRAW is online diagram software for making flowcharts, process diagrams, org charts, UML, ER and network diagrams">
+    <meta name="Keywords" content="AnexDRAW, diagram, online, flow chart, flowchart maker, uml, erd">
+    <meta itemprop="name" content="AnexDRAW - flowchart maker and diagrams online">
+	<meta itemprop="description" content="AnexDRAW is an online diagramming application and flowchart maker. You can use it to create UML, entity relationship,
+		org charts, BPMN and BPM, database schema and networks. Also possible are telecommunication network, workflow, flowcharts, maps overlays and GIS, electronic 
+		circuit and social network diagrams.">
+	<meta itemprop="image" content="https://lh4.googleusercontent.com/-cLKEldMbT_E/Tx8qXDuw6eI/AAAAAAAAAAs/Ke0pnlk8Gpg/w500-h344-k/BPMN%2Bdiagram%2Brc2f.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<meta name="msapplication-config" content="images/browserconfig.xml">
+    <meta name="mobile-web-app-capable" content="yes">
+	<meta name="theme-color" content="#0A9CFF">
+    <link rel="canonical" href="https://anexgate.com">
+	<link rel="manifest" href="images/manifest.json">
+	<link rel="icon" href="images/anexgate-icon.png" type="image/png">
+	<link rel="shortcut icon" href="images/anexgate-icon.png">
+    <link rel="apple-touch-icon" href="images/anexgate-icon.png">
+    <link rel="stylesheet" type="text/css" href="styles/grapheditor.css">
+	<link rel="stylesheet" type="text/css" href="styles/anexdraw-studio.css">
+	<link rel="stylesheet" type="text/css" href="styles/anexdraw-workspace.css">
+	<link rel="stylesheet" media="(forced-colors: active)" href="styles/high-contrast.css" id="high-contrast-stylesheet">
+	<script src="js/bootstrap.js"></script>
+	<script src="js/anexdraw-templates-catalog.js"></script>
+	<script src="js/anexdraw-netlab.js"></script>
+	<script src="js/anexdraw-sysdesign.js"></script>
+	<script src="js/anexdraw-print.js"></script>
+	<script src="js/anexdraw-studio.js"></script>
+	<script src="js/anexdraw-workspace.js"></script>
+	<style type="text/css">
+		#geInfo {
+			display:flex;
+			flex-direction:column;
+			align-items:center;
+			justify-content:center;
+			gap:24px;
+			padding:16px 16px 10vh 16px;
+			text-align:center;
+		}
+		#geInfo noscript {
+			max-width:600px;
+		}
+		#geStatus:empty {
+			display:none;
+		}
+		#geStatus a {
+			text-decoration:underline;
+			cursor:pointer;
+		}
+		.geSplashLogo {
+			width:72px;
+			height:72px;
+			animation:geSplashPulse 1.2s ease-in-out infinite alternate;
+		}
+		#geInfo:has(#geStatus:not(:empty)) .geSplashLogo {
+			animation:none;
+		}
+		@media (prefers-reduced-motion: reduce), (scripting: none) {
+			.geSplashLogo {
+				animation:none;
+			}
+		}
+		@keyframes geSplashPulse {
+			from {
+				opacity:1;
+				transform:scale(1);
+			}
+			to {
+				opacity:0.55;
+				transform:scale(0.95);
+			}
+		}
+		.geAppIcon {
+			background-color: transparent !important;
+			background-image: url('images/anexgate-icon.png') !important;
+			background-size: contain !important;
+			background-repeat: no-repeat !important;
+			background-position: center center !important;
+			border-radius: 50% !important;
+			width: 36px !important;
+			height: 36px !important;
+		}
+		.geAppIcon > svg,
+		.geAppIcon > img {
+			display: none !important;
+		}
+		#geFooter a[href*="github.com"],
+		#geFooter a[title*="GitHub"],
+		.geFooterContainer a[href*="github.com"],
+		.geFooterContainer a[title*="GitHub"],
+		a[href*="github.com/jgraph"] {
+			display: none !important;
+		}
+		.geDiagramContainer {
+			background-color: #F6FAFF !important;
+			background-image:
+				linear-gradient(to right, rgba(10, 156, 255, 0.08) 1px, transparent 1px),
+				linear-gradient(to bottom, rgba(10, 156, 255, 0.08) 1px, transparent 1px) !important;
+			background-size: 20px 20px !important;
+		}
+		.geBackgroundPage {
+			display: none !important;
+		}
+		/* AnexGATE Light Liquid Glass Theme */
+		:root,
+		html,
+		body.geEditor,
+		.geEditor {
+			color-scheme: light !important;
+			--ge-panel-color: #FFFFFF;
+			--toolbar-color: #F4F8FD;
+			--workspace-color: #F6FAFF;
+			--inactive-color: #E2ECF8;
+			--active-color: #CBD5E1;
+			--border-color: rgba(148, 163, 184, 0.28);
+			--highlight-color: #E0F2FE;
+			--text-color: #0F172A;
+			--strong-text-color: #0F172A;
+			--secondary-text-color: #475569;
+			--field-color: #FFFFFF;
+			--field-border-color: rgba(148, 163, 184, 0.38);
+			--card-color: #FFFFFF;
+			background-color: #F4F8FD !important;
+			color: #0F172A !important;
+			font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+		}
+		#geInfo,
+		#geStatus {
+			color: #0F172A;
+		}
+		.geMenubarContainer,
+		.geToolbarContainer,
+		.geFooterContainer,
+		.geTabContainer {
+			background: rgba(255, 255, 255, 0.90) !important;
+			border-color: rgba(148, 163, 184, 0.28) !important;
+			color: #0F172A !important;
+		}
+		.geSidebarContainer,
+		.geFormatContainer {
+			background: rgba(255, 255, 255, 0.90) !important;
+			border-color: rgba(148, 163, 184, 0.28) !important;
+			color: #0F172A !important;
+		}
+		.geMenubarContainer .geItem:hover,
+		.geToolbarButton:hover,
+		.geToolbarContainer .geButton:hover:not([disabled], .mxDisabled, .geZoomInput),
+		.geSidebar .geItem:hover {
+			background-color: rgba(10, 156, 255, 0.12) !important;
+			border-radius: 6px;
+		}
+		.gePrimaryBtn,
+		.geBtn.gePrimaryBtn {
+			background: linear-gradient(135deg, #0A9CFF 0%, #2563EB 100%) !important;
+			border: 1px solid rgba(2, 132, 199, 0.5) !important;
+			color: #FFFFFF !important;
+			box-shadow: 0 4px 12px rgba(10, 156, 255, 0.25) !important;
+		}
+		.gePrimaryBtn:hover {
+			box-shadow: 0 6px 18px rgba(10, 156, 255, 0.38) !important;
+		}
+		.geDialog {
+			background: rgba(255, 255, 255, 0.96) !important;
+			border: 1px solid rgba(148, 163, 184, 0.32) !important;
+			box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16) !important;
+			color: #0F172A !important;
+		}
+		::-webkit-scrollbar {
+			width: 8px;
+			height: 8px;
+		}
+		::-webkit-scrollbar-track {
+			background: #EEF4FC;
+		}
+		::-webkit-scrollbar-thumb {
+			background: #CBD5E1;
+			border-radius: 4px;
+		}
+		::-webkit-scrollbar-thumb:hover {
+			background: #0A9CFF;
+		}
+	</style>
+</head>
+<body class="geEditor geClassic">
+<div id="geInfo">
+	<img class="geSplashLogo" src="images/anexgate-icon.png" alt="AnexDRAW" style="border-radius: 50%; object-fit: contain;" />
+	<div id="geStatus"></div>
+	<noscript>
+		<h1>AnexDRAW - Flowchart Maker and Online Diagram Software</h1>
+		<p>
+			AnexDRAW is online diagram software. You can use it as a flowchart maker, network diagram software, to create UML online, as an ER diagram tool,
+			to design database schema, to build BPMN online, as a circuit diagram maker, and more. AnexDRAW can import .vsdx, Gliffy&trade; and Lucidchart&trade; files.
+		</p>
+		<p>
+			Please ensure JavaScript is enabled.
+		</p>
+	</noscript>
+</div>
+<script>
+window.urlParams = window.urlParams || {};
+window.urlParams['page'] = '0';
+window.urlParams['dark'] = '0';
+if (window.urlParams['ui'] == 'dark' || window.urlParams['ui'] == 'classic') {
+	window.urlParams['ui'] = 'kennedy';
+}
+try {
+	if (window.localStorage) {
+		var rawCfg = localStorage.getItem('.drawio-config');
+		if (rawCfg) {
+			var parsedCfg = JSON.parse(rawCfg);
+			if (parsedCfg && typeof parsedCfg === 'object') {
+				var dirtyCfg = false;
+				if (parsedCfg.darkMode !== false) {
+					parsedCfg.darkMode = false;
+					dirtyCfg = true;
+				}
+				if (parsedCfg.ui === 'dark' || parsedCfg.ui === 'classic') {
+					parsedCfg.ui = 'kennedy';
+					dirtyCfg = true;
+				}
+				if (dirtyCfg) {
+					localStorage.setItem('.drawio-config', JSON.stringify(parsedCfg));
+				}
+			}
+		}
+	}
+} catch (e) {}
+if (document.documentElement) {
+	document.documentElement.style.colorScheme = 'light';
+	document.documentElement.classList.remove('geDarkMode');
+}
+if (document.body) {
+	document.body.style.colorScheme = 'light';
+	document.body.classList.remove('geDarkMode');
+}
+</script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('click', function(e) {
+	var icon = e.target && e.target.closest ? e.target.closest('.geAppIcon') : null;
+	if (icon) {
+		e.preventDefault();
+		e.stopImmediatePropagation();
+		window.open('https://anexgate.com', '_blank', 'noopener');
+	}
+}, true);
+
+(function() {
+	var activeUi = null;
+	var applyAnexEdgeDefaults = function(graph) {
+		try {
+			var docThemes = window.Graph && Graph.prototype && Graph.prototype.defaultThemes;
+			if (docThemes) {
+				Object.keys(docThemes).forEach(function(k) {
+					var themeEl = docThemes[k];
+					if (!themeEl || !themeEl.querySelector) return;
+					['defaultEdge', 'edgeLabel'].forEach(function(styleName) {
+						var styleNode = themeEl.querySelector('add[as="' + styleName + '"]');
+						if (!styleNode || !themeEl.ownerDocument) return;
+						var setThemeAttr = function(key, val, onlyIfMissing) {
+							var existing = styleNode.querySelector('add[as="' + key + '"]');
+							if (existing) {
+								if (!onlyIfMissing) existing.setAttribute('value', val);
+							} else {
+								var el = themeEl.ownerDocument.createElement('add');
+								el.setAttribute('as', key);
+								el.setAttribute('value', val);
+								styleNode.appendChild(el);
+							}
+						};
+						setThemeAttr('defaultLabelBackgroundColor', 'page', false);
+						setThemeAttr('labelBackgroundColor', 'default', true);
+						setThemeAttr('labelPadding', '2 6', false);
+						if (styleName === 'defaultEdge') {
+							setThemeAttr('flowAnimation', '1', true);
+							var strokeEl = styleNode.querySelector('add[as="strokeColor"]');
+							if (!strokeEl || strokeEl.getAttribute('value') === 'default') {
+								setThemeAttr('strokeColor', '#0284C7', false);
+							}
+						}
+						var fontEl = styleNode.querySelector('add[as="fontColor"]');
+						if (!fontEl || fontEl.getAttribute('value') === 'default') {
+							setThemeAttr('fontColor', '#0F172A', false);
+						}
+					});
+				});
+			}
+			if (graph && graph.getStylesheet) {
+				var ss = graph.getStylesheet();
+				var patchStyle = function(styleObj, isEdge) {
+					if (!styleObj) return;
+					styleObj.defaultLabelBackgroundColor = 'page';
+					if (styleObj.labelBackgroundColor == null) {
+						styleObj.labelBackgroundColor = 'default';
+					}
+					if (styleObj.labelPadding == null) {
+						styleObj.labelPadding = '2 6';
+					}
+					if (styleObj.fontColor == null || styleObj.fontColor === 'default') {
+						styleObj.fontColor = '#0F172A';
+					}
+					if (isEdge && (styleObj.strokeColor == null || styleObj.strokeColor === 'default')) {
+						styleObj.strokeColor = '#0284C7';
+					}
+					if (isEdge && styleObj.flowAnimation == null) {
+						styleObj.flowAnimation = '1';
+					}
+				};
+				if (ss.getDefaultEdgeStyle) {
+					patchStyle(ss.getDefaultEdgeStyle(), true);
+				}
+				if (ss.styles) {
+					patchStyle(ss.styles.edgeLabel, false);
+				}
+				if (graph.defaultEdgeStyle) {
+					patchStyle(graph.defaultEdgeStyle, true);
+				}
+				if (graph.currentEdgeStyle) {
+					patchStyle(graph.currentEdgeStyle, true);
+				}
+			}
+		} catch (err) {}
+	};
+
+	var origInit = null;
+	var origSetGraphXml = null;
+	var enforceLightTheme = function(uiInstance) {
+		try {
+			if (window.Editor) {
+				Editor.darkMode = false;
+			}
+			if (window.mxSettings && mxSettings.settings) {
+				mxSettings.settings.darkMode = false;
+			}
+			if (document.documentElement) {
+				document.documentElement.style.colorScheme = 'light';
+				document.documentElement.classList.remove('geDarkMode');
+			}
+			if (document.body) {
+				document.body.style.colorScheme = 'light';
+				document.body.classList.remove('geDarkMode');
+			}
+			if (uiInstance) {
+				if (uiInstance.container) {
+					uiInstance.container.classList.remove('geDarkMode');
+					uiInstance.container.style.colorScheme = 'light';
+				}
+				if (uiInstance.actions && typeof uiInstance.actions.get === 'function') {
+					var darkAct = uiInstance.actions.get('darkMode');
+					var autoAct = uiInstance.actions.get('autoMode');
+					if (darkAct && typeof darkAct.setEnabled === 'function') darkAct.setEnabled(false);
+					if (autoAct && typeof autoAct.setEnabled === 'function') autoAct.setEnabled(false);
+				}
+			}
+		} catch (err) {}
+	};
+	var attachAnexHooks = function() {
+		if (window.Editor && Editor.prototype && Editor.prototype.setGraphXml && !origSetGraphXml) {
+			origSetGraphXml = Editor.prototype.setGraphXml;
+			Editor.prototype.setGraphXml = function() {
+				enforceLightTheme(activeUi);
+				applyAnexEdgeDefaults(this.graph);
+				var xmlRes = origSetGraphXml.apply(this, arguments);
+				applyAnexEdgeDefaults(this.graph);
+				if (activeUi && activeUi.__anexStudioMounted && typeof activeUi.__anexStudioMounted.resetDarkStyleState === 'function') {
+					activeUi.__anexStudioMounted.resetDarkStyleState();
+				}
+				return xmlRes;
+			};
+		}
+		if (window.EditorUi && EditorUi.prototype) {
+			if (typeof EditorUi.prototype.setDarkMode === 'function' && !EditorUi.prototype.__anexLightModeLocked) {
+				var origSetDarkMode = EditorUi.prototype.setDarkMode;
+				EditorUi.prototype.__anexLightModeLocked = true;
+				EditorUi.prototype.setDarkMode = function() {
+					var r = origSetDarkMode.call(this, false);
+					enforceLightTheme(this);
+					return r;
+				};
+			}
+			if (typeof EditorUi.prototype.setAndPersistDarkMode === 'function' && !EditorUi.prototype.__anexPersistLightLocked) {
+				var origSetAndPersistDarkMode = EditorUi.prototype.setAndPersistDarkMode;
+				EditorUi.prototype.__anexPersistLightLocked = true;
+				EditorUi.prototype.setAndPersistDarkMode = function() {
+					var r = origSetAndPersistDarkMode.call(this, false);
+					enforceLightTheme(this);
+					return r;
+				};
+			}
+		}
+		if (window.EditorUi && EditorUi.prototype && !origInit) {
+			origInit = EditorUi.prototype.init;
+			EditorUi.prototype.init = function() {
+				activeUi = this;
+				enforceLightTheme(this);
+				applyAnexEdgeDefaults(null);
+				var res = origInit.apply(this, arguments);
+				try {
+					if (typeof this.setDarkMode === 'function') {
+						this.setDarkMode(false);
+					}
+					enforceLightTheme(this);
+					if (typeof this.getBaseFilename === 'function') {
+						var origGetBase = this.getBaseFilename;
+						this.getBaseFilename = function(includeExtension) {
+							var name = origGetBase.apply(this, arguments);
+							if (typeof name === 'string') {
+								name = name.replace(/\.drawio/gi, '.anexdraw').replace(/Untitled Diagram/g, 'AnexDRAW Diagram');
+							}
+							return name;
+						};
+					}
+					if (this.editor && this.editor.graph) {
+						var g = this.editor.graph;
+						if (typeof this.setPageVisible === 'function') {
+							this.setPageVisible(false);
+						} else {
+							g.setPageVisible(false);
+						}
+						g.setGridEnabled(true);
+						g.autoExtend = true;
+						g.minFitScale = null;
+						g.maxFitScale = null;
+						applyAnexEdgeDefaults(g);
+						if (typeof g.refresh === 'function') {
+							g.refresh();
+						}
+						g.view.validateBackground();
+
+						var updateFullGrid = function() {
+							if (g.container) {
+								var gx = (g.view.translate.x * g.view.scale).toFixed(2) + 'px';
+								var gy = (g.view.translate.y * g.view.scale).toFixed(2) + 'px';
+								var gpos = gx + ' ' + gy;
+								g.container.style.setProperty('background-color', g.container.dataset.anexBgColor || '#F6FAFF', 'important');
+								g.container.style.setProperty('background-position', '0 0, 0 0, ' + gpos + ', ' + gpos + ', ' + gpos + ', ' + gpos, 'important');
+							}
+						};
+						g.view.addListener(mxEvent.SCALE, updateFullGrid);
+						g.view.addListener(mxEvent.TRANSLATE, updateFullGrid);
+						g.view.addListener(mxEvent.SCALE_AND_TRANSLATE, updateFullGrid);
+						updateFullGrid();
+					}
+					if (window.AnexStudio && typeof window.AnexStudio.mount === 'function') {
+						window.AnexStudio.mount(this);
+					}
+					if (window.AnexPrint && typeof window.AnexPrint.mount === 'function') {
+						window.AnexPrint.mount(this);
+					}
+					btn.style.display = 'none';
+					var sb = document.querySelector('.geSidebarContainer') || this.sidebarContainer;
+					if (sb) {
+						var footer = sb.querySelector('.geSidebarFooter');
+						if (footer && !footer.contains(practiceWrap)) {
+							footer.insertBefore(practiceWrap, footer.firstChild);
+							practiceWrap.style.display = 'block';
+						} else if (!footer && !sb.contains(practiceWrap)) {
+							sb.appendChild(practiceWrap);
+							practiceWrap.style.display = 'block';
+						}
+					}
+					if (window.AnexWorkspace && typeof window.AnexWorkspace.mount === 'function') {
+						window.AnexWorkspace.mount(this, {
+							handleTemplateSelect: handleTemplateSelect,
+							showPreviewForItem: showPreviewForItem,
+							hidePreviewCard: hidePreviewCard
+						});
+					}
+					if (!this.__anexPageFitBound && this.editor && typeof this.editor.addListener === 'function') {
+						this.__anexPageFitBound = true;
+						var uiRef = this;
+						this.editor.addListener('pageSelected', function() {
+							setTimeout(function() {
+								if (!uiRef.editor || !uiRef.editor.graph) return;
+								var g2 = uiRef.editor.graph;
+								if (typeof uiRef.setPageVisible === 'function') uiRef.setPageVisible(false);
+								g2.setGridEnabled(true);
+								applyAnexEdgeDefaults(g2);
+								if (uiRef.currentPage && (!uiRef.currentPage.viewState || uiRef.currentPage.viewState.scrollTop == null)) {
+									recenterAndFit(g2);
+								}
+								if (uiRef.__anexStudioMounted && typeof uiRef.__anexStudioMounted.applyFlowSettings === 'function') {
+									uiRef.__anexStudioMounted.applyFlowSettings();
+								}
+							}, 20);
+						});
+					}
+				} catch (err) {}
+				return res;
+			};
+			if (hookTimer) {
+				clearInterval(hookTimer);
+				hookTimer = null;
+			}
+		}
+	};
+	var hookTimer = setInterval(attachAnexHooks, 50);
+	attachAnexHooks();
+
+	var btn = document.createElement('button');
+	btn.id = 'anexdraw-recenter-btn';
+	btn.title = 'Recenter & Fit All Elements (Integrated into Fit button)';
+	btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Recenter</span>';
+	btn.style.cssText = 'display:none !important;';
+	var recenterAndFit = function(graph) {
+		if (!graph) return;
+		var cells = graph.getChildCells(graph.getDefaultParent(), true, true);
+		if (cells && cells.length > 0) {
+			graph.fit(96, false, 0, true, false, false);
+			graph.view.setScale(Math.min(1.18, graph.view.scale * 0.88));
+			var b = graph.getGraphBounds();
+			var c = graph.container;
+			if (b && c) {
+				c.scrollLeft = Math.max(0, b.x + b.width / 2 - c.clientWidth / 2);
+				c.scrollTop = Math.max(0, b.y + b.height / 2 - c.clientHeight / 2);
+			}
+		} else {
+			graph.zoomTo(1);
+			if (graph.container) {
+				graph.container.scrollLeft = 0;
+				graph.container.scrollTop = 0;
+			}
+		}
+	};
+	window.__anexRecenterAndFit = recenterAndFit;
+	btn.onclick = function() {
+		if (activeUi && activeUi.editor && activeUi.editor.graph) {
+			recenterAndFit(activeUi.editor.graph);
+		}
+	};
+	document.body.appendChild(btn);
+
+	var practiceWrap = document.createElement('div');
+	practiceWrap.id = 'anexdraw-practice-wrap';
+	practiceWrap.style.cssText = 'display:none;width:100%;box-sizing:border-box;font-family:inherit;flex-shrink:0;';
+
+	var practiceBtn = document.createElement('button');
+	practiceBtn.id = 'anexdraw-practice-btn';
+	practiceBtn.type = 'button';
+	practiceBtn.innerHTML = '<span style="display:flex;align-items:center;gap:6px;"><span id="anexdraw-practice-arrow" style="font-size:10px;transition:transform 0.18s ease;">&#9652;</span><span>Templates</span></span><span id="anexdraw-templates-badge" style="padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700;background:rgba(255,255,255,0.25);color:#FFFFFF;border:1px solid rgba(255,255,255,0.40);">35+</span>';
+	practiceBtn.style.cssText = 'width:100%;height:34px;padding:0 12px;border:1px solid rgba(2,132,199,0.55);border-radius:10px;background:linear-gradient(180deg,#38BDF8 0%,#0284C7 52%,#0369A1 100%);color:#FFFFFF;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:space-between;box-shadow:0 6px 18px rgba(2,132,199,0.24),inset 0 1px 0 rgba(255,255,255,0.45);transition:all 0.18s cubic-bezier(0.22,1,0.36,1);box-sizing:border-box;';
+
+	var practiceMenu = document.createElement('div');
+	practiceMenu.id = 'anexdraw-practice-menu';
+	practiceMenu.style.cssText = 'display:none;position:fixed;z-index:10002;box-sizing:border-box;flex-direction:column;border-radius:18px 18px 0 0;border:1px solid rgba(255,255,255,0.92);border-bottom:none;background:linear-gradient(180deg,rgba(255,255,255,0.96) 0%,rgba(244,249,255,0.95) 45%,rgba(235,243,253,0.96) 100%);backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);box-shadow:0 -16px 48px rgba(15,23,42,0.16),0 0 28px rgba(2,132,199,0.08),inset 0 1px 0 rgba(255,255,255,1);overflow:hidden;font-family:inherit;transition:transform 0.22s cubic-bezier(0.22,1,0.36,1),opacity 0.22s ease;';
+
+	var drawerHeader = document.createElement('div');
+	drawerHeader.id = 'anexdraw-templates-drag';
+	drawerHeader.title = 'Drag down to close';
+	drawerHeader.style.cssText = 'display:flex;flex-direction:column;align-items:center;padding:8px 12px 8px 12px;background:linear-gradient(180deg,rgba(255,255,255,0.95) 0%,rgba(239,246,255,0.85) 100%);border-bottom:1px solid rgba(148,163,184,0.24);cursor:grab;user-select:none;touch-action:none;flex-shrink:0;';
+	drawerHeader.innerHTML = '<div style="width:38px;height:4px;border-radius:999px;background:rgba(148,163,184,0.45);margin-bottom:7px;"></div><div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;"><span style="font-size:12.5px;font-weight:700;color:#0F172A;letter-spacing:0.2px;">Templates</span><div style="display:flex;align-items:center;gap:6px;"><span style="font-size:10px;color:#64748B;">Drag down to close</span><button id="anexdraw-templates-close" type="button" aria-label="Close Templates" style="width:22px;height:22px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);background:rgba(255,255,255,0.85);color:#334155;font-size:13px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;">&times;</button></div></div>';
+	practiceMenu.appendChild(drawerHeader);
+
+	var searchInput = document.createElement('input');
+	searchInput.type = 'text';
+	searchInput.placeholder = 'Search Basic, From Text, Business, Dept, Cloud...';
+	searchInput.style.cssText = 'width:100%;box-sizing:border-box;padding:9px 12px;border:none;border-bottom:1px solid rgba(148,163,184,0.24);background:rgba(255,255,255,0.88);color:#0F172A;font-size:11.5px;outline:none;flex-shrink:0;';
+	practiceMenu.appendChild(searchInput);
+
+	var toolbarBar = document.createElement('div');
+	toolbarBar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:5px 10px;border-bottom:1px solid rgba(148,163,184,0.22);background:rgba(241,247,255,0.88);flex-shrink:0;font-size:10.5px;color:#64748B;';
+	toolbarBar.innerHTML = '<span id="anexdraw-templates-summary">Loading templates...</span><button id="anexdraw-toggle-all-groups" type="button" style="border:1px solid rgba(2,132,199,0.25);background:rgba(255,255,255,0.92);color:#0284C7;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:600;cursor:pointer;">Expand All</button>';
+	practiceMenu.appendChild(toolbarBar);
+
+	var listBox = document.createElement('div');
+	listBox.id = 'anexdraw-templates-list';
+	listBox.style.cssText = 'flex:1;min-height:0;overflow-y:auto;padding:8px;';
+	practiceMenu.appendChild(listBox);
+
+	var allTemplateGroups = (window.AnexTemplatesCatalog ? window.AnexTemplatesCatalog.getCuratedGroups() : []).map(function(g) {
+		return { id: g.id, title: g.title, department: g.department, expanded: g.expanded, items: g.items.slice() };
+	});
+
+	var positionTemplatesDrawer = function() {
+		var sb = document.querySelector('.geSidebarContainer') || (activeUi && activeUi.sidebarContainer);
+		if (!sb) return;
+		var r = sb.getBoundingClientRect();
+		if (r.width <= 0 || r.height <= 0) return;
+		practiceMenu.style.left = Math.round(r.left) + 'px';
+		practiceMenu.style.width = Math.round(r.width) + 'px';
+		practiceMenu.style.bottom = Math.max(0, Math.round(window.innerHeight - r.bottom)) + 'px';
+		practiceMenu.style.height = Math.round(r.height * 0.9) + 'px';
+	};
+
+	var setPracticeExpanded = function(expanded) {
+		if (expanded) {
+			positionTemplatesDrawer();
+			practiceMenu.style.transform = 'translateY(0)';
+			practiceMenu.style.opacity = '1';
+			practiceMenu.style.display = 'flex';
+		} else {
+			practiceMenu.style.display = 'none';
+			practiceMenu.style.transform = 'translateY(0)';
+			practiceMenu.style.opacity = '1';
+			hidePreviewCard(true);
+		}
+		var arrow = document.getElementById('anexdraw-practice-arrow');
+		if (arrow) {
+			arrow.style.transform = expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+		}
+	};
+
+	// Floating Right-Side Sample Hover Preview Card
+	var previewCard = document.createElement('div');
+	previewCard.id = 'anexdraw-preview-card';
+	previewCard.style.cssText = 'display:none;position:fixed;z-index:10005;width:296px;border-radius:16px;border:1px solid rgba(255,255,255,0.92);background:linear-gradient(180deg,rgba(255,255,255,0.96) 0%,rgba(241,247,255,0.96) 100%);backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);box-shadow:0 22px 54px rgba(15,23,42,0.16),0 0 24px rgba(2,132,199,0.10),inset 0 1px 0 rgba(255,255,255,1);overflow:hidden;pointer-events:none;font-family:inherit;transition:opacity 0.14s ease;';
+	previewCard.innerHTML = [
+		'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid rgba(148,163,184,0.24);background:linear-gradient(180deg,rgba(255,255,255,0.95) 0%,rgba(232,242,255,0.85) 100%);">',
+		'  <span id="anexdraw-preview-title" style="font-size:11.5px;font-weight:700;color:#0F172A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>',
+		'  <span id="anexdraw-preview-tag" style="flex-shrink:0;padding:2px 6px;border-radius:5px;font-size:9.5px;font-weight:700;background:rgba(2,132,199,0.12);color:#0284C7;border:1px solid rgba(2,132,199,0.22);"></span>',
+		'</div>',
+		'<div id="anexdraw-preview-stage" style="width:100%;height:178px;padding:10px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#F6FAFF;background-image:linear-gradient(to right,rgba(2,132,199,0.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(2,132,199,0.08) 1px,transparent 1px);background-size:18px 18px;overflow:hidden;"></div>',
+		'<div style="padding:6px 12px;border-top:1px solid rgba(148,163,184,0.22);font-size:10px;color:#64748B;display:flex;align-items:center;justify-content:space-between;">',
+		'  <span id="anexdraw-preview-dept"></span>',
+		'  <span style="color:#0284C7;font-weight:600;">Click to open</span>',
+		'</div>'
+	].join('');
+	document.body.appendChild(previewCard);
+
+	var previewCache = Object.create(null);
+	var previewHoverTimer = null;
+	var previewHideTimer = null;
+	var activeHoverKey = '';
+	var offscreenPreviewHost = null;
+	var offscreenPreviewGraph = null;
+
+	function getOffscreenPreviewGraph() {
+		if (offscreenPreviewGraph) return offscreenPreviewGraph;
+		if (!window.Graph || !window.mxCodec || !window.mxUtils) return null;
+		offscreenPreviewHost = document.createElement('div');
+		offscreenPreviewHost.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:900px;height:650px;visibility:hidden;pointer-events:none;overflow:hidden;color-scheme:light;';
+		document.body.appendChild(offscreenPreviewHost);
+		offscreenPreviewGraph = new Graph(offscreenPreviewHost);
+		offscreenPreviewGraph.defaultPageBackgroundColor = '#F6FAFF';
+		offscreenPreviewGraph.shapeForegroundColor = '#0F172A';
+		offscreenPreviewGraph.shapeBackgroundColor = '#FFFFFF';
+		offscreenPreviewGraph.setEnabled(false);
+		offscreenPreviewGraph.setTooltips(false);
+		applyAnexEdgeDefaults(offscreenPreviewGraph);
+		return offscreenPreviewGraph;
+	}
+
+	function hidePreviewCard(immediate) {
+		clearTimeout(previewHoverTimer);
+		clearTimeout(previewHideTimer);
+		if (immediate) {
+			activeHoverKey = '';
+			previewCard.style.display = 'none';
+			return;
+		}
+		previewHideTimer = setTimeout(function() {
+			activeHoverKey = '';
+			previewCard.style.display = 'none';
+		}, 120);
+	}
+
+	function buildBuilderPreviewMarkup(item) {
+		var snippets = {
+			blank: { title: 'Blank Light Glass Canvas', code: 'Clean #F6FAFF Blueprint Grid\nReady for custom network & flow diagrams' },
+			fromText: { title: 'Draw From Text', code: 'Client -> Router\nRouter -> Switch 1\nRouter -> Switch 2' },
+			mermaid: { title: 'Mermaid Syntax', code: 'flowchart LR\n  A[Client] --> B{Firewall}\n  B -->|Allow| C[Server]' },
+			plantUml: { title: 'PlantUML Sequence', code: '@startuml\nClient -> Server: SYN\nServer --> Client: SYN-ACK\n@enduml' },
+			csv: { title: 'CSV Org / Data Import', code: 'name,role,manager\nCore Router,L3,Edge FW\nAccess SW,L2,Core Router' },
+			formatSql: { title: 'SQL Schema to ERD', code: 'CREATE TABLE nodes (\n  id INT PRIMARY KEY,\n  ip VARCHAR(45)\n);' },
+			'studio-topo': { title: 'Auto Topology Syntax', code: 'Users -> WAF -> ALB ->\n  App 1, App 2 -> Postgres' }
+		};
+		var key = item.kind === 'blank' ? 'blank' : (item.kind === 'studio-topo' ? 'studio-topo' : (item.action || 'fromText'));
+		var info = snippets[key] || snippets.fromText;
+		return '<div style="width:100%;height:100%;border-radius:10px;border:1px solid rgba(2,132,199,0.24);background:rgba(255,255,255,0.94);padding:10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,1);"><div style="font-size:11px;font-weight:700;color:#0284C7;">' + info.title + '</div><pre style="margin:0;font-family:monospace;font-size:10.5px;line-height:1.45;color:#1E293B;white-space:pre-wrap;">' + info.code + '</pre></div>';
+	}
+
+	function showPreviewForItem(item, rowEl, deptTitle) {
+		clearTimeout(previewHideTimer);
+		clearTimeout(previewHoverTimer);
+		var key = item.file || (item.kind + ':' + (item.action || item.label));
+		activeHoverKey = key;
+
+		var rowRect = rowEl.getBoundingClientRect();
+		var wsDrawer = document.querySelector('.anex-left-drawer');
+		var anchorRight = (practiceMenu.style.display === 'flex')
+			? practiceMenu.getBoundingClientRect().right
+			: ((wsDrawer && wsDrawer.getBoundingClientRect().width > 0) ? wsDrawer.getBoundingClientRect().right : rowRect.right);
+		var leftPos = Math.min(window.innerWidth - 310, Math.round(anchorRight + 12));
+		var topPos = Math.max(8, Math.min(window.innerHeight - 252, Math.round(rowRect.top - 48)));
+
+		previewCard.style.left = leftPos + 'px';
+		previewCard.style.top = topPos + 'px';
+		previewCard.style.display = 'block';
+
+		document.getElementById('anexdraw-preview-title').textContent = item.label;
+		document.getElementById('anexdraw-preview-tag').textContent = item.tag;
+		document.getElementById('anexdraw-preview-dept').textContent = deptTitle || 'AnexDRAW';
+
+		var stage = document.getElementById('anexdraw-preview-stage');
+		stage.style.backgroundColor = item.kind === 'builtin' ? '#F8FAFC' : '#F6FAFF';
+
+		if (item.kind === 'blank' || item.kind === 'action' || item.kind === 'studio-topo') {
+			stage.innerHTML = buildBuilderPreviewMarkup(item);
+			return;
+		}
+		if (item.kind === 'builtin') {
+			var svgUrl = item.file.replace(/\.xml$/i, '.svg');
+			var pngUrl = item.file.replace(/\.xml$/i, '.png');
+			stage.innerHTML = '<img src="' + svgUrl + '" alt="" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;" onerror="this.onerror=null;this.src=\'' + pngUrl + '\';">';
+			return;
+		}
+		if (previewCache[key]) {
+			stage.innerHTML = previewCache[key];
+			return;
+		}
+
+		stage.innerHTML = '<span style="font-size:11px;color:#64748B;">Rendering preview...</span>';
+		previewHoverTimer = setTimeout(function() {
+			fetch(item.file + '?t=' + Date.now(), { cache: 'no-store' })
+				.then(function(r) { return r.text(); })
+				.then(function(xmlText) {
+					var pg = getOffscreenPreviewGraph();
+					if (!pg) return;
+					var doc = mxUtils.parseXml(xmlText);
+					var modelNode = Editor && Editor.extractGraphModel ? Editor.extractGraphModel(doc.documentElement) : doc.documentElement;
+					pg.getModel().beginUpdate();
+					try {
+						pg.getModel().clear();
+						var dec = new mxCodec(modelNode.ownerDocument);
+						dec.decode(modelNode, pg.getModel());
+					} finally {
+						pg.getModel().endUpdate();
+					}
+					pg.view.validate();
+					var svgEl = pg.getSvg('#F6FAFF', 1, 14, true, null, true);
+					svgEl.style.width = '100%';
+					svgEl.style.height = '100%';
+					svgEl.style.maxHeight = '158px';
+					svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+					var markup = new XMLSerializer().serializeToString(svgEl);
+					previewCache[key] = markup;
+					if (activeHoverKey === key && previewCard.style.display === 'block') {
+						stage.innerHTML = markup;
+					}
+				})
+				.catch(function() {
+					if (activeHoverKey === key) {
+						stage.innerHTML = '<span style="font-size:11px;color:#94A3B8;">Preview unavailable</span>';
+					}
+				});
+		}, 65);
+	}
+
+	var loadXmlIntoCanvas = function(xml, isBuiltin) {
+		if (!activeUi || !activeUi.editor || !activeUi.editor.graph) return;
+		var doc = mxUtils.parseXml(xml);
+		var graph = activeUi.editor.graph;
+		if (activeUi.__anexStudioMounted) {
+			activeUi.__anexStudioMounted.exitAllModes();
+			activeUi.__anexStudioMounted.currentShareId = null;
+		}
+		if (typeof activeUi.editor.setGraphXml === 'function') {
+			activeUi.editor.setGraphXml(doc.documentElement);
+		} else {
+			var codec = new mxCodec(doc);
+			graph.getModel().beginUpdate();
+			try {
+				codec.decode(doc.documentElement, graph.getModel());
+			} finally {
+				graph.getModel().endUpdate();
+			}
+		}
+		if (isBuiltin && window.AnexTemplatesCatalog) {
+			if (typeof window.AnexTemplatesCatalog.adaptBuiltInTemplateForLight === 'function') {
+				window.AnexTemplatesCatalog.adaptBuiltInTemplateForLight(graph);
+			} else if (typeof window.AnexTemplatesCatalog.adaptBuiltInTemplateForDark === 'function') {
+				window.AnexTemplatesCatalog.adaptBuiltInTemplateForDark(graph);
+			}
+		}
+		if (typeof activeUi.setPageVisible === 'function') {
+			activeUi.setPageVisible(false);
+		}
+		graph.setGridEnabled(true);
+		graph.autoExtend = true;
+		if (graph.container) {
+			graph.container.style.setProperty('background-color', graph.container.dataset.anexBgColor || '#F6FAFF', 'important');
+		}
+		graph.view.validateBackground();
+		var parent = graph.getDefaultParent();
+		var vertices = graph.getChildVertices(parent);
+		var boxes = [];
+		for (var i = 0; i < vertices.length; i++) {
+			var style = vertices[i].getStyle() || '';
+			if (style.indexOf('dashed=1') === -1 || style.indexOf('verticalAlign=top') === -1) {
+				boxes.push(vertices[i]);
+			}
+		}
+		if (boxes.length > 0 && !isBuiltin) {
+			graph.orderCells(false, boxes);
+			graph.refresh();
+		}
+		if (activeUi.__anexStudioMounted && typeof activeUi.__anexStudioMounted.applyFlowSettings === 'function') {
+			activeUi.__anexStudioMounted.applyFlowSettings();
+		}
+		btn.onclick();
+	};
+
+	var handleTemplateSelect = function(item) {
+		if (!item || !activeUi) return;
+		setPracticeExpanded(false);
+		if (item.kind === 'blank') {
+			loadXmlIntoCanvas('<mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" page="0" adaptiveColors="none"><root><mxCell id="0"/><mxCell id="1" parent="0"/></root></mxGraphModel>', false);
+			return;
+		}
+		if (item.kind === 'action') {
+			var act = activeUi.actions && activeUi.actions.get ? activeUi.actions.get(item.action) : null;
+			if (act && typeof act.funct === 'function') {
+				act.funct();
+			}
+			return;
+		}
+		if (item.kind === 'studio-topo') {
+			if (activeUi.__anexStudioMounted && typeof activeUi.__anexStudioMounted.openTab === 'function') {
+				activeUi.__anexStudioMounted.openTab('topo');
+			}
+			return;
+		}
+		if (!item.file) return;
+		fetch(item.file + '?t=' + Date.now(), { cache: 'no-store' })
+			.then(function(r) { return r.text(); })
+			.then(function(xml) { loadXmlIntoCanvas(xml, item.kind === 'builtin'); })
+			.catch(function(err) { console.error('Failed to load template:', err); });
+	};
+
+	var updateTemplateSummary = function() {
+		var total = allTemplateGroups.reduce(function(acc, g) { return acc + g.items.length; }, 0);
+		var badge = document.getElementById('anexdraw-templates-badge');
+		if (badge) badge.textContent = String(total);
+		var sum = document.getElementById('anexdraw-templates-summary');
+		if (sum) sum.textContent = total + ' flows • ' + allTemplateGroups.length + ' sub-headings';
+	};
+
+	var renderMenuItems = function(filterText) {
+		listBox.innerHTML = '';
+		var q = (filterText || '').toLowerCase().trim();
+		var lastDept = null;
+		var matchTotal = 0;
+
+		allTemplateGroups.forEach(function(grp) {
+			var matches = grp.items.filter(function(it) {
+				if (!q) return true;
+				return it.label.toLowerCase().indexOf(q) !== -1
+					|| it.tag.toLowerCase().indexOf(q) !== -1
+					|| grp.title.toLowerCase().indexOf(q) !== -1
+					|| (grp.department && grp.department.toLowerCase().indexOf(q) !== -1)
+					|| (it.keywords && it.keywords.indexOf(q) !== -1);
+			});
+			if (matches.length === 0) return;
+			matchTotal += matches.length;
+
+			if (grp.department && grp.department !== lastDept) {
+				lastDept = grp.department;
+				var deptBanner = document.createElement('div');
+				deptBanner.textContent = grp.department;
+				deptBanner.style.cssText = 'padding:10px 8px 4px;font-size:9.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#7C3AED;border-top:1px solid rgba(148,163,184,0.20);margin-top:4px;';
+				listBox.appendChild(deptBanner);
+			}
+
+			var isOpen = q ? true : grp.expanded;
+			var subHdr = document.createElement('button');
+			subHdr.type = 'button';
+			subHdr.style.cssText = 'width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;margin:3px 0;border:1px solid rgba(255,255,255,0.92);border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.94) 0%,rgba(232,242,255,0.78) 100%);color:#0F172A;font-size:11px;font-weight:700;text-align:left;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,0.05);';
+			subHdr.innerHTML = '<span style="display:flex;align-items:center;gap:6px;overflow:hidden;"><span style="font-size:9px;color:#0284C7;">' + (isOpen ? '&#9662;' : '&#9656;') + '</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + grp.title + '</span></span><span style="flex-shrink:0;padding:1px 6px;border-radius:999px;font-size:9.5px;background:rgba(2,132,199,0.12);color:#0284C7;">' + matches.length + '</span>';
+			subHdr.onclick = function(e) {
+				if (e) e.stopPropagation();
+				grp.expanded = !grp.expanded;
+				hidePreviewCard(true);
+				renderMenuItems(searchInput.value);
+			};
+			listBox.appendChild(subHdr);
+
+			if (!isOpen) return;
+
+			matches.forEach(function(it) {
+				var row = document.createElement('button');
+				row.type = 'button';
+				row.style.cssText = 'width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px 6px 18px;border:none;border-radius:8px;background:transparent;color:#1E293B;font-size:11.5px;text-align:left;cursor:pointer;transition:background 0.14s ease;';
+				row.innerHTML = '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + it.label + '</span><span style="flex-shrink:0;padding:2px 6px;border-radius:5px;font-size:9.5px;font-weight:600;background:rgba(2,132,199,0.10);color:#0284C7;border:1px solid rgba(2,132,199,0.20);">' + it.tag + '</span>';
+				row.onmouseenter = function() {
+					row.style.background = 'rgba(2,132,199,0.12)';
+					showPreviewForItem(it, row, grp.title);
+				};
+				row.onmouseleave = function() {
+					row.style.background = 'transparent';
+				};
+				row.onclick = function(e) {
+					if (e) e.stopPropagation();
+					handleTemplateSelect(it);
+				};
+				listBox.appendChild(row);
+			});
+		});
+
+		if (matchTotal === 0) {
+			listBox.innerHTML = '<div style="padding:18px 10px;text-align:center;font-size:11.5px;color:#64748B;">No matching templates found.</div>';
+		}
+		updateTemplateSummary();
+	};
+
+	var allExpandedFlag = false;
+	var toggleAllBtn = document.getElementById('anexdraw-toggle-all-groups');
+	if (toggleAllBtn) {
+		toggleAllBtn.onclick = function(e) {
+			if (e) e.stopPropagation();
+			allExpandedFlag = !allExpandedFlag;
+			allTemplateGroups.forEach(function(g) { g.expanded = allExpandedFlag; });
+			toggleAllBtn.textContent = allExpandedFlag ? 'Collapse All' : 'Expand All';
+			hidePreviewCard(true);
+			renderMenuItems(searchInput.value);
+		};
+	}
+
+	practiceMenu.addEventListener('click', function(e) { e.stopPropagation(); });
+	listBox.addEventListener('mouseleave', function() { hidePreviewCard(false); });
+	listBox.addEventListener('scroll', function() { hidePreviewCard(true); });
+
+	renderMenuItems('');
+
+	fetch('templates/index.xml?t=' + Date.now(), { cache: 'no-store' })
+		.then(function(r) { return r.ok ? r.text() : ''; })
+		.then(function(xmlText) {
+			if (!xmlText || !window.AnexTemplatesCatalog) return;
+			var builtinGroups = window.AnexTemplatesCatalog.parseTemplatesIndexXml(xmlText);
+			if (builtinGroups && builtinGroups.length) {
+				allTemplateGroups = allTemplateGroups.concat(builtinGroups);
+				renderMenuItems(searchInput.value);
+			}
+		})
+		.catch(function() {});
+
+	searchInput.oninput = function() { renderMenuItems(searchInput.value); };
+	practiceBtn.onclick = function(e) {
+		e.stopPropagation();
+		setPracticeExpanded(practiceMenu.style.display !== 'flex');
+	};
+
+	practiceWrap.appendChild(practiceBtn);
+	document.body.appendChild(practiceMenu);
+
+	var closeDrawerBtn = document.getElementById('anexdraw-templates-close');
+	if (closeDrawerBtn) {
+		closeDrawerBtn.onclick = function(e) {
+			e.stopPropagation();
+			setPracticeExpanded(false);
+		};
+	}
+
+	// Drag down on the top handle bar to close the Templates drawer
+	var dragStartY = null;
+	var dragDeltaY = 0;
+	var onDragMove = function(clientY) {
+		if (dragStartY === null) return;
+		dragDeltaY = Math.max(0, clientY - dragStartY);
+		practiceMenu.style.transition = 'none';
+		practiceMenu.style.transform = 'translateY(' + dragDeltaY + 'px)';
+		practiceMenu.style.opacity = String(Math.max(0.25, 1 - dragDeltaY / 240));
+	};
+	var onDragEnd = function() {
+		if (dragStartY === null) return;
+		dragStartY = null;
+		drawerHeader.style.cursor = 'grab';
+		practiceMenu.style.transition = 'transform 0.22s cubic-bezier(0.22,1,0.36,1),opacity 0.22s ease';
+		if (dragDeltaY >= 60) {
+			setPracticeExpanded(false);
+		} else {
+			practiceMenu.style.transform = 'translateY(0)';
+			practiceMenu.style.opacity = '1';
+		}
+		dragDeltaY = 0;
+	};
+	drawerHeader.addEventListener('mousedown', function(e) {
+		if (e.target && e.target.id === 'anexdraw-templates-close') return;
+		e.preventDefault();
+		dragStartY = e.clientY;
+		dragDeltaY = 0;
+		drawerHeader.style.cursor = 'grabbing';
+	});
+	window.addEventListener('mousemove', function(e) {
+		if (dragStartY !== null) onDragMove(e.clientY);
+	});
+	window.addEventListener('mouseup', onDragEnd);
+	drawerHeader.addEventListener('touchstart', function(e) {
+		if (e.target && e.target.id === 'anexdraw-templates-close') return;
+		if (e.touches && e.touches[0]) {
+			dragStartY = e.touches[0].clientY;
+			dragDeltaY = 0;
+		}
+	}, { passive: true });
+	window.addEventListener('touchmove', function(e) {
+		if (dragStartY !== null && e.touches && e.touches[0]) {
+			onDragMove(e.touches[0].clientY);
+		}
+	}, { passive: true });
+	window.addEventListener('touchend', onDragEnd);
+
+	document.addEventListener('click', function(e) {
+		if (
+			practiceMenu.style.display === 'flex' &&
+			e.target &&
+			document.contains(e.target) &&
+			!practiceMenu.contains(e.target) &&
+			!practiceWrap.contains(e.target)
+		) {
+			setPracticeExpanded(false);
+		}
+	});
+	window.addEventListener('keydown', function(e) {
+		if (e.key === 'Escape' && practiceMenu.style.display === 'flex') {
+			setPracticeExpanded(false);
+		}
+	});
+	window.addEventListener('resize', function() {
+		if (practiceMenu.style.display === 'flex') {
+			positionTemplatesDrawer();
+		}
+	});
+	var origSetAttr = Element.prototype.setAttribute;
+	Element.prototype.setAttribute = function(name, value) {
+		if (name === 'download' && typeof value === 'string') {
+			value = value.replace(/\.drawio/gi, '.anexdraw').replace(/Untitled Diagram/g, 'AnexDRAW Diagram');
+		}
+		return origSetAttr.call(this, name, value);
+	};
+
+	if (window.MutationObserver) { 
+		new MutationObserver(function(muts) {
+			muts.forEach(function(m) {
+				m.addedNodes.forEach(function(node) {
+					if (node.nodeType === 1) {
+						var inputs = node.querySelectorAll ? node.querySelectorAll('input[type="text"], input:not([type])') : [];
+						inputs.forEach(function(inp) {
+							if (inp.value && (/\.drawio/i.test(inp.value) || /Untitled Diagram/.test(inp.value))) {
+								inp.value = inp.value.replace(/\.drawio/gi, '.anexdraw').replace(/Untitled Diagram/g, 'AnexDRAW Diagram');
+							}
+						});
+						var opts = node.querySelectorAll ? node.querySelectorAll('option') : [];
+						opts.forEach(function(opt) {
+							if (opt.textContent && /\.drawio/i.test(opt.textContent)) {
+								opt.textContent = opt.textContent.replace(/\.drawio/gi, '.anexdraw');
+							}
+						});
+					}
+				});
+			});
+		}).observe(document.body, { childList: true, subtree: true });
+	}
+})();
+</script>
+<style id="anexgate-theme">
+:root,
+html,
+body.geEditor,
+body.geEditor .geEditor,
+html body.geEditor,
+.geDiagramContainer {
+	color-scheme: light !important;
+	background-color: #F6FAFF !important;
+	color: #0F172A !important;
+}
+body.geEditor.geDarkMode .geButton,
+body.geEditor.geDarkMode .geHelpIcon,
+body.geEditor.geDarkMode .mxPopupMenuItem > div:not(:has(img)),
+body.geEditor.geDarkMode .geAdaptiveAsset,
+body.geEditor.geDarkMode .geTitle,
+body.geEditor.geDarkMode .geBtnStepper > div,
+body.geEditor.geDarkMode .geColorDropper,
+body.geEditor.geDarkMode .geStyleMenuItem,
+body.geEditor.geDarkMode .gePropHeader > .gePropHeaderCell:first-child,
+body.geEditor.geDarkMode .geStyleBtn .geAdaptiveAsset.geArrow {
+	filter: none !important;
+}
+body.geEditor .geMenubarContainer,
+body.geEditor .geToolbarContainer,
+body.geEditor .geFooterContainer,
+body.geEditor .geTabContainer,
+body.geEditor .geSidebarContainer,
+body.geEditor .geFormatContainer {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 247, 255, 0.88) 55%, rgba(232, 241, 253, 0.90) 100%) !important;
+	backdrop-filter: blur(28px) saturate(185%) !important;
+	-webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+	border-color: rgba(148, 163, 184, 0.28) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+	color: #0F172A !important;
+	transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+body.geEditor .geHsplit {
+	background: linear-gradient(#0A9CFF, #0A9CFF) no-repeat left/2px 100% !important;
+	box-shadow: none !important;
+}
+body.geEditor .geMenubarContainer {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 246, 255, 0.92) 100%) !important;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.28) !important;
+}
+body.geEditor .geMenubarContainer .geItem,
+body.geEditor .geMenubarContainer .geFilename,
+body.geEditor .geMenubarContainer .geStatus {
+	color: #0F172A !important;
+}
+body.geEditor .geStatus .geStatusAlert {
+	background-color: #DC2626 !important;
+	color: #FFFFFF !important;
+	border-radius: 6px !important;
+}
+body.geEditor .geToolbarContainer {
+	background: linear-gradient(180deg, rgba(252, 254, 255, 0.94) 0%, rgba(236, 244, 255, 0.90) 100%) !important;
+	border-bottom: 1px solid rgba(2, 132, 199, 0.16) !important;
+}
+body.geEditor .geToolbarContainer .geSeparator {
+	background-color: rgba(148, 163, 184, 0.42) !important;
+}
+body.geEditor .geToolbarContainer .geButton:not(.mxDisabled, .mxDisabled *, [disabled], .geZoomInput) {
+	opacity: 0.85;
+	color: #0F172A !important;
+}
+body.geEditor .geToolbarContainer .geButton[disabled],
+body.geEditor .geToolbarContainer .geButton.mxDisabled {
+	opacity: 0.32 !important;
+}
+body.geEditor .geDiagramContainer {
+	background-color: #F6FAFF !important;
+	background-image:
+		radial-gradient(circle at 18% 20%, rgba(10, 156, 255, 0.08) 0%, transparent 45%),
+		radial-gradient(circle at 82% 78%, rgba(124, 58, 237, 0.06) 0%, transparent 48%),
+		linear-gradient(to right, rgba(2, 132, 199, 0.08) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(2, 132, 199, 0.08) 1px, transparent 1px),
+		linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px) !important;
+	background-size: 100% 100%, 100% 100%, 100px 100px, 100px 100px, 20px 20px, 20px 20px !important;
+}
+body.geEditor .geDiagramContainer > svg {
+	background: transparent !important;
+	background-color: transparent !important;
+}
+body.geEditor .geMenubarContainer .geItem:hover,
+body.geEditor .geToolbarButton:hover,
+body.geEditor .geToolbarContainer .geButton:hover:not([disabled], .mxDisabled, .geZoomInput),
+body.geEditor .geSidebar .geItem:hover {
+	background-color: rgba(219, 234, 254, 0.88) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 2px 8px rgba(2, 132, 199, 0.12) !important;
+	border-radius: 7px !important;
+	opacity: 1 !important;
+}
+body.geEditor .geToolbarButton.geSelected,
+body.geEditor .geToolbarButton:active,
+body.geEditor .geToolbarContainer .geButton.geSelected,
+body.geEditor .geToolbarContainer .geButton:active:not([disabled], .mxDisabled, .geZoomInput),
+body.geEditor .geToolbarContainer .geButton[aria-expanded="true"]:not(.geZoomInput) {
+	background-color: rgba(186, 230, 253, 0.94) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 10px rgba(2, 132, 199, 0.18) !important;
+	border-radius: 7px !important;
+	opacity: 1 !important;
+}
+body.geEditor .geButton.geZoomInput {
+	background-color: #FFFFFF !important;
+	color: #0F172A !important;
+	border: 1px solid rgba(148, 163, 184, 0.38) !important;
+	border-radius: 8px !important;
+	opacity: 1 !important;
+}
+body.geEditor .geRuler {
+	background: #F8FBFF !important;
+	border-color: rgba(148, 163, 184, 0.35) !important;
+}
+body.geEditor .geTabContainer {
+	color: #0F172A !important;
+}
+body.geEditor .gePageTab,
+body.geEditor .gePageGroupTab {
+	color: #334155 !important;
+}
+body.geEditor .gePageTab:hover,
+body.geEditor .gePageGroupTab:hover {
+	background-color: rgba(219, 234, 254, 0.78) !important;
+	color: #0F172A !important;
+}
+body.geEditor .geActivePage,
+body.geEditor .geTabItem.geActiveTab {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(224, 242, 254, 0.92) 100%) !important;
+	border-bottom: 2px solid #0284C7 !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 4px 12px rgba(2, 132, 199, 0.12) !important;
+	color: #0F172A !important;
+}
+body.geEditor .geTabContainer .geButton:not([disabled]) {
+	opacity: 0.85;
+}
+body.geEditor .geFormatTitleContainer {
+	border-bottom: 1px solid rgba(148, 163, 184, 0.24) !important;
+}
+body.geEditor .geFormatTitle {
+	background-color: rgba(226, 238, 252, 0.76) !important;
+	border-color: rgba(148, 163, 184, 0.28) !important;
+	color: #475569 !important;
+	opacity: 1 !important;
+}
+body.geEditor .geFormatTitle:hover {
+	background-color: #E0F2FE !important;
+	color: #0F172A !important;
+}
+body.geEditor .geFormatTitle.geActiveFormatTitle {
+	background-color: rgba(255, 255, 255, 0.98) !important;
+	border-bottom: 2px solid #0284C7 !important;
+	color: #0284C7 !important;
+	font-weight: 700 !important;
+}
+body.geEditor .geFormatSection {
+	border-top-color: rgba(148, 163, 184, 0.24) !important;
+	color: #1E293B !important;
+}
+body.geEditor .geFormatSectionTitle,
+body.geEditor .geCollapsibleTitle {
+	color: #0F172A !important;
+}
+body.geEditor .geFormatSection button:not(.geColorBtn):not(.geStyleBtn):not(.geGraphStyleTile):not(.geOptionInfo):not(.geFormatSearchButton):not(.gePrimaryBtn),
+body.geEditor .geDialog button:not(.gePrimaryBtn):not(.geBtn):not(.geColorBtn):not(.geStyleBtn):not(.gePreviewTile):not(.gePreviewFormat):not(.geToastBtn):not(.geOptionInfo):not(.geButton),
+body.geEditor .mxWindow button:not(.gePrimaryBtn):not(.geBtn):not(.geColorBtn):not(.geStyleBtn):not(.geButton) {
+	background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%) !important;
+	border: 1px solid rgba(148, 163, 184, 0.42) !important;
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+	color: #0F172A !important;
+	border-radius: 7px !important;
+	font-weight: 500;
+}
+body.geEditor .geFormatSection button:not(.geColorBtn):not(.geStyleBtn):not(.geGraphStyleTile):not(.geOptionInfo):not(.geFormatSearchButton):not(.gePrimaryBtn):hover:not([disabled]),
+body.geEditor .geDialog button:not(.gePrimaryBtn):not(.geBtn):not(.geColorBtn):not(.geStyleBtn):not(.gePreviewTile):not(.gePreviewFormat):not(.geToastBtn):not(.geOptionInfo):not(.geButton):hover:not([disabled]),
+body.geEditor .mxWindow button:not(.gePrimaryBtn):not(.geBtn):not(.geColorBtn):not(.geStyleBtn):not(.geButton):hover:not([disabled]) {
+	background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%) !important;
+	border-color: rgba(2, 132, 199, 0.48) !important;
+	color: #0369A1 !important;
+}
+body.geEditor .geFormatSection button[disabled],
+body.geEditor .geBtn[disabled] {
+	opacity: 0.48 !important;
+	color: #475569 !important;
+}
+body.geEditor .geBtnStepper {
+	border-color: rgba(148, 163, 184, 0.42) !important;
+	background-color: #F8FAFC !important;
+}
+body.geEditor .geBtnStepper > div:hover {
+	background-color: #E0F2FE !important;
+}
+body.geEditor .geStyleBtn {
+	background-color: #FFFFFF !important;
+	border-color: rgba(148, 163, 184, 0.42) !important;
+	color: #0F172A !important;
+}
+body.geEditor .geColorBtn {
+	border-color: rgba(148, 163, 184, 0.48) !important;
+}
+body.geEditor .geGraphStyleTile {
+	background-color: rgba(255, 255, 255, 0.90) !important;
+	border-color: rgba(148, 163, 184, 0.36) !important;
+	color: #0F172A !important;
+}
+body.geEditor .geGraphStyleTile:hover {
+	border-color: #0A9CFF !important;
+	background-color: #F0F9FF !important;
+}
+body.geEditor .geGraphStyleName {
+	color: #0F172A !important;
+}
+body.geEditor .geBtn,
+body.geEditor button.geBtn {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.95) 100%) !important;
+	border: 1px solid rgba(148, 163, 184, 0.36) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+	color: #0F172A !important;
+	border-radius: 9px !important;
+	transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+body.geEditor .geBtn:hover:not([disabled]),
+body.geEditor button.geBtn:hover:not([disabled]) {
+	background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%) !important;
+	border-color: rgba(2, 132, 199, 0.45) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 4px 14px rgba(2, 132, 199, 0.14) !important;
+	transform: translateY(-0.5px);
+}
+body.geEditor .gePrimaryBtn,
+body.geEditor .geBtn.gePrimaryBtn,
+body.geEditor button.gePrimaryBtn {
+	background: linear-gradient(180deg, #38BDF8 0%, #0284C7 52%, #0369A1 100%) !important;
+	border: 1px solid rgba(2, 132, 199, 0.65) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 16px rgba(2, 132, 199, 0.24) !important;
+	color: #FFFFFF !important;
+	border-radius: 9px !important;
+}
+body.geEditor .gePrimaryBtn:hover:not([disabled]),
+body.geEditor .geBtn.gePrimaryBtn:hover:not([disabled]),
+body.geEditor button.gePrimaryBtn:hover:not([disabled]) {
+	background: linear-gradient(180deg, #7DD3FC 0%, #0EA5E9 48%, #0284C7 100%) !important;
+	border-color: #0284C7 !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 22px rgba(2, 132, 199, 0.32) !important;
+}
+body.geEditor input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]),
+body.geEditor select,
+body.geEditor textarea {
+	background-color: #FFFFFF !important;
+	border: 1px solid rgba(148, 163, 184, 0.38) !important;
+	box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+	border-radius: 8px !important;
+	color: #0F172A !important;
+	transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+body.geEditor input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]):focus,
+body.geEditor select:focus,
+body.geEditor textarea:focus {
+	border-color: rgba(2, 132, 199, 0.65) !important;
+	box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.16), inset 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+	outline: none !important;
+}
+body.geEditor .geSearchSidebar input::placeholder {
+	color: #64748B !important;
+}
+body.geEditor .geDialog,
+body.geEditor .mxWindow,
+body.geEditor .mxPopupMenu,
+body.geEditor .geShapePicker,
+body.geEditor .geSidebarTooltip {
+	color-scheme: light !important;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 247, 255, 0.95) 100%) !important;
+	backdrop-filter: blur(34px) saturate(190%) !important;
+	-webkit-backdrop-filter: blur(34px) saturate(190%) !important;
+	border: 1px solid rgba(148, 163, 184, 0.32) !important;
+	border-radius: 18px !important;
+	box-shadow: 0 24px 64px rgba(15, 23, 42, 0.16), 0 0 24px rgba(2, 132, 199, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+	color: #0F172A !important;
+}
+body.geEditor .geDialog h3,
+body.geEditor .geDialogFormLabel,
+body.geEditor .gePreviewSectionTitle,
+body.geEditor .geDialogTitle,
+body.geEditor .mxWindowTitle {
+	color: #0F172A !important;
+}
+body.geEditor .geDialogHint,
+body.geEditor .geSecondaryText,
+body.geEditor .geDialogDisabledReason {
+	color: #475569 !important;
+}
+body.geEditor .geDialogSection {
+	background: rgba(241, 247, 255, 0.72) !important;
+	border-color: rgba(148, 163, 184, 0.24) !important;
+}
+body.geEditor .mxWindowTitle,
+body.geEditor .geDialogTitle {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 238, 255, 0.85) 100%) !important;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.24) !important;
+}
+body.geEditor table.mxPopupMenu tr.mxPopupMenuItem,
+body.geEditor table.mxPopupMenu td.mxPopupMenuItem {
+	color: #0F172A !important;
+}
+body.geEditor table.mxPopupMenu hr {
+	background-color: rgba(148, 163, 184, 0.28) !important;
+	border-color: rgba(148, 163, 184, 0.28) !important;
+}
+body.geEditor .mxPopupMenuItemHover {
+	background: linear-gradient(90deg, rgba(2, 132, 199, 0.12) 0%, rgba(10, 156, 255, 0.16) 55%, rgba(124, 58, 237, 0.12) 100%) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+	color: #0F172A !important;
+}
+body.geEditor .geSidebarContainer .geTitle,
+body.geEditor .geSidebar .geTitle {
+	background-color: rgba(240, 247, 255, 0.94) !important;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.24) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+	color: #0F172A !important;
+	opacity: 1 !important;
+}
+body.geEditor .geSidebarContainer .geTitle:hover,
+body.geEditor .geSidebar .geTitle:hover {
+	background-color: #E0F2FE !important;
+	color: #0369A1 !important;
+}
+body.geEditor .geSidebarContainer .geTitle > span,
+body.geEditor .geSidebar .geTitle > span {
+	color: inherit !important;
+}
+body.geEditor .geSidebar .geItem {
+	opacity: 0.96;
+}
+body.geEditor .geSidebarContainer .geDropTarget {
+	color: #475569 !important;
+	border-color: rgba(10, 156, 255, 0.42) !important;
+	background-color: rgba(248, 250, 252, 0.72) !important;
+}
+body.geEditor .geSidebarText,
+body.geEditor .geSidebarContainer .geUsedShapesEmpty {
+	color: #475569 !important;
+}
+body.geEditor .geSidebarContainer:not(.geFormatContainer):not([style*="display: none"]):not([style*="display:none"]) {
+	display: flex !important;
+	flex-direction: column !important;
+	overflow: hidden !important;
+}
+body.geEditor .geSidebarContainer:not(.geFormatContainer) > div:first-child {
+	flex: 1 1 auto !important;
+	min-height: 0 !important;
+	max-height: none !important;
+	height: auto !important;
+	overflow-y: auto !important;
+	overflow-x: hidden !important;
+}
+body.geEditor .geSidebarFooter {
+	position: relative !important;
+	top: auto !important;
+	bottom: auto !important;
+	left: auto !important;
+	right: auto !important;
+	z-index: 10 !important;
+	flex: 0 0 auto !important;
+	width: 100% !important;
+	height: auto !important;
+	max-height: none !important;
+	overflow: visible !important;
+	margin-top: 0 !important;
+	padding: 8px 10px !important;
+	box-sizing: border-box !important;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(235, 243, 254, 0.95) 100%) !important;
+	backdrop-filter: blur(28px) saturate(185%) !important;
+	-webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+	border-top: 1px solid rgba(148, 163, 184, 0.26) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+	display: flex !important;
+	flex-direction: column !important;
+	justify-content: flex-start !important;
+	align-items: stretch !important;
+	gap: 6px !important;
+}
+body.geEditor .geSidebarFooter > .geBtn,
+body.geEditor .geSidebarFooter > .gePrimaryBtn,
+body.geEditor .geSidebarFooter > button,
+body.geEditor .geSidebarFooter > a {
+	width: 100% !important;
+	height: 32px !important;
+	padding: 0 12px !important;
+	display: flex !important;
+	justify-content: center !important;
+	align-items: center !important;
+	text-align: center !important;
+	box-sizing: border-box !important;
+	margin: 0 !important;
+}
+body.geEditor #anexdraw-practice-btn:hover {
+	border-color: #0284C7 !important;
+	background: linear-gradient(180deg, #7DD3FC 0%, #0EA5E9 48%, #0284C7 100%) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 22px rgba(2, 132, 199, 0.30) !important;
+}
+#anexdraw-templates-list::-webkit-scrollbar {
+	width: 6px;
+}
+#anexdraw-templates-list::-webkit-scrollbar-thumb {
+	background: rgba(100, 116, 139, 0.28);
+	border-radius: 999px;
+}
+</style>
+</body>
+</html>

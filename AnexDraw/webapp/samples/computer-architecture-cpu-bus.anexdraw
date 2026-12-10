@@ -1,0 +1,16 @@
+<mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1400" pageHeight="900" adaptiveColors="none">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="cpu" value="CPU Core&#xa;Control Unit (CU) • ALU • Registers (PC, IR, ACC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#0284C7;fontColor=#0C4A6E;fontStyle=1;strokeWidth=2.5;shadow=1;" vertex="1" parent="1"><mxGeometry x="90" y="65" width="320" height="86" as="geometry"/></mxCell>
+    <mxCell id="cache" value="L1 / L2 / L3 Cache&#xa;(Ultra-Fast SRAM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7C3AED;fontColor=#4C1D95;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="500" y="65" width="210" height="86" as="geometry"/></mxCell>
+    <mxCell id="bus" value="System Bus: Address Bus (Unidirectional)  |  Data Bus (Bidirectional)  |  Control Bus (R/W, Clock, IRQ)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#38BDF8;fontColor=#FFFFFF;fontStyle=1;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="90" y="215" width="840" height="48" as="geometry"/></mxCell>
+    <mxCell id="ram" value="Main Memory (RAM)&#xa;Programs &amp; Stack/Heap" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="140" y="330" width="230" height="80" as="geometry"/></mxCell>
+    <mxCell id="io" value="I/O Controllers &amp; DMA&#xa;NVMe SSD • NIC • GPU • Keyboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontStyle=1;strokeWidth=2;shadow=1;" vertex="1" parent="1"><mxGeometry x="590" y="330" width="250" height="80" as="geometry"/></mxCell>
+    <mxCell id="e1" value="Fetch/Exec" style="strokeColor=#0284C7;strokeWidth=2;flowAnimation=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cpu" target="cache"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e2" style="strokeColor=#0284C7;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="cpu" target="bus"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e3" style="strokeColor=#7C3AED;strokeWidth=2;flowAnimation=1;" edge="1" parent="1" source="cache" target="bus"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e4" value="Memory R/W" style="strokeColor=#059669;strokeWidth=2;flowAnimation=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="bus" target="ram"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e5" value="Interrupt / DMA" style="strokeColor=#D97706;strokeWidth=2;flowAnimation=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="bus" target="io"><mxGeometry relative="1" as="geometry"/></mxCell>
+  </root>
+</mxGraphModel>
