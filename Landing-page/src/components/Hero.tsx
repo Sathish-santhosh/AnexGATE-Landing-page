@@ -6,10 +6,8 @@ import { gsap } from 'gsap';
 import { ArrowRight, ShieldCheck, Router, Cpu, Activity } from 'lucide-react';
 
 const HERO_IMAGES = [
-  '/Hero/hero-1.jpg',
-  '/Hero/hero-2.jpg',
-  '/Hero/hero-3.jpg',
-  '/Hero/hero-4.jpg',
+  '/Hero/hero-1.jpeg',
+  '/Hero/hero-2.jpeg',
 ];
 
 export default function Hero() {
