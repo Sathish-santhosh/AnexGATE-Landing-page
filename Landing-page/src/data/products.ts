@@ -378,11 +378,11 @@ export const PRODUCTS: ProductItem[] = [
     relatedSolutions: ['iot-ot-scada-security', 'unified-threat-management', 'network-monitoring'],
     specsNote:
       'Backed by 20+ years of AnexGATE network security engineering and Make in India / GeM readiness. Confirm exact OT SHIELD rack throughput and optical fiber interfaces via AnexGATE Engineering.',
-    image: '/products/ot-shield-diode.svg',
+    image: '/products/ot-shield-appliance.jpg',
     gallery: [
       {
-        src: '/products/ot-shield-diode.svg',
-        caption: 'AnexGATE OT SHIELD Architecture — One-Way Secure Flow (OT → IT) isolating Hospital OT / SCADA from IT & Internet threats.',
+        src: '/products/ot-shield-appliance.jpg',
+        caption: 'AnexGATE OT-SHIELD Hardware Appliance — Hardware-enforced One-Way Secure Flow (OT → IT) Data Diode isolating Hospital OT / SCADA from IT & Internet threats.',
       },
       {
         src: '/products/usg-series-stack.jpg',
