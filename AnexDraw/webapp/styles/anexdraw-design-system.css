@@ -1,0 +1,321 @@
+/*
+ * AnexDraw design system
+ * ----------------------
+ * One set of tokens and one glossy button treatment for every button in the
+ * app (workspace drawer, studio dock, draw.io dialogs, inspector, start
+ * center). Components keep their own size/padding; this file owns the
+ * surface: fill, sheen, border, shadow, hover shine, pressed and focus states.
+ */
+
+:root {
+	--ax-font: 'Inter', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+	--ax-ink: #0F172A;
+	--ax-ink-2: #334155;
+	--ax-muted: #64748B;
+	--ax-line: rgba(148, 163, 184, 0.42);
+	--ax-line-soft: rgba(148, 163, 184, 0.24);
+	--ax-surface: #FFFFFF;
+	--ax-surface-2: #F6FAFF;
+	--ax-brand: #0284C7;
+	--ax-brand-strong: #0369A1;
+	--ax-brand-soft: #E0F2FE;
+	--ax-success: #059669;
+	--ax-warning: #D97706;
+	--ax-danger: #DC2626;
+	--ax-radius-sm: 7px;
+	--ax-radius: 9px;
+	--ax-radius-lg: 14px;
+	--ax-radius-xl: 20px;
+
+	/* Glossy surfaces: a sheen layer over a vertical fill */
+	--ax-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.25) 48%, rgba(255, 255, 255, 0) 52%);
+	--ax-neutral-fill: linear-gradient(180deg, #FFFFFF 0%, #EAF2FB 100%);
+	--ax-neutral-fill-hover: linear-gradient(180deg, #FFFFFF 0%, #D9EEFC 100%);
+	--ax-primary-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.1) 48%, rgba(255, 255, 255, 0) 52%);
+	--ax-primary-fill: linear-gradient(180deg, #38BDF8 0%, #0EA5E9 38%, #0284C7 72%, #0369A1 100%);
+	--ax-primary-fill-hover: linear-gradient(180deg, #7DD3FC 0%, #38BDF8 34%, #0EA5E9 68%, #0284C7 100%);
+	--ax-shadow-neutral: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
+	--ax-shadow-neutral-hover: inset 0 1px 0 #FFFFFF, 0 4px 12px rgba(2, 132, 199, 0.16);
+	--ax-shadow-primary: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(3, 105, 161, 0.35), 0 4px 12px rgba(2, 132, 199, 0.26);
+	--ax-shadow-primary-hover: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(3, 105, 161, 0.35), 0 8px 20px rgba(2, 132, 199, 0.34);
+	--ax-shadow-pressed: inset 0 2px 4px rgba(15, 23, 42, 0.16);
+	--ax-shadow-panel: 0 24px 60px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 #FFFFFF;
+	--ax-focus: 0 0 0 3px rgba(14, 165, 233, 0.38);
+	--ax-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Neutral glossy buttons                                              */
+/* ------------------------------------------------------------------ */
+
+.ax-btn,
+.anex-action-btn,
+.anex-pill-btn,
+.anex-filter-pill,
+.anex-quick-block,
+.anex-step-badge-btn,
+.anex-topbar-print-btn,
+.anex-btn.secondary,
+.anex-start-tile {
+	background: var(--ax-sheen), var(--ax-neutral-fill);
+	border: 1px solid var(--ax-line);
+	color: var(--ax-ink);
+	box-shadow: var(--ax-shadow-neutral);
+	transition: background 0.18s var(--ax-ease), box-shadow 0.18s var(--ax-ease), border-color 0.18s var(--ax-ease), transform 0.18s var(--ax-ease), color 0.18s var(--ax-ease);
+}
+
+.ax-btn:hover:not([disabled]),
+.anex-action-btn:hover:not([disabled]),
+.anex-pill-btn:hover:not([disabled]),
+.anex-filter-pill:hover:not([disabled]),
+.anex-quick-block:hover:not([disabled]),
+.anex-step-badge-btn:hover:not([disabled]),
+.anex-topbar-print-btn:hover:not([disabled]),
+.anex-btn.secondary:hover:not([disabled]),
+.anex-start-tile:hover {
+	background: var(--ax-sheen), var(--ax-neutral-fill-hover);
+	border-color: rgba(2, 132, 199, 0.5);
+	color: var(--ax-brand-strong);
+	box-shadow: var(--ax-shadow-neutral-hover);
+	transform: translateY(-1px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Primary glossy buttons (CTA) and active toggles                     */
+/* ------------------------------------------------------------------ */
+
+.ax-btn--primary,
+.anex-action-btn.primary,
+.anex-btn:not(.secondary),
+.anex-filter-pill.active,
+.anex-pill-btn.active:not(.accent-amber):not(.accent-emerald),
+.ax-chip.active,
+.anex-start-tile.primary {
+	background: var(--ax-primary-sheen), var(--ax-primary-fill);
+	border: 1px solid rgba(3, 105, 161, 0.7);
+	color: #FFFFFF;
+	box-shadow: var(--ax-shadow-primary);
+	text-shadow: 0 1px 0 rgba(3, 105, 161, 0.35);
+}
+
+.ax-btn--primary:hover:not([disabled]),
+.anex-action-btn.primary:hover:not([disabled]),
+.anex-btn:not(.secondary):hover:not([disabled]),
+.anex-filter-pill.active:hover,
+.anex-pill-btn.active:not(.accent-amber):not(.accent-emerald):hover,
+.ax-chip.active:hover,
+.anex-start-tile.primary:hover {
+	background: var(--ax-primary-sheen), var(--ax-primary-fill-hover);
+	border-color: var(--ax-brand);
+	color: #FFFFFF;
+	box-shadow: var(--ax-shadow-primary-hover);
+	filter: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared shine sweep, pressed and focus states                        */
+/* ------------------------------------------------------------------ */
+
+.ax-btn,
+.anex-action-btn,
+.anex-btn,
+.anex-quick-block,
+.anex-start-tile,
+body.geEditor .geBtn,
+body.geEditor .gePrimaryBtn {
+	position: relative;
+	overflow: hidden;
+}
+
+.ax-btn::after,
+.anex-action-btn::after,
+.anex-btn::after,
+.anex-quick-block::after,
+.anex-start-tile::after,
+body.geEditor .geBtn::after,
+body.geEditor .gePrimaryBtn::after {
+	content: '';
+	position: absolute;
+	top: -20%;
+	left: -80%;
+	width: 45%;
+	height: 140%;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0) 100%);
+	transform: skewX(-20deg);
+	transition: left 0.5s ease;
+	pointer-events: none;
+}
+
+.ax-btn:hover::after,
+.anex-action-btn:hover::after,
+.anex-btn:hover::after,
+.anex-quick-block:hover::after,
+.anex-start-tile:hover::after,
+body.geEditor .geBtn:hover::after,
+body.geEditor .gePrimaryBtn:hover::after {
+	left: 130%;
+}
+
+.ax-btn:active:not([disabled]),
+.anex-action-btn:active:not([disabled]),
+.anex-btn:active:not([disabled]),
+.anex-pill-btn:active:not([disabled]),
+.anex-filter-pill:active,
+.anex-quick-block:active,
+.anex-start-tile:active {
+	transform: translateY(0);
+	box-shadow: var(--ax-shadow-pressed);
+}
+
+.ax-btn:focus-visible,
+.ax-icon-btn:focus-visible,
+.ax-chip:focus-visible,
+.ax-link:focus-visible,
+.anex-action-btn:focus-visible,
+.anex-btn:focus-visible,
+.anex-pill-btn:focus-visible,
+.anex-filter-pill:focus-visible,
+.anex-quick-block:focus-visible,
+.anex-start-tile:focus-visible,
+.anex-start-bp:focus-visible {
+	outline: none;
+	box-shadow: var(--ax-focus), var(--ax-shadow-neutral);
+}
+
+.ax-btn[disabled],
+.anex-action-btn[disabled] {
+	opacity: 0.5;
+	cursor: not-allowed;
+	transform: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Canonical components                                                */
+/* ------------------------------------------------------------------ */
+
+.ax-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 32px;
+	padding: 0 14px;
+	border-radius: var(--ax-radius);
+	font: 600 12px/1 var(--ax-font);
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.ax-btn--sm {
+	height: 28px;
+	padding: 0 10px;
+	font-size: 11.5px;
+}
+
+.ax-btn svg {
+	flex-shrink: 0;
+}
+
+.ax-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border-radius: var(--ax-radius);
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--ax-muted);
+	cursor: pointer;
+	transition: background 0.16s var(--ax-ease), color 0.16s var(--ax-ease), border-color 0.16s var(--ax-ease);
+}
+
+.ax-icon-btn:hover,
+.ax-icon-btn.active {
+	background: var(--ax-sheen), var(--ax-neutral-fill-hover);
+	border-color: var(--ax-line);
+	color: var(--ax-brand-strong);
+}
+
+.ax-chip {
+	display: inline-flex;
+	align-items: center;
+	height: 28px;
+	padding: 0 12px;
+	border-radius: 999px;
+	border: 1px solid var(--ax-line);
+	background: var(--ax-sheen), var(--ax-neutral-fill);
+	box-shadow: var(--ax-shadow-neutral);
+	color: var(--ax-ink-2);
+	font: 600 11.5px/1 var(--ax-font);
+	cursor: pointer;
+	transition: all 0.16s var(--ax-ease);
+}
+
+.ax-chip:hover {
+	border-color: rgba(2, 132, 199, 0.5);
+	color: var(--ax-brand-strong);
+}
+
+.ax-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 0;
+	border: 0;
+	background: none;
+	color: var(--ax-brand);
+	font: 600 11.5px/1.3 var(--ax-font);
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.ax-link:hover {
+	color: var(--ax-brand-strong);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.ax-select {
+	width: 100%;
+	height: 32px;
+	padding: 0 30px 0 10px;
+	border-radius: var(--ax-radius);
+	border: 1px solid var(--ax-line);
+	background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+	box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+	color: var(--ax-ink);
+	font: 500 12px/1 var(--ax-font);
+	appearance: none;
+	cursor: pointer;
+}
+
+.ax-select:focus {
+	outline: none;
+	border-color: var(--ax-brand);
+	box-shadow: var(--ax-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ax-btn::after,
+	.anex-action-btn::after,
+	.anex-btn::after,
+	.anex-quick-block::after,
+	.anex-start-tile::after,
+	body.geEditor .geBtn::after,
+	body.geEditor .gePrimaryBtn::after {
+		display: none;
+	}
+
+	.ax-btn,
+	.anex-action-btn,
+	.anex-pill-btn,
+	.anex-filter-pill,
+	.anex-quick-block,
+	.anex-start-tile {
+		transition: none;
+		transform: none !important;
+	}
+}

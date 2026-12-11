@@ -6,6 +6,7 @@ import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import express from 'express';
 import { AppModule } from './app.module.js';
+import { datasheetsRouter } from './routes/datasheets.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -22,6 +23,8 @@ async function bootstrap() {
     .build();
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('docs', app, document);
+
+  app.use('/datasheets', datasheetsRouter());
 
   const webappDir = process.env.WEBAPP_DIR || path.resolve(process.cwd(), 'webapp');
   app.use(

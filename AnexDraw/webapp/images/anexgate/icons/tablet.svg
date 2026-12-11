@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 88" width="72" height="88"><defs><linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#6366F1"/></linearGradient></defs><ellipse cx="36" cy="85" rx="28" ry="3" fill="#0F172A" opacity="0.12"/>
+     <rect x="4" y="2" width="64" height="80" rx="7" fill="#0F172A"/>
+     <rect x="8" y="8" width="56" height="68" rx="2" fill="url(#scr)"/>
+     <text x="36" y="36" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" opacity="0.9">12:00</text>
+     <rect x="18" y="46" width="36" height="4" rx="2" fill="#FFFFFF" opacity="0.6"/></svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" width="300" height="190">
+<defs><linearGradient id="g-hub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E0F2FE"/></linearGradient>
+<filter id="s-hub" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0369A1" flood-opacity="0.18"/></filter></defs>
+<path d="M62 172 A38 38 0 0 1 58 96 A54 54 0 0 1 150 54 A46 46 0 0 1 232 88 A42 42 0 0 1 238 172 Z" fill="url(#g-hub)" stroke="#38BDF8" stroke-width="5" stroke-linejoin="round" filter="url(#s-hub)"/>
+<text x="150" y="128" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="30" font-weight="800" fill="#1F2937" text-anchor="end">Anex</text><rect x="154" y="104" width="62" height="28" rx="5" fill="#E11D48"/><text x="185" y="128" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">HUB</text><text x="150" y="156" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">Central NMS</text>
+</svg>

@@ -1,0 +1,1105 @@
+/*
+ * AnexDraw network experience: network-first sidebar entries, the network
+ * inspector (right panel) and the start center. Uses the tokens from
+ * anexdraw-design-system.css.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Sidebar: AnexGATE / network palettes                                */
+/* ------------------------------------------------------------------ */
+
+.anex-sb-group {
+	margin-top: 4px;
+	padding: 12px 12px 6px;
+	border-top: 1px solid var(--ax-line-soft);
+	font: 800 9.5px/1 var(--ax-font);
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	color: var(--ax-brand);
+}
+
+.geSidebar a.geItem.anex-sb-item {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3px;
+	height: auto !important;
+	margin: 2px;
+	padding: 5px 3px 6px;
+	border-radius: 10px;
+	box-sizing: border-box;
+	vertical-align: top;
+	overflow: hidden;
+}
+
+.geSidebar a.geItem.anex-sb-wide {
+	width: 116px !important;
+}
+
+.geSidebar a.geItem.anex-sb-mid {
+	width: 78px !important;
+}
+
+.geSidebar a.geItem.anex-sb-small {
+	width: 60px !important;
+}
+
+.geSidebar a.geItem.anex-sb-item > svg,
+.geSidebar a.geItem.anex-sb-item > div {
+	order: 0;
+	flex-shrink: 0;
+}
+
+.geSidebar a.geItem.anex-sb-item:hover {
+	background: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%);
+	box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.28);
+}
+
+.anex-sb-caption {
+	order: 1;
+	display: -webkit-box;
+	width: 100%;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	font: 600 9.5px/1.2 var(--ax-font);
+	color: var(--ax-ink-2);
+	text-align: center;
+	word-break: break-word;
+	pointer-events: none;
+}
+
+.geSidebarContainer .geTitle.anex-sb-title-anexgate {
+	color: var(--ax-brand-strong);
+	font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ */
+/* Network inspector                                                   */
+/* ------------------------------------------------------------------ */
+
+.anex-inspector {
+	position: fixed;
+	z-index: 9990;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	overflow: hidden;
+	border-radius: 16px;
+	border: 1px solid rgba(255, 255, 255, 0.95);
+	outline: 1px solid var(--ax-line-soft);
+	background: rgba(255, 255, 255, 0.97);
+	backdrop-filter: blur(18px) saturate(180%);
+	-webkit-backdrop-filter: blur(18px) saturate(180%);
+	box-shadow: var(--ax-shadow-panel);
+	color: var(--ax-ink);
+	font-family: var(--ax-font);
+	opacity: 0;
+	pointer-events: none;
+	transform: translateX(calc(100% + 24px));
+	transition: transform 0.26s var(--ax-ease), opacity 0.2s ease;
+}
+
+.anex-inspector.open {
+	opacity: 1;
+	pointer-events: auto;
+	transform: none;
+}
+
+.anex-insp-toggle {
+	position: fixed;
+	z-index: 9989;
+	height: 32px;
+	padding: 0 12px;
+	border-radius: 999px;
+	font-size: 12px;
+}
+
+.anex-insp-toggle.active {
+	color: var(--ax-brand-strong);
+	border-color: rgba(2, 132, 199, 0.5);
+}
+
+.anex-insp-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 10px 12px 14px;
+	border-bottom: 1px solid var(--ax-line-soft);
+	background: linear-gradient(180deg, #F5FAFF 0%, #FFFFFF 100%);
+}
+
+.anex-insp-media {
+	flex: 0 0 78px;
+	height: 58px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6px;
+	box-sizing: border-box;
+	border-radius: 12px;
+	border: 1px solid var(--ax-line-soft);
+	background: #FFFFFF;
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.anex-insp-media img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+.anex-insp-media.swatch span {
+	display: block;
+	width: 52px;
+}
+
+.anex-insp-titles {
+	flex: 1;
+	min-width: 0;
+}
+
+.anex-insp-eyebrow {
+	font: 800 9.5px/1.3 var(--ax-font);
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--ax-brand);
+}
+
+.anex-insp-titles h2 {
+	margin: 3px 0 2px;
+	overflow: hidden;
+	font: 800 15px/1.25 var(--ax-font);
+	color: var(--ax-ink);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.anex-insp-sub {
+	font: 500 11px/1.35 var(--ax-font);
+	color: var(--ax-muted);
+}
+
+.anex-insp-head-actions {
+	display: flex;
+	gap: 2px;
+}
+
+.anex-insp-tabs {
+	display: flex;
+	gap: 2px;
+	padding: 4px 10px 0;
+	border-bottom: 1px solid var(--ax-line-soft);
+}
+
+.anex-insp-tab {
+	flex: 1;
+	padding: 9px 2px 10px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	color: var(--ax-muted);
+	font: 700 11px/1 var(--ax-font);
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.anex-insp-tab:hover {
+	color: var(--ax-ink);
+}
+
+.anex-insp-tab.active {
+	border-bottom-color: var(--ax-brand);
+	color: var(--ax-brand-strong);
+}
+
+.anex-insp-body {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 12px 14px 18px;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.anex-insp-body h3 {
+	margin: 16px 0 7px;
+	font: 800 10px/1.2 var(--ax-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #475569;
+}
+
+.anex-insp-summary {
+	margin: 0 0 12px;
+	color: var(--ax-ink-2);
+}
+
+.anex-insp-tiles {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+
+.anex-insp-tile {
+	padding: 8px 10px;
+	border-radius: 10px;
+	border: 1px solid #DBEAFE;
+	background: linear-gradient(180deg, #F8FBFF 0%, #EEF6FF 100%);
+}
+
+.anex-insp-tile span {
+	display: block;
+	font: 700 9.5px/1.2 var(--ax-font);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--ax-muted);
+}
+
+.anex-insp-tile b {
+	display: block;
+	margin-top: 3px;
+	font: 800 12.5px/1.25 var(--ax-font);
+	color: var(--ax-ink);
+}
+
+.anex-insp-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 2px 0 10px;
+}
+
+.anex-insp-field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	margin: 6px 0 4px;
+}
+
+.anex-insp-field > span {
+	font: 700 10.5px/1 var(--ax-font);
+	color: var(--ax-muted);
+}
+
+.anex-insp-list {
+	margin: 0;
+	padding-left: 18px;
+	color: var(--ax-ink-2);
+}
+
+.anex-insp-list li {
+	margin-bottom: 3px;
+}
+
+.anex-insp-practices {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.anex-insp-practices li {
+	display: flex;
+	align-items: flex-start;
+	gap: 9px;
+	padding: 8px 10px;
+	border-radius: 10px;
+	border: 1px solid #BBF7D0;
+	background: #F0FDF4;
+	color: #14532D;
+}
+
+.anex-insp-tick {
+	flex: 0 0 18px;
+	height: 18px;
+	margin-top: 1px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%);
+	color: #FFFFFF;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.anex-insp-tick svg {
+	width: 11px;
+	height: 11px;
+}
+
+.anex-insp-banner {
+	margin-bottom: 12px;
+	padding: 9px 11px;
+	border-radius: 10px;
+	border: 1px solid #BFDBFE;
+	background: #EFF6FF;
+	color: #1E3A8A;
+	font-size: 11.5px;
+}
+
+.anex-insp-reco {
+	margin-top: 14px;
+	padding: 10px 12px;
+	border-radius: 12px;
+	border: 1px solid #C7D2FE;
+	background: linear-gradient(135deg, #F0F9FF 0%, #EEF2FF 100%);
+}
+
+.anex-insp-reco h3 {
+	margin-top: 0;
+}
+
+.anex-insp-reco p {
+	margin: 0 0 8px;
+	color: var(--ax-ink-2);
+}
+
+.anex-insp-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.anex-insp-specs {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 11.5px;
+}
+
+.anex-insp-specs th {
+	width: 46%;
+	padding: 7px 8px 7px 0;
+	color: var(--ax-muted);
+	font-weight: 600;
+	text-align: left;
+	vertical-align: top;
+}
+
+.anex-insp-specs td {
+	padding: 7px 0;
+	color: var(--ax-ink);
+	font-weight: 600;
+}
+
+.anex-insp-specs tr + tr {
+	border-top: 1px solid var(--ax-line-soft);
+}
+
+.anex-insp-conns {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.anex-insp-conns button {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px;
+	border-radius: 10px;
+	border: 1px solid var(--ax-line-soft);
+	background: #FFFFFF;
+	font-family: var(--ax-font);
+	text-align: left;
+	cursor: pointer;
+}
+
+.anex-insp-conns button:hover {
+	border-color: rgba(2, 132, 199, 0.45);
+	background: #F0F9FF;
+}
+
+.anex-insp-conns b {
+	display: block;
+	font-size: 12px;
+	color: var(--ax-ink);
+}
+
+.anex-insp-conns small {
+	display: block;
+	font-size: 10.5px;
+	color: var(--ax-muted);
+}
+
+.anex-insp-line {
+	flex: 0 0 28px;
+	border-top: 3px solid #94A3B8;
+}
+
+.anex-insp-findings {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.anex-insp-findings li {
+	padding: 9px 11px;
+	border-radius: 10px;
+	border: 1px solid #BFDBFE;
+	background: #EFF6FF;
+}
+
+.anex-insp-findings li.sev-critical {
+	border-color: #FECACA;
+	background: #FEF2F2;
+}
+
+.anex-insp-findings li.sev-warning {
+	border-color: #FDE68A;
+	background: #FFFBEB;
+}
+
+.anex-insp-findings p {
+	margin: 4px 0;
+	font-size: 11.5px;
+	color: var(--ax-ink-2);
+}
+
+.anex-insp-sev {
+	display: inline-block;
+	margin-right: 6px;
+	padding: 2px 7px;
+	border-radius: 999px;
+	background: #2563EB;
+	color: #FFFFFF;
+	font: 800 9px/1.4 var(--ax-font);
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.sev-critical .anex-insp-sev {
+	background: var(--ax-danger);
+}
+
+.sev-warning .anex-insp-sev {
+	background: var(--ax-warning);
+}
+
+.anex-insp-ok {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	border: 1px solid #BBF7D0;
+	background: #F0FDF4;
+	color: #166534;
+	font-weight: 600;
+}
+
+.anex-insp-bom {
+	width: 100%;
+	margin-bottom: 8px;
+	border-collapse: collapse;
+	font-size: 11.5px;
+}
+
+.anex-insp-bom th {
+	padding: 6px 0;
+	border-bottom: 1px solid var(--ax-line);
+	color: var(--ax-muted);
+	font: 800 9.5px/1 var(--ax-font);
+	letter-spacing: 0.05em;
+	text-align: left;
+	text-transform: uppercase;
+}
+
+.anex-insp-bom td {
+	padding: 6px 0;
+	border-bottom: 1px solid var(--ax-line-soft);
+}
+
+.anex-insp-bom th:last-child,
+.anex-insp-bom td:last-child {
+	width: 40px;
+	text-align: right;
+	font-weight: 800;
+}
+
+.anex-insp-bom td small {
+	display: block;
+	color: var(--ax-muted);
+	font-size: 10px;
+}
+
+.anex-insp-muted {
+	color: var(--ax-muted);
+	font-size: 11.5px;
+}
+
+.anex-insp-foot {
+	padding: 9px 14px;
+	border-top: 1px solid var(--ax-line-soft);
+	background: #F8FAFC;
+	color: var(--ax-muted);
+	font: 500 11px/1.3 var(--ax-font);
+}
+
+.anex-insp-foot label {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/* Start center                                                         */
+/* ------------------------------------------------------------------ */
+
+.anex-start {
+	position: fixed;
+	z-index: 10005; /* above studio dock / minimap, below studio panel and toasts */
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	box-sizing: border-box;
+	background: radial-gradient(1200px 600px at 50% 0%, rgba(224, 242, 254, 0.6) 0%, rgba(246, 250, 255, 0.45) 70%);
+	font-family: var(--ax-font);
+}
+
+.anex-start.open {
+	display: flex;
+	animation: axFadeIn 0.24s var(--ax-ease);
+}
+
+.anex-start-card {
+	width: min(1060px, 100%);
+	max-height: 100%;
+	display: flex;
+	flex-direction: column;
+	overflow-x: hidden;
+	overflow-y: auto; /* small screens: the whole card scrolls */
+	container-type: inline-size;
+	border-radius: 22px;
+	border: 1px solid rgba(255, 255, 255, 0.95);
+	outline: 1px solid var(--ax-line-soft);
+	background: rgba(255, 255, 255, 0.97);
+	box-shadow: var(--ax-shadow-panel);
+	color: var(--ax-ink);
+}
+
+.anex-start-head {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 22px 22px 12px 26px;
+}
+
+.anex-start-eyebrow {
+	font: 800 10.5px/1 var(--ax-font);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--ax-brand);
+}
+
+.anex-start-head h1 {
+	margin: 7px 0 5px;
+	background: linear-gradient(135deg, #0F172A 0%, #0369A1 75%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	font: 800 25px/1.15 var(--ax-font);
+	letter-spacing: -0.01em;
+}
+
+.anex-start-head p {
+	max-width: 680px;
+	margin: 0;
+	color: var(--ax-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.anex-start-actions {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+	padding: 6px 26px 18px;
+}
+
+.anex-start-tile {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+	border-radius: 14px;
+	font-family: var(--ax-font);
+	text-align: left;
+	cursor: pointer;
+}
+
+.anex-start-tile-icon {
+	flex: 0 0 42px;
+	height: 42px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 12px;
+	background: var(--ax-brand-soft);
+	color: var(--ax-brand);
+}
+
+.anex-start-tile.primary .anex-start-tile-icon {
+	background: rgba(255, 255, 255, 0.22);
+	color: #FFFFFF;
+}
+
+.anex-start-tile-text b {
+	display: block;
+	font-size: 13.5px;
+	font-weight: 800;
+}
+
+.anex-start-tile-text small {
+	display: block;
+	margin-top: 3px;
+	font-size: 11.5px;
+	opacity: 0.82;
+}
+
+.anex-start-gallery-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 14px 26px 10px;
+	border-top: 1px solid var(--ax-line-soft);
+}
+
+.anex-start-gallery-head h2 {
+	margin: 0;
+	font: 800 14px/1.2 var(--ax-font);
+	color: var(--ax-ink);
+}
+
+.anex-start-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.anex-start-gallery {
+	flex: 1 1 auto;
+	min-height: 236px; /* below this the whole card scrolls instead */
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+	grid-auto-rows: max-content; /* cards keep full height; the gallery scrolls */
+	align-content: start;
+	gap: 14px;
+	overflow-y: auto;
+	padding: 4px 26px 20px;
+}
+
+.anex-start-bp {
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	overflow: hidden;
+	border-radius: 14px;
+	border: 1px solid var(--ax-line-soft);
+	background: #FFFFFF;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+	font-family: var(--ax-font);
+	text-align: left;
+	cursor: pointer;
+	transition: transform 0.18s var(--ax-ease), box-shadow 0.18s var(--ax-ease), border-color 0.18s var(--ax-ease);
+}
+
+.anex-start-bp:hover {
+	transform: translateY(-2px);
+	border-color: rgba(2, 132, 199, 0.45);
+	box-shadow: 0 14px 30px rgba(2, 132, 199, 0.16);
+}
+
+.anex-start-bp-thumb {
+	display: block;
+	height: 142px;
+	padding: 8px;
+	box-sizing: border-box;
+	border-bottom: 1px solid var(--ax-line-soft);
+	background: linear-gradient(180deg, #F8FBFF 0%, #EEF5FD 100%);
+}
+
+.anex-start-bp-thumb svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.anex-start-skeleton {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 8px;
+	background: linear-gradient(90deg, #EEF2F7 25%, #F8FAFC 50%, #EEF2F7 75%);
+	background-size: 200% 100%;
+	animation: axShimmer 1.2s linear infinite;
+}
+
+.anex-start-thumb-error {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	color: var(--ax-muted);
+	font-size: 11px;
+}
+
+.anex-start-bp-body {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	padding: 10px 12px 12px;
+}
+
+.anex-start-bp-cat {
+	font: 800 9.5px/1.2 var(--ax-font);
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--ax-brand);
+}
+
+.anex-start-bp-body b {
+	color: var(--ax-ink);
+	font-size: 13px;
+	line-height: 1.3;
+}
+
+.anex-start-bp-body small {
+	color: var(--ax-muted);
+	font-size: 11px;
+	line-height: 1.35;
+}
+
+.anex-start-bp-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-top: 6px;
+	color: var(--ax-brand);
+	font: 700 11.5px/1 var(--ax-font);
+	opacity: 0;
+	transform: translateX(-4px);
+	transition: opacity 0.18s var(--ax-ease), transform 0.18s var(--ax-ease);
+}
+
+.anex-start-bp:hover .anex-start-bp-cta,
+.anex-start-bp:focus-visible .anex-start-bp-cta {
+	opacity: 1;
+	transform: none;
+}
+
+.anex-start-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 26px;
+	border-top: 1px solid var(--ax-line-soft);
+	background: #F8FAFC;
+	color: var(--ax-muted);
+	font-size: 12px;
+}
+
+.anex-start-more {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+}
+
+.anex-start-pref {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+}
+
+/* Narrow card (wide side panels or small screens): compact tiles */
+@container (max-width: 760px) {
+	.anex-start-head {
+		padding: 16px 16px 8px 18px;
+	}
+
+	.anex-start-head h1 {
+		font-size: 21px;
+	}
+
+	.anex-start-actions {
+		gap: 8px;
+		padding: 4px 18px 14px;
+	}
+
+	.anex-start-tile {
+		gap: 8px;
+		padding: 10px;
+	}
+
+	.anex-start-tile-icon {
+		flex-basis: 34px;
+		height: 34px;
+	}
+
+	.anex-start-tile-text b {
+		font-size: 12.5px;
+	}
+
+	.anex-start-tile-text small {
+		display: none;
+	}
+
+	.anex-start-gallery-head,
+	.anex-start-foot {
+		padding-left: 18px;
+		padding-right: 18px;
+	}
+
+	.anex-start-gallery {
+		grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+		padding: 4px 18px 16px;
+	}
+}
+
+@media (max-height: 760px) {
+	.anex-start-head {
+		padding-top: 16px;
+	}
+
+	.anex-start-bp-thumb {
+		height: 112px;
+	}
+}
+
+@keyframes axFadeIn {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes axShimmer {
+	0% {
+		background-position: 200% 0;
+	}
+
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.anex-inspector,
+	.anex-start.open,
+	.anex-start-bp,
+	.anex-start-skeleton {
+		animation: none;
+		transition: none;
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* Workspace: network-first Quick Add + Create pane network card        */
+/* ------------------------------------------------------------------ */
+
+.anex-quick-seg {
+	display: inline-flex;
+	gap: 2px;
+	padding: 2px;
+	border-radius: 999px;
+	border: 1px solid var(--ax-line-soft);
+	background: #EEF4FB;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+.anex-quick-seg button {
+	height: 20px;
+	padding: 0 9px;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--ax-muted);
+	font: 700 10px/1 var(--ax-font);
+	cursor: pointer;
+}
+
+.anex-quick-seg button.active {
+	background: var(--ax-primary-sheen), var(--ax-primary-fill);
+	color: #FFFFFF;
+	box-shadow: var(--ax-shadow-primary);
+}
+
+.anex-quick-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.anex-quick-panel[hidden] {
+	display: none;
+}
+
+.anex-quick-grid--net {
+	grid-template-columns: repeat(4, 1fr);
+}
+
+.anex-quick-block.anex-quick-net {
+	gap: 4px;
+	padding: 6px 3px 5px;
+	font-size: 9.5px;
+}
+
+.anex-quick-net img {
+	width: 100%;
+	height: 26px;
+	object-fit: contain;
+	pointer-events: none;
+	transition: transform 0.2s var(--ax-ease);
+}
+
+.anex-quick-net:hover img {
+	transform: scale(1.08);
+}
+
+.anex-quick-links {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 5px;
+}
+
+.anex-quick-link {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	height: 26px;
+	padding: 0 8px;
+	border-radius: 8px;
+	color: var(--ax-ink-2);
+	font: 600 10px/1 var(--ax-font);
+	cursor: pointer;
+}
+
+.anex-quick-link span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.anex-quick-link svg {
+	flex-shrink: 0;
+}
+
+.anex-net-card {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px;
+	border-radius: 14px;
+	border: 1px solid rgba(2, 132, 199, 0.22);
+	background: linear-gradient(140deg, #F0F9FF 0%, #FFFFFF 55%, #EEF2FF 100%);
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 14px rgba(2, 132, 199, 0.08);
+}
+
+.anex-net-card-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.anex-net-card-icon {
+	flex: 0 0 34px;
+	height: 34px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 10px;
+	background: var(--ax-primary-sheen), var(--ax-primary-fill);
+	color: #FFFFFF;
+	box-shadow: var(--ax-shadow-primary);
+}
+
+.anex-net-card-head b {
+	display: block;
+	color: var(--ax-ink);
+	font: 800 12.5px/1.2 var(--ax-font);
+}
+
+.anex-net-card-head small {
+	display: block;
+	margin-top: 2px;
+	color: var(--ax-muted);
+	font: 500 10.5px/1.3 var(--ax-font);
+}
+
+.anex-net-card-actions {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+}
+
+.anex-net-card-actions .ax-btn {
+	justify-content: center;
+	width: 100%;
+}
+
+.anex-net-card-actions .ax-btn:first-child {
+	grid-column: 1 / -1;
+}
+
+.anex-net-bp-list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.anex-net-bp-list button {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 6px 9px;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	background: rgba(255, 255, 255, 0.7);
+	color: var(--ax-ink-2);
+	font: 600 11px/1.3 var(--ax-font);
+	text-align: left;
+	cursor: pointer;
+}
+
+.anex-net-bp-list button:hover {
+	border-color: rgba(2, 132, 199, 0.35);
+	background: #FFFFFF;
+	color: var(--ax-brand-strong);
+}
+
+.anex-net-bp-list small {
+	flex-shrink: 0;
+	color: var(--ax-muted);
+	font-size: 9.5px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
