@@ -37,7 +37,7 @@ export default function Footer() {
             Our Platform
           </h3>
           <ul className="space-y-2.5 text-sm">
-            <li><Link href="/products/usg" className="hover:text-[#1E3A8A] transition-colors">Unified Security Gateway</Link></li>
+            <li><Link href="/products/usg" className="hover:text-[#1E3A8A] transition-colors">AnexGATE-USG</Link></li>
             <li><Link href="/products/ace-sdwan" className="hover:text-[#1E3A8A] transition-colors">ACE SD-WAN Router</Link></li>
             <li><Link href="/products/vpn-concentrators" className="hover:text-[#1E3A8A] transition-colors">VPN Concentrators</Link></li>
             <li><Link href="/products/anexconnect" className="hover:text-[#1E3A8A] transition-colors">AnexConnect NMS</Link></li>
@@ -100,7 +100,7 @@ export default function Footer() {
                 </a>
                 <a href="tel:+919986464197" className="hover:text-slate-900 font-medium transition-colors">
                   Support: {COMPANY_INFO.supportPhone}
-                </a>
+                </a>   
               </div>
             </div>
 

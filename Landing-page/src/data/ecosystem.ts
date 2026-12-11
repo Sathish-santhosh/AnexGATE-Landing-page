@@ -25,8 +25,8 @@ export const COMPANY_INFO = {
   parentCompany: 'AnexGATE',
   foundedYear: '2004',
   founderAndMd: 'Rahul Gupta',
-  // AnexGATE LinkedIn page (public URL behind the QR shared by the team: tinyurl.com/2s4ebmcj).
-  founderLinkedIn: process.env.NEXT_PUBLIC_FOUNDER_LINKEDIN_URL || 'https://www.linkedin.com/company/14594096/',
+  // Founder's personal LinkedIn profile (used by the About page QR card).
+  founderLinkedIn: process.env.NEXT_PUBLIC_FOUNDER_LINKEDIN_URL || 'https://www.linkedin.com/in/rahulgupta11/',
   // TODO: replace with the AnexGATE training YouTube channel/playlist URL (currently a YouTube search fallback).
   trainingYoutubeUrl:
     process.env.NEXT_PUBLIC_TRAINING_YOUTUBE_URL || 'https://www.youtube.com/results?search_query=AnexGATE',

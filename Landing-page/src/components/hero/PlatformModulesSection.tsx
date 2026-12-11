@@ -34,13 +34,13 @@ export default function PlatformModulesSection() {
               href={`/products/${product.slug}`}
               className="group flex items-center gap-4 p-3 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-[#1D4ED8]/40 hover:-translate-y-0.5 transition-all"
             >
-              <div className="w-24 h-16 shrink-0 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center overflow-hidden">
+              <div className="relative w-24 h-16 shrink-0 rounded-xl bg-gradient-to-b from-white to-[#EEF4FC]/90 border border-sky-100/90 p-1 flex items-center justify-center overflow-hidden">
                 {product.image && (
                   <img
                     src={product.image}
                     alt={product.shortName}
                     loading="lazy"
-                    className="max-w-full max-h-full object-contain"
+                    className="light-theme-product-img max-w-full max-h-full object-contain rounded-lg"
                   />
                 )}
               </div>

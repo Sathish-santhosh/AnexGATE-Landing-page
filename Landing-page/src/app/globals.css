@@ -661,6 +661,15 @@ textarea:focus-visible,
   animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Soften high-contrast images so hardware and scene photos match the #F4F8FD light theme */
+.light-theme-product-img {
+  filter: contrast(0.90) brightness(1.03) saturate(0.86);
+}
+
+.light-theme-hero-img {
+  filter: contrast(0.84) brightness(1.07) saturate(0.76);
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {

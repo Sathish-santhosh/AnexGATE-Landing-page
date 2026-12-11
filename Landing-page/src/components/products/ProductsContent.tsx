@@ -160,11 +160,11 @@ export default function ProductsContent() {
 
                       <h2 className="text-lg font-bold text-slate-900 mb-2">{prod.name}</h2>
                       {prod.image && (
-                        <div className="mb-2.5 h-24 w-full rounded-xl bg-white/95 border border-slate-200/80 p-1.5 flex items-center justify-center overflow-hidden shadow-inner">
+                        <div className="mb-2.5 h-24 w-full rounded-xl bg-gradient-to-b from-white to-[#EEF4FC]/85 border border-sky-100/90 p-1.5 flex items-center justify-center overflow-hidden shadow-inner">
                           <img
                             src={prod.image}
                             alt={prod.name}
-                            className="max-h-full max-w-full object-contain"
+                            className="light-theme-product-img max-h-full max-w-full object-contain rounded-lg"
                           />
                         </div>
                       )}

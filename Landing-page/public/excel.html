@@ -2159,7 +2159,7 @@ $('#csv').addEventListener('click', exportCSV); $('#csv2').addEventListener('cli
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
 $('#gran').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; state.gran = b.dataset.g; LS.set('gran', state.gran); render(); });
 $('#fxToggle').addEventListener('click', () => { if (isMobile()) { openSheet(true); return; } const p = $('#fxPanel'), open = p.hidden; p.hidden = !open; $('#fxToggle').setAttribute('aria-expanded', String(open)); LS.set('fx', open ? '1' : '0'); });
-if (LS.get('fx', '1') === '0' && !isMobile()) { $('#fxPanel').hidden = true; $('#fxToggle').setAttribute('aria-expanded', 'false'); }
+if (LS.get('fx', '0') === '0' && !isMobile()) { $('#fxPanel').hidden = true; $('#fxToggle').setAttribute('aria-expanded', 'false'); }
 $('#fsum').addEventListener('click', () => { if (isMobile()) openSheet(true); else { $('#fxPanel').hidden = false; $('#filters').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('#sheetX').addEventListener('click', () => openSheet(false)); $('#sheetDone').addEventListener('click', () => openSheet(false)); $('#sheetBg').addEventListener('click', () => openSheet(false));
 const resetAll = () => { state.f = blankF(); apply(); };

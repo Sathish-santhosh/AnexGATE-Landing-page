@@ -148,12 +148,12 @@ export default function ProductsSection() {
                         <h3 className="text-lg font-bold text-slate-900 leading-snug mt-1 mb-2.5">
                           {prod.shortName}
                         </h3>
-                        <div className="mb-3 h-24 w-full rounded-xl bg-white/95 border border-slate-200/80 p-1.5 flex items-center justify-center overflow-hidden shadow-inner relative">
+                        <div className="mb-3 h-24 w-full rounded-xl bg-gradient-to-b from-white to-[#EEF4FC]/85 border border-sky-100/90 p-1.5 flex items-center justify-center overflow-hidden shadow-inner relative">
                           {prod.image ? (
                             <img
                               src={prod.image}
                               alt={prod.name}
-                              className="max-h-full max-w-full object-contain"
+                              className="light-theme-product-img max-h-full max-w-full object-contain rounded-lg"
                             />
                           ) : (
                             <div className="flex flex-col items-center justify-center gap-1.5">

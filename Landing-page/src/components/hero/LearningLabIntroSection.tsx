@@ -208,7 +208,7 @@ export default function LearningLabIntroSection() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Left: Title, CTA */}
         <div className="lg:col-span-6 space-y-6">
-          <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-[0.15em] text-[#7C3AED] font-bold bg-violet-50/90 border border-violet-200/80 px-3.5 py-1.5 rounded-full shadow-sm">
+          <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-[0.15em] text-[#1D4ED8] font-bold bg-violet-50/90 border border-violet-200/80 px-3.5 py-1.5 rounded-full shadow-sm">
             <GraduationCap className="w-4 h-4" />
             <span>AnexDRAW Learning Lab</span>
           </span>
@@ -218,6 +218,11 @@ export default function LearningLabIntroSection() {
             <span className="text-gradient-tricolor block mt-1">Skill Up Your Network.</span>
           </h2>
 
+          <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+            Design enterprise topologies, practice firewall and SD-WAN routing visually, and see how branches, VPN
+            tunnels, and cloud consoles connect in one interactive studio.
+          </p>
+
           <div className="flex flex-wrap gap-3 pt-1">
             <a
               href={ANEXDRAW_URL}
@@ -225,7 +230,7 @@ export default function LearningLabIntroSection() {
               rel="noopener noreferrer"
               className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#1D4ED8] text-white font-bold text-sm sm:text-base inline-flex items-center gap-2 hover:brightness-110 transition-all glossy-btn-primary"
             >
-              <span>Launch AnexDRAW Learning Lab</span>
+              <span>Launch AnexDRAW Studio</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
