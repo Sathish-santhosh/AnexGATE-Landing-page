@@ -90,7 +90,8 @@
 	// --- 1 & 2. Flow Animation Speed / Style & Cyber Dark Theme ---
 	AnexStudioController.prototype.applyFlowSettings = function() {
 		var g = this.graph;
-		var edges = this.getAllCells(function(c) { return g.getModel().isEdge(c); });
+		// Edges marked anexStatic=1 (protocol messages, reference arrows) keep their solid / dashed meaning.
+		var edges = this.getAllCells(function(c) { return g.getModel().isEdge(c) && String(c.style || '').indexOf('anexStatic=1') < 0; });
 		var model = g.getModel();
 
 		model.beginUpdate();
@@ -1268,7 +1269,9 @@
 	AnexStudioController.prototype.syncPositions = function() {
 		var container = document.querySelector('.geDiagramContainer');
 		if (!container) return;
-		var r = container.getBoundingClientRect();
+		// Visible canvas area, minus panels docked over it (e.g. the network inspector).
+		var layout = global.AnexDraw && global.AnexDraw.layout;
+		var r = (layout && layout.canvasRect()) || container.getBoundingClientRect();
 		if (r.width <= 0 || r.height <= 0) return;
 
 		var miniW = this.minimapWrap ? (this.minimapWrap.offsetWidth || 170) : 170;

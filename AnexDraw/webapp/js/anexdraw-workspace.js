@@ -97,7 +97,6 @@
 		this.layoutSpacing = 'balanced';
 		this.canvasThemeId = 'prism-ice';
 		this.copiedStyle = null;
-		this.heroDismissed = false;
 		this.studioImg = null;
 		this.studioRenderRaf = null;
 		this.uploads = toSafeJsonList(UPLOADS_KEY);
@@ -109,8 +108,6 @@
 		} catch (e) {}
 
 		this.buildWorkspaceShell();
-		this.buildEmptyHero();
-		this.buildGuideModal();
 		this.buildCommandPalette();
 		this.adoptNativeSidebars();
 		this.hookEditorUi();
@@ -118,7 +115,6 @@
 		this.initTemplatesData();
 		this.applyCanvasTheme(this.canvasThemeId, true);
 		this.selectTab('create', true);
-		this.syncEmptyHeroVisibility();
 		this.syncEditSelectionBanner();
 	}
 
@@ -156,6 +152,68 @@
 		return cell;
 	};
 
+	AnexWorkspaceController.prototype.createRailButton = function(item) {
+		var self = this;
+		var btn = document.createElement('button');
+		btn.type = 'button';
+		btn.className = 'anex-rail-item';
+		btn.setAttribute('data-rail-tab', item.id);
+		btn.title = item.label + ' — ' + item.desc;
+		btn.innerHTML = [
+			item.badge ? '<span class="anex-rail-badge" aria-hidden="true"></span>' : '',
+			'<span class="anex-rail-icon">' + item.icon + '</span>',
+			'<span class="anex-rail-label">' + item.label + '</span>'
+		].join('');
+		btn.onclick = function() {
+			if (self.activeTab === item.id && !self.collapsed) {
+				self.setCollapsed(true);
+			} else {
+				self.setCollapsed(false);
+				self.selectTab(item.id);
+			}
+		};
+		self.railButtons[item.id] = btn;
+		return btn;
+	};
+
+	AnexWorkspaceController.prototype.createPane = function(item) {
+		var self = this;
+		var pane = document.createElement('section');
+		pane.className = 'anex-drawer-pane';
+		pane.setAttribute('data-pane', item.id);
+
+		var hdr = document.createElement('div');
+		hdr.className = 'anex-pane-hdr';
+		hdr.innerHTML = '<div class="anex-pane-hdr-left"><span class="anex-pane-hdr-icon">' + item.icon + '</span><div class="anex-pane-title-wrap"><div class="anex-pane-title">' + item.label + '</div><div class="anex-pane-sub">' + item.desc + '</div></div></div>';
+		pane.appendChild(hdr);
+
+		self.panes[item.id] = pane;
+		return pane;
+	};
+
+	/**
+	 * Adds a rail button and drawer pane at runtime, for AnexDraw modules such
+	 * as Tools. item: { id, label, desc, icon, after, onShow }. Returns the pane.
+	 */
+	AnexWorkspaceController.prototype.registerPane = function(item) {
+		if (!item || !item.id) return null;
+		if (this.panes[item.id]) return this.panes[item.id];
+		var btn = this.createRailButton(item);
+		var anchor = item.after && this.railButtons[item.after];
+		if (anchor && anchor.parentNode === this.railEl) this.railEl.insertBefore(btn, anchor.nextSibling);
+		else this.railEl.insertBefore(btn, this.railEl.querySelector('.anex-rail-spacer'));
+		var pane = this.createPane(item);
+		this.drawerEl.appendChild(pane);
+		this.paneHooks = this.paneHooks || {};
+		if (typeof item.onShow === 'function') this.paneHooks[item.id] = item.onShow;
+		return pane;
+	};
+
+	/** Extra command palette entries: [{ title, badge, run }]. */
+	AnexWorkspaceController.prototype.registerCommands = function(list) {
+		this.extraCommands = (this.extraCommands || []).concat(list || []);
+	};
+
 	AnexWorkspaceController.prototype.buildWorkspaceShell = function() {
 		var self = this;
 		var root = document.createElement('div');
@@ -166,27 +224,9 @@
 		rail.setAttribute('aria-label', 'Workspace Panels');
 
 		this.railButtons = {};
+		this.railEl = rail;
 		RAIL_ITEMS.forEach(function(item) {
-			var btn = document.createElement('button');
-			btn.type = 'button';
-			btn.className = 'anex-rail-item';
-			btn.setAttribute('data-rail-tab', item.id);
-			btn.title = item.label + ' — ' + item.desc;
-			btn.innerHTML = [
-				item.badge ? '<span class="anex-rail-badge" aria-hidden="true"></span>' : '',
-				'<span class="anex-rail-icon">' + item.icon + '</span>',
-				'<span class="anex-rail-label">' + item.label + '</span>'
-			].join('');
-			btn.onclick = function() {
-				if (self.activeTab === item.id && !self.collapsed) {
-					self.setCollapsed(true);
-				} else {
-					self.setCollapsed(false);
-					self.selectTab(item.id);
-				}
-			};
-			rail.appendChild(btn);
-			self.railButtons[item.id] = btn;
+			rail.appendChild(self.createRailButton(item));
 		});
 
 		var spacer = document.createElement('div');
@@ -200,7 +240,7 @@
 		helpBtn.type = 'button';
 		helpBtn.className = 'anex-rail-util';
 		helpBtn.id = 'anex-rail-help-btn';
-		helpBtn.title = 'Quick Guide & Keyboard Shortcuts';
+		helpBtn.title = 'Guide: how to use AnexDraw & keyboard shortcuts (F1)';
 		helpBtn.innerHTML = tabIco('<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.16"/><path d="M9.5 9.2a2.5 2.5 0 0 1 4.9.8c0 1.6-2.4 2.1-2.4 3.5"/><circle cx="12" cy="17" r="1" fill="currentColor"/>', 12) + '<span>Guide</span>';
 		helpBtn.onclick = function() { self.openGuideModal(); };
 		bottomRow.appendChild(helpBtn);
@@ -222,17 +262,7 @@
 		this.panes = {};
 
 		RAIL_ITEMS.forEach(function(item) {
-			var pane = document.createElement('section');
-			pane.className = 'anex-drawer-pane';
-			pane.setAttribute('data-pane', item.id);
-
-			var hdr = document.createElement('div');
-			hdr.className = 'anex-pane-hdr';
-			hdr.innerHTML = '<div class="anex-pane-hdr-left"><span class="anex-pane-hdr-icon">' + item.icon + '</span><div class="anex-pane-title-wrap"><div class="anex-pane-title">' + item.label + '</div><div class="anex-pane-sub">' + item.desc + '</div></div></div>';
-			pane.appendChild(hdr);
-
-			drawer.appendChild(pane);
-			self.panes[item.id] = pane;
+			drawer.appendChild(self.createPane(item));
 		});
 
 		root.appendChild(rail);
@@ -386,6 +416,7 @@
 		} else if (tabId === 'lab') {
 			this.syncLabPaneContent();
 		}
+		if (this.paneHooks && this.paneHooks[tabId]) this.paneHooks[tabId]();
 
 		if (!silent) {
 			setTimeout(function() {
@@ -408,9 +439,66 @@
 		if (this.ui && this.ui.__anexStudioMounted && typeof this.ui.__anexStudioMounted.syncPositions === 'function') {
 			this.ui.__anexStudioMounted.syncPositions();
 		}
+		var anex = global.AnexDraw;
 		var recBtn = document.getElementById('anexdraw-recenter-btn');
-		if (recBtn) recBtn.style.right = '18px';
-		this.positionEmptyHero();
+		if (recBtn) recBtn.style.right = (18 + (anex && anex.layout ? anex.layout.getInset('right') : 0)) + 'px';
+		if (anex && anex.events) anex.events.emit('layout:refresh');
+	};
+
+	// --- 0a. Network Design card (top of Create): start center, datasheet blueprints, blank network canvas ---
+	var FEATURED_BLUEPRINTS = 4;
+
+	AnexWorkspaceController.prototype.mountNetworkDesignCard = function(body) {
+		var self = this;
+		var anex = global.AnexDraw;
+		if (!anex || !anex.blueprints) return;
+
+		var featured = anex.blueprints.list().slice(0, FEATURED_BLUEPRINTS);
+		var card = document.createElement('div');
+		card.className = 'anex-net-card';
+		card.innerHTML = [
+			'<div class="anex-net-card-head">',
+			'  <span class="anex-net-card-icon">' + tabIco('<rect x="9" y="3" width="6" height="5" rx="1.2" fill="currentColor" fill-opacity="0.3"/><rect x="3" y="16" width="6" height="5" rx="1.2" fill="currentColor" fill-opacity="0.3"/><rect x="15" y="16" width="6" height="5" rx="1.2" fill="currentColor" fill-opacity="0.3"/><path d="M12 8v4M6 16v-4h12v4"/>', 18) + '</span>',
+			'  <span><b>Network design</b><small>AnexGATE products first, with datasheet reference designs.</small></span>',
+			'</div>',
+			'<div class="anex-net-card-actions">',
+			'  <button type="button" class="ax-btn ax-btn--primary ax-btn--sm" data-net-action="start">Open Start Center</button>',
+			'  <button type="button" class="ax-btn ax-btn--sm" data-net-action="blank">Blank network</button>',
+			'  <button type="button" class="ax-btn ax-btn--sm" data-net-action="all">All blueprints</button>',
+			'</div>',
+			'<ul class="anex-net-bp-list">',
+			featured.map(function(bp) {
+				return '<li><button type="button" data-net-bp="' + escapeHtml(bp.id) + '" title="' + escapeHtml(bp.subtitle || bp.title) + '"><span>' + escapeHtml(bp.title) + '</span><small>' + escapeHtml(bp.category) + '</small></button></li>';
+			}).join(''),
+			'</ul>'
+		].join('');
+
+		var tip = body.querySelector('.anex-helper-tip');
+		body.insertBefore(card, tip ? tip.nextSibling : body.firstChild);
+
+		var app = function() { return anex.app && anex.app.ui ? anex.app : null; };
+		card.querySelector('[data-net-action="start"]').onclick = function() {
+			if (app()) app().openStartCenter();
+		};
+		card.querySelector('[data-net-action="blank"]').onclick = function() {
+			self.createBlankDiagramCanvas();
+			self.openTab('elements');
+			self.showToast('Blank canvas ready - add AnexGATE products from Quick Add or the library');
+		};
+		card.querySelector('[data-net-action="all"]').onclick = function() {
+			self.openTab('templates');
+			if (self.tplBody) {
+				var search = self.tplBody.querySelector('#anex-tpl-search');
+				if (search) search.value = '';
+			}
+			self.templateQuery = '';
+			self.renderTemplatesList();
+		};
+		card.querySelectorAll('[data-net-bp]').forEach(function(btn) {
+			btn.onclick = function() {
+				if (app()) app().loadBlueprint(btn.getAttribute('data-net-bp'));
+			};
+		});
 	};
 
 	// --- 0. Create Pane (+ Blank Page, Upload .md/.txt -> System Design & Related Options) ---
@@ -479,6 +567,7 @@
 
 		pane.appendChild(body);
 		this.createBody = body;
+		this.mountNetworkDesignCard(body);
 
 		body.querySelector('#anex-create-blank-canvas').onclick = function() {
 			self.createBlankDiagramCanvas();
@@ -828,7 +917,6 @@
 		if (studio && typeof studio.saveToRecentHistory === 'function') {
 			studio.saveToRecentHistory(title || 'System Design', mxfileXml);
 		}
-		this.syncEmptyHeroVisibility();
 		this.syncCreatePagesList();
 	};
 
@@ -876,52 +964,139 @@
 		this.showToast('Generated ' + ids.length + '-page detailed System Design flow!');
 	};
 
-	// --- 1. Elements Quick-Add Strip ---
+	// --- 1. Elements Quick-Add Strip (network first, diagram basics second) ---
+	var NETWORK_QUICK_ITEMS = [
+		{ item: 'ag100', label: 'USG Firewall' },
+		{ item: 'ace-classic-pro', label: 'ACE Router' },
+		{ item: 'anex-nms', label: 'AnexNMS' },
+		{ item: 'net-internet', label: 'Internet' },
+		{ item: 'net-switch', label: 'Switch' },
+		{ item: 'net-ap', label: 'Wi-Fi AP' },
+		{ item: 'net-server', label: 'Server' },
+		{ item: 'net-cctv', label: 'CCTV' }
+	];
+	var NETWORK_QUICK_LINKS = ['ssl-vpn', 'ethernet', 'internet', 'cellular'];
+
+	var BASIC_QUICK_ITEMS = [
+		{ key: 'process', label: 'Process', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="3"/></svg>', preset: { label: 'Process Step', w: 150, h: 64, style: 'rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;fontColor=#0F172A;fontSize=12;fontStyle=1;strokeWidth=2;shadow=1;' } },
+		{ key: 'decision', label: 'Decision', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2"><polygon points="12 2 22 12 12 22 2 12"/></svg>', preset: { label: 'Condition?', w: 128, h: 86, style: 'rhombus;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;fontColor=#0F172A;fontSize=12;fontStyle=1;strokeWidth=2;' } },
+		{ key: 'server', label: 'Box', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/></svg>', preset: { label: 'Component', w: 146, h: 72, style: 'rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#0F172A;fontSize=12;fontStyle=1;strokeWidth=2;shadow=1;' } },
+		{ key: 'note', label: 'Note', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#FEF3C7" stroke="#D97706" stroke-width="2"><path d="M4 4h16v11l-5 5H4z"/></svg>', preset: { label: 'Quick Note:\nExplain this step here', w: 170, h: 90, style: 'shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;' } },
+		{ key: 'pill', label: 'Stage Pill', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#E0F2FE" stroke="#0A9CFF" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="5"/></svg>', preset: { label: 'Stage 01', w: 124, h: 40, style: 'rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0A9CFF;fontColor=#0369A1;fontSize=12;fontStyle=1;strokeWidth=1.5;' } },
+		{ key: 'arrow', label: 'Flow Link', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><line x1="4" y1="12" x2="18" y2="12"/><polyline points="13 7 19 12 13 17"/></svg>', edge: { label: 'Flow', style: 'edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;fontColor=#0284C7;strokeWidth=2;flowAnimation=1;' } }
+	];
+
+	function linkSwatch(link) {
+		return '<svg width="26" height="10" viewBox="0 0 26 10" aria-hidden="true"><line x1="2" y1="5" x2="24" y2="5" stroke="' + link.color + '" stroke-width="2.6" stroke-linecap="round"' + (link.dash ? ' stroke-dasharray="' + link.dash + '"' : '') + '/></svg>';
+	}
+
+	/**
+	 * Inserts an edge and selects it. When one shape is selected the edge starts
+	 * from it (ready to drag its loose end onto the next device); otherwise it is
+	 * dropped at the viewport center.
+	 */
+	AnexWorkspaceController.prototype.insertFreeEdge = function(value, style) {
+		var g = this.graph;
+		var selected = g.getSelectionCount() === 1 ? g.getSelectionCell() : null;
+		var sourceState = selected && g.getModel().isVertex(selected) ? g.view.getState(selected) : null;
+		var edge = null;
+		var start;
+		if (sourceState) {
+			var scale = g.view.scale || 1;
+			var tr = g.view.translate;
+			start = new global.mxPoint((sourceState.x + sourceState.width) / scale - tr.x, (sourceState.y + sourceState.height / 2) / scale - tr.y);
+		} else {
+			var pt = this.getViewportCenter(150, 40);
+			start = new global.mxPoint(pt.x, pt.y + 20);
+		}
+		g.getModel().beginUpdate();
+		try {
+			edge = g.insertEdge(g.getDefaultParent(), null, value, sourceState ? selected : null, null, style);
+			if (!sourceState) edge.geometry.setTerminalPoint(start, true);
+			edge.geometry.setTerminalPoint(new global.mxPoint(start.x + 160, start.y), false);
+		} finally {
+			g.getModel().endUpdate();
+		}
+		if (edge) g.setSelectionCell(edge);
+		return edge;
+	};
+
+	/** Inserts an AnexGATE / network catalog item (image shape with anexItem metadata). */
+	AnexWorkspaceController.prototype.insertCatalogItem = function(itemId) {
+		var anex = global.AnexDraw;
+		var item = anex && anex.catalog.getItem(itemId);
+		if (!item) return null;
+		var size = anex.shapes.sizeFor(item);
+		return this.insertStyledNode(anex.shapes.vertexValue(item), size.w, size.h, anex.shapes.vertexStyle(item));
+	};
+
 	AnexWorkspaceController.prototype.buildElementsQuickBar = function() {
 		var self = this;
-		var pane = this.panes.elements;
+		var anex = global.AnexDraw;
+		var prefs = anex && anex.prefs;
+		var mode = anex ? prefs.get('elements.quickMode', 'network') : 'basics';
 		var bar = document.createElement('div');
 		bar.className = 'anex-quick-bar';
+
+		var networkBlocks = !anex ? '' : NETWORK_QUICK_ITEMS.map(function(q) {
+			var item = anex.catalog.getItem(q.item);
+			if (!item) return '';
+			return '<button type="button" class="anex-quick-block anex-quick-net" data-qitem="' + escapeHtml(item.id) + '" title="' + escapeHtml(item.name + ' - ' + (item.summary || '')) + '"><img src="' + escapeHtml(item.image) + '" alt="" loading="lazy"><span>' + escapeHtml(q.label) + '</span></button>';
+		}).join('');
+		var linkBlocks = !anex ? '' : NETWORK_QUICK_LINKS.map(function(id) {
+			var link = anex.catalog.getLink(id);
+			if (!link) return '';
+			return '<button type="button" class="anex-quick-link" data-qlink="' + escapeHtml(link.id) + '" title="' + escapeHtml(link.description || link.name) + '">' + linkSwatch(link) + '<span>' + escapeHtml(link.name) + '</span></button>';
+		}).join('');
+		var basicBlocks = BASIC_QUICK_ITEMS.map(function(q) {
+			return '<button type="button" class="anex-quick-block" data-qshape="' + q.key + '">' + q.icon + '<span>' + q.label + '</span></button>';
+		}).join('');
+
 		bar.innerHTML = [
-			'<div class="anex-sec-title"><span>Quick Add</span><span style="font-size:9.5px;color:#64748B;text-transform:none;font-weight:500;">1-click insert</span></div>',
-			'<div class="anex-quick-grid">',
-			'  <button type="button" class="anex-quick-block" data-qshape="process"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="3"/></svg><span>Process</span></button>',
-			'  <button type="button" class="anex-quick-block" data-qshape="decision"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2"><polygon points="12 2 22 12 12 22 2 12"/></svg><span>Decision</span></button>',
-			'  <button type="button" class="anex-quick-block" data-qshape="server"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/></svg><span>Server</span></button>',
-			'  <button type="button" class="anex-quick-block" data-qshape="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FEF3C7" stroke="#D97706" stroke-width="2"><path d="M4 4h16v11l-5 5H4z"/></svg><span>Note</span></button>',
-			'  <button type="button" class="anex-quick-block" data-qshape="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="#E0F2FE" stroke="#0A9CFF" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="5"/></svg><span>Stage Pill</span></button>',
-			'  <button type="button" class="anex-quick-block" data-qshape="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><line x1="4" y1="12" x2="18" y2="12"/><polyline points="13 7 19 12 13 17"/></svg><span>Flow Link</span></button>',
-			'</div>'
+			'<div class="anex-sec-title"><span>Quick Add</span><span class="anex-quick-seg" role="tablist">',
+			anex ? '<button type="button" role="tab" data-qmode="network">Network</button>' : '',
+			'<button type="button" role="tab" data-qmode="basics">Basics</button></span></div>',
+			'<div class="anex-quick-panel" data-qpanel="network"><div class="anex-quick-grid anex-quick-grid--net">' + networkBlocks + '</div><div class="anex-quick-links">' + linkBlocks + '</div></div>',
+			'<div class="anex-quick-panel" data-qpanel="basics"><div class="anex-quick-grid">' + basicBlocks + '</div></div>'
 		].join('');
-		pane.appendChild(bar);
+		this.panes.elements.appendChild(bar);
 
-		var presets = {
-			process: { label: 'Process Step', w: 150, h: 64, style: 'rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;fontColor=#0F172A;fontSize=12;fontStyle=1;strokeWidth=2;shadow=1;' },
-			decision: { label: 'Condition?', w: 128, h: 86, style: 'rhombus;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;fontColor=#0F172A;fontSize=12;fontStyle=1;strokeWidth=2;' },
-			server: { label: 'App Server\n10.0.1.10', w: 146, h: 72, style: 'rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#0F172A;fontSize=12;fontStyle=1;strokeWidth=2;shadow=1;' },
-			note: { label: 'Quick Note:\nExplain this step here', w: 170, h: 90, style: 'shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;' },
-			pill: { label: 'Stage 01', w: 124, h: 40, style: 'rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0A9CFF;fontColor=#0369A1;fontSize=12;fontStyle=1;strokeWidth=1.5;' }
+		var applyMode = function(next) {
+			mode = next;
+			bar.querySelectorAll('[data-qmode]').forEach(function(btn) {
+				var on = btn.getAttribute('data-qmode') === mode;
+				btn.classList.toggle('active', on);
+				btn.setAttribute('aria-selected', on ? 'true' : 'false');
+			});
+			bar.querySelectorAll('[data-qpanel]').forEach(function(panel) {
+				panel.hidden = panel.getAttribute('data-qpanel') !== mode;
+			});
+			if (prefs) prefs.set('elements.quickMode', mode);
 		};
+		bar.querySelectorAll('[data-qmode]').forEach(function(btn) {
+			btn.onclick = function() { applyMode(btn.getAttribute('data-qmode')); };
+		});
+		applyMode(mode === 'network' && anex ? 'network' : 'basics');
 
+		bar.querySelectorAll('[data-qitem]').forEach(function(btn) {
+			btn.onclick = function() { self.insertCatalogItem(btn.getAttribute('data-qitem')); };
+		});
+		bar.querySelectorAll('[data-qlink]').forEach(function(btn) {
+			btn.onclick = function() {
+				var link = anex.catalog.getLink(btn.getAttribute('data-qlink'));
+				if (link) self.insertFreeEdge(link.label || '', anex.shapes.edgeStyle(link));
+			};
+		});
 		bar.querySelectorAll('[data-qshape]').forEach(function(btn) {
 			btn.onclick = function() {
 				var key = btn.getAttribute('data-qshape');
-				if (key === 'arrow') {
-					var pt = self.getViewportCenter(150, 40);
-					var edge = null;
-					self.graph.getModel().beginUpdate();
-					try {
-						edge = self.graph.insertEdge(self.graph.getDefaultParent(), null, 'Flow', null, null, 'edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;fontColor=#0284C7;strokeWidth=2;flowAnimation=1;');
-						edge.geometry.setTerminalPoint(new global.mxPoint(pt.x, pt.y + 20), true);
-						edge.geometry.setTerminalPoint(new global.mxPoint(pt.x + 150, pt.y + 20), false);
-					} finally {
-						self.graph.getModel().endUpdate();
-					}
-					if (edge) self.graph.setSelectionCell(edge);
-					return;
+				var q = BASIC_QUICK_ITEMS.filter(function(entry) { return entry.key === key; })[0];
+				if (!q) return;
+				if (q.edge) {
+					self.insertFreeEdge(q.edge.label, q.edge.style);
+				} else {
+					self.insertStyledNode(q.preset.label, q.preset.w, q.preset.h, q.preset.style);
 				}
-				var p = presets[key];
-				if (p) self.insertStyledNode(p.label, p.w, p.h, p.style);
 			};
 		});
 	};
@@ -1880,6 +2055,28 @@
 	};
 
 	// --- 5. Templates Pane (Quick Starters + Favorites + All Templates) ---
+	/** AnexGATE datasheet network diagrams, always listed first in Templates. */
+	AnexWorkspaceController.prototype.networkBlueprintGroup = function() {
+		var library = global.AnexDraw && global.AnexDraw.blueprints;
+		if (!library) return null;
+		return {
+			id: 'anexgate-network-blueprints',
+			title: 'AnexGATE Network Blueprints',
+			department: 'Network',
+			expanded: true,
+			items: library.list().map(function(bp) {
+				return {
+					label: bp.title,
+					tag: bp.category,
+					keywords: 'network anexgate blueprint ' + bp.tags + ' ' + (bp.industries || []).join(' '),
+					kind: 'blueprint',
+					blueprint: bp.id,
+					file: 'blueprint:' + bp.id
+				};
+			})
+		};
+	};
+
 	AnexWorkspaceController.prototype.initTemplatesData = function() {
 		var self = this;
 		if (global.AnexTemplatesCatalog) {
@@ -1887,6 +2084,8 @@
 				return { id: g.id, title: g.title, department: g.department, expanded: Boolean(g.expanded), items: g.items.slice() };
 			});
 		}
+		var blueprintGroup = this.networkBlueprintGroup();
+		if (blueprintGroup) this.templateGroups.unshift(blueprintGroup);
 		this.renderTemplatesList();
 
 		fetch('templates/index.xml?t=' + Date.now(), { cache: 'no-store' })
@@ -3390,8 +3589,9 @@
 			{ title: 'Smart Text-to-Diagram Builder', badge: 'Lab', run: function() { self.openTab('lab', 'build'); } },
 			{ title: 'Apply Light Glass Theme to Shapes', badge: 'Style', run: function() { if (self.ui.__anexStudioMounted) self.ui.__anexStudioMounted.applyCyberDarkToSelection(); } },
 			{ title: 'Print & Export with Watermark', badge: 'Print', run: function() { if (global.AnexPrint) global.AnexPrint.open(); } },
-			{ title: 'Open Quick Guide & Shortcuts', badge: 'Help', run: function() { self.openGuideModal(); } }
+			{ title: 'Open Guide: how to use AnexDraw & all shortcuts', badge: 'Help', run: function() { self.openGuideModal(); } }
 		];
+		actions = actions.concat(this.extraCommands || []);
 
 		var candidates = [];
 		actions.forEach(function(a) {
@@ -3484,123 +3684,29 @@
 		studio.renderTabContent();
 	};
 
-	// --- Empty-Canvas Friendly Quick Start Hero ---
-	AnexWorkspaceController.prototype.buildEmptyHero = function() {
-		var self = this;
-		var hero = document.createElement('div');
-		hero.id = 'anex-empty-hero';
-		hero.innerHTML = [
-			'<div class="anex-hero-hdr">',
-			'  <span class="anex-hero-title">Start Designing in AnexDRAW Studio</span>',
-			'  <button type="button" class="anex-icon-close" id="anex-hero-close" title="Hide quick start">&times;</button>',
-			'</div>',
-			'<div style="font-size:11.5px;color:#475569;text-align:center;">Use <b>Create (+)</b> for Blank Page or <b>.md / .txt</b> System Design, drag shapes in <b>Elements</b>, or launch below:</div>',
-			'<div class="anex-hero-actions">',
-			'  <button type="button" class="anex-action-btn primary" id="anex-hero-upload-md">+ Upload .md / .txt Flow</button>',
-			'  <button type="button" class="anex-action-btn" id="anex-hero-starter">+ Starter Flow</button>',
-			'  <button type="button" class="anex-action-btn" id="anex-hero-node">+ Add Box</button>',
-			'  <button type="button" class="anex-action-btn" id="anex-hero-tpl">Browse Templates</button>',
-			'  <button type="button" class="anex-action-btn" id="anex-hero-guide">? Quick Guide</button>',
-			'</div>'
-		].join('');
-		document.body.appendChild(hero);
-		this.emptyHeroEl = hero;
-
-		hero.querySelector('#anex-hero-close').onclick = function() {
-			self.heroDismissed = true;
-			hero.style.display = 'none';
-		};
-		hero.querySelector('#anex-hero-upload-md').onclick = function() {
-			self.openTab('create');
-			var docIn = self.createBody && self.createBody.querySelector('#anex-create-docs-input');
-			if (docIn) docIn.click();
-		};
-		hero.querySelector('#anex-hero-starter').onclick = function() {
-			if (self.ui.__anexStudioMounted) {
-				self.ui.__anexStudioMounted.generateTopologyOnCanvas('Idea Plan -> Design Draft -> Core Build, Review -> Final Output');
-			}
-		};
-		hero.querySelector('#anex-hero-node').onclick = function() {
-			self.insertStyledNode('Start Node', 150, 64, 'rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;fontColor=#0F172A;fontSize=13;fontStyle=1;strokeWidth=2;shadow=1;');
-		};
-		hero.querySelector('#anex-hero-tpl').onclick = function() {
-			self.setCollapsed(false);
-			self.selectTab('templates');
-		};
-		hero.querySelector('#anex-hero-guide').onclick = function() {
-			self.openGuideModal();
-		};
+	// --- Guide: the AnexDraw help center lives in js/anexdraw/guide.js ---
+	AnexWorkspaceController.prototype.openGuideModal = function(sectionId) {
+		var guide = global.AnexDraw && global.AnexDraw.guide;
+		if (guide) guide.open(sectionId);
 	};
 
-	AnexWorkspaceController.prototype.positionEmptyHero = function() {
-		if (!this.emptyHeroEl || this.emptyHeroEl.style.display === 'none') return;
-		var container = document.querySelector('.geDiagramContainer');
-		if (!container) return;
-		var r = container.getBoundingClientRect();
-		if (r.width <= 0 || r.height <= 0) return;
-		this.emptyHeroEl.style.left = Math.round(r.left + r.width / 2) + 'px';
-		this.emptyHeroEl.style.top = Math.round(r.top + Math.min(92, Math.max(24, r.height * 0.14))) + 'px';
-	};
-
-	AnexWorkspaceController.prototype.syncEmptyHeroVisibility = function() {
-		if (!this.emptyHeroEl) return;
-		if (this.heroDismissed) {
-			this.emptyHeroEl.style.display = 'none';
-			return;
-		}
-		var cellsObj = this.graph.getModel().cells || {};
-		var hasContent = Object.keys(cellsObj).some(function(id) { return id !== '0' && id !== '1'; });
-		this.emptyHeroEl.style.display = hasContent ? 'none' : 'flex';
-		if (!hasContent) this.positionEmptyHero();
-	};
-
-	// --- Quick Help & Shortcuts Modal ---
-	AnexWorkspaceController.prototype.buildGuideModal = function() {
-		var self = this;
-		var backdrop = document.createElement('div');
-		backdrop.id = 'anex-guide-backdrop';
-		backdrop.innerHTML = [
-			'<div id="anex-guide-modal">',
-			'  <div class="anex-panel-hdr">',
-			'    <div class="anex-panel-title">AnexDRAW Quick Start &amp; Keyboard Shortcuts</div>',
-			'    <button type="button" class="anex-icon-close" id="anex-guide-close">&times;</button>',
-			'  </div>',
-			'  <div class="anex-pane-scroll" style="padding:14px;">',
-			'    <div class="anex-guide-grid">',
-			'      <div class="anex-glass-card"><div class="anex-sec-title"><span>1. Add Items</span></div><div style="font-size:11px;color:#475569;line-height:1.45;">Use <b>Elements</b> or <b>Text</b> on the left rail for 1-click shapes, headings, sticky notes, or badges.</div></div>',
-			'      <div class="anex-glass-card"><div class="anex-sec-title"><span>2. Edit &amp; Style</span></div><div style="font-size:11px;color:#475569;line-height:1.45;">Click any shape and open <b>Edit</b> on the left for instant color chips, Format Painter, borders &amp; arrange.</div></div>',
-			'      <div class="anex-glass-card"><div class="anex-sec-title"><span>3. Auto Layout</span></div><div style="font-size:11px;color:#475569;line-height:1.45;">Open <b>Layout</b> to auto-arrange flows, match box sizes, align cleanly, and switch glossy canvas themes.</div></div>',
-			'      <div class="anex-glass-card"><div class="anex-sec-title"><span>4. Save &amp; Upload</span></div><div style="font-size:11px;color:#475569;line-height:1.45;">Drag logos/SVGs into <b>Upload</b>, bookmark projects in <b>Recent</b>, or simulate packet flow in <b>Lab</b>.</div></div>',
-			'    </div>',
-			'    <div class="anex-glass-card">',
-			'      <div class="anex-sec-title"><span>Useful Shortcuts</span></div>',
-			'      <div class="anex-shortcut-row"><span>Open Left Edit / Style Panel</span><span class="anex-kbd">Ctrl + Shift + P</span></div>',
-			'      <div class="anex-shortcut-row"><span>Pan Around Canvas</span><span class="anex-kbd">Space + Drag</span></div>',
-			'      <div class="anex-shortcut-row"><span>Zoom In / Out Smoothly</span><span class="anex-kbd">Ctrl + Wheel</span></div>',
-			'      <div class="anex-shortcut-row"><span>Edit Label Inside Any Shape</span><span class="anex-kbd">Double-Click</span></div>',
-			'      <div class="anex-shortcut-row"><span>Duplicate Selected Item</span><span class="anex-kbd">Ctrl + D</span></div>',
-			'    </div>',
-			'  </div>',
-			'</div>'
-		].join('');
-		document.body.appendChild(backdrop);
-		this.guideBackdrop = backdrop;
-		backdrop.querySelector('#anex-guide-close').onclick = function() { backdrop.style.display = 'none'; };
-		backdrop.onclick = function(e) { if (e.target === backdrop) backdrop.style.display = 'none'; };
-	};
-
-	AnexWorkspaceController.prototype.openGuideModal = function() {
-		if (this.guideBackdrop) this.guideBackdrop.style.display = 'flex';
-	};
-
+	/**
+	 * Clicking a shape keeps the active pane by default; switching to Edit on
+	 * every click is opt-in (Tools > Settings > "Open Edit pane on click").
+	 */
 	AnexWorkspaceController.prototype.shouldAutoOpenEdit = function() {
+		var settings = global.AnexDraw && global.AnexDraw.settings;
+		if (!settings || !settings.get('workspace.autoOpenEdit')) return false;
 		var studio = this.ui && this.ui.__anexStudioMounted;
 		if (studio && studio.quizState && studio.quizState.active) return false;
 		return !!(this.graph && !this.graph.isSelectionEmpty());
 	};
 
 	AnexWorkspaceController.prototype.activateEditTabFromCanvas = function() {
-		if (!this.shouldAutoOpenEdit()) return;
+		if (!this.shouldAutoOpenEdit()) {
+			this.syncEditSelectionBanner();
+			return;
+		}
 		if (this.collapsed) this.setCollapsed(false);
 		if (this.activeTab !== 'edit') {
 			this.selectTab('edit');
@@ -3658,7 +3764,6 @@
 		});
 
 		g.getModel().addListener(global.mxEvent.CHANGE, function() {
-			self.syncEmptyHeroVisibility();
 			self.syncCreatePagesList();
 		});
 		if (this.ui && this.ui.editor && typeof this.ui.editor.addListener === 'function') {
@@ -3679,7 +3784,6 @@
 			}
 			if (e.key === 'Escape') {
 				if (self.cmdBackdrop && self.cmdBackdrop.style.display === 'flex') self.closeCommandPalette();
-				if (self.guideBackdrop && self.guideBackdrop.style.display === 'flex') self.guideBackdrop.style.display = 'none';
 			}
 		});
 

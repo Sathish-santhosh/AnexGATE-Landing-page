@@ -1210,50 +1210,6 @@ body.geEditor.anex-left-active > .geSidebarContainer.geFormatContainer {
 	gap: 5px;
 }
 
-/* Empty-Canvas Friendly Quick Start Pill Bar */
-#anex-empty-hero {
-	position: fixed;
-	z-index: 9995;
-	display: none;
-	flex-direction: column;
-	align-items: center;
-	gap: 10px;
-	padding: 14px 18px;
-	border-radius: 18px;
-	border: 1px solid rgba(255, 255, 255, 0.96);
-	background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(238, 246, 255, 0.92) 55%, rgba(243, 240, 255, 0.94) 100%);
-	backdrop-filter: blur(28px) saturate(195%);
-	-webkit-backdrop-filter: blur(28px) saturate(195%);
-	box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12), 0 0 24px rgba(14, 165, 233, 0.12), inset 0 1.5px 0 #FFFFFF;
-	max-width: min(560px, 92vw);
-	color-scheme: light;
-	animation: anexHeroPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.anex-hero-hdr {
-	width: 100%;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 14px;
-}
-
-.anex-hero-title {
-	font-size: 13.5px;
-	font-weight: 800;
-	background: linear-gradient(135deg, #0F172A 0%, #0284C7 55%, #6366F1 100%);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
-}
-
-.anex-hero-actions {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 7px;
-}
-
 /* Beginner Guide & Shortcuts Modal */
 #anex-guide-backdrop {
 	position: fixed;
@@ -1719,7 +1675,6 @@ body.geEditor.anex-left-active > .geSidebarContainer.geFormatContainer {
 
 @media (prefers-reduced-motion: reduce) {
 	.anex-drawer-pane.active,
-	#anex-empty-hero,
 	.anex-rail-item *,
 	.anex-pane-hdr-icon *,
 	.anex-tab-ico,

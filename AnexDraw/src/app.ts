@@ -13,6 +13,7 @@ import {
   saveDiagramHandler,
 } from './routes/diagrams.js';
 import { listPrintersHandler, printDiagramHandler } from './routes/printers.js';
+import { datasheetsRouter } from './routes/datasheets.js';
 import { embed2Handler } from './routes/embed2.js';
 import { exportProxyHandler } from './routes/exportProxy.js';
 import { imgurRedirectHandler } from './routes/imgurRedirect.js';
@@ -54,6 +55,9 @@ export function createApp() {
   app.all('/log', logHandler);
   app.get('/i/*', imgurRedirectHandler);
   app.get('/.well-known/*', wellKnownHandler);
+
+  // AnexGATE product datasheets (network inspector "Open datasheet")
+  app.use('/datasheets', datasheetsRouter());
 
   // Static webapp files
   const webappDir = process.env.WEBAPP_DIR || path.resolve(process.cwd(), 'webapp');

@@ -1,0 +1,347 @@
+/*
+ * AnexDraw experience layer
+ * -------------------------
+ * Styles for the second wave of AnexDraw features: top-bar Print / Share,
+ * "Save changes?" guard, NEW badges, template collections, guide, tools
+ * pane, 3D view and the refreshed sidebar. Uses the tokens from
+ * anexdraw-design-system.css.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Top bar: Print and Share are one button family                      */
+/* ------------------------------------------------------------------ */
+
+.geButtonContainer > .geBtn.gePrimaryBtn,
+.geButtonContainer > #anex-menubar-print-btn.anex-topbar-print-btn {
+	box-sizing: border-box !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 7px !important;
+	height: 32px !important;
+	min-height: 32px !important;
+	min-width: 92px !important;
+	padding: 0 15px !important;
+	margin: 0 4px !important;
+	border-radius: 10px !important;
+	border: 1px solid rgba(3, 105, 161, 0.7) !important;
+	background: var(--ax-primary-sheen), var(--ax-primary-fill) !important;
+	box-shadow: var(--ax-shadow-primary) !important;
+	color: #FFFFFF !important;
+	font-family: var(--ax-font) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.01em !important;
+	line-height: 1 !important;
+	text-shadow: 0 1px 1px rgba(3, 105, 161, 0.45);
+	vertical-align: middle !important;
+	cursor: pointer;
+	transition: background 0.18s var(--ax-ease), box-shadow 0.18s var(--ax-ease), transform 0.18s var(--ax-ease);
+}
+
+.geButtonContainer > .geBtn.gePrimaryBtn:hover,
+.geButtonContainer > #anex-menubar-print-btn.anex-topbar-print-btn:hover {
+	background: var(--ax-primary-sheen), var(--ax-primary-fill-hover) !important;
+	box-shadow: var(--ax-shadow-primary-hover) !important;
+	color: #FFFFFF !important;
+	transform: translateY(-1px);
+}
+
+.geButtonContainer > .geBtn.gePrimaryBtn:active,
+.geButtonContainer > #anex-menubar-print-btn.anex-topbar-print-btn:active {
+	box-shadow: var(--ax-shadow-pressed) !important;
+	transform: translateY(0);
+}
+
+.geButtonContainer > #anex-menubar-print-btn.anex-topbar-print-btn svg {
+	width: 15px !important;
+	height: 15px !important;
+	flex: 0 0 auto;
+}
+
+/* draw.io renders Share as an inner .geButton with a background icon */
+.geButtonContainer > .geBtn.gePrimaryBtn > .geButton {
+	display: inline-flex !important;
+	align-items: center !important;
+	position: static !important;
+	width: auto !important;
+	height: 100% !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+	padding: 0 0 0 22px !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background-color: transparent !important;
+	background-position: 0 50% !important;
+	background-size: 16px 16px !important;
+	background-repeat: no-repeat !important;
+	color: inherit !important;
+	font: inherit !important;
+	letter-spacing: inherit !important;
+	line-height: 1 !important;
+	opacity: 1 !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Inspector toggle only exists once the diagram has network items     */
+/* ------------------------------------------------------------------ */
+
+.anex-insp-toggle[hidden] {
+	display: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* "Save changes?" guard                                                */
+/* ------------------------------------------------------------------ */
+
+.anex-guard-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 10080;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(15, 23, 42, 0.34);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	opacity: 0;
+	transition: opacity 0.16s var(--ax-ease);
+	font-family: var(--ax-font);
+}
+
+.anex-guard-backdrop.open {
+	opacity: 1;
+}
+
+.anex-guard {
+	width: min(460px, 100%);
+	padding: 26px 26px 20px;
+	border-radius: var(--ax-radius-xl);
+	background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
+	border: 1px solid var(--ax-line-soft);
+	box-shadow: var(--ax-shadow-panel);
+	color: var(--ax-ink);
+	transform: translateY(10px) scale(0.98);
+	transition: transform 0.22s var(--ax-ease);
+}
+
+.anex-guard-backdrop.open .anex-guard {
+	transform: none;
+}
+
+.anex-guard-icon {
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	margin-bottom: 14px;
+	border-radius: 16px;
+	color: var(--ax-brand-strong);
+	background: linear-gradient(145deg, #E0F2FE 0%, #BAE6FD 100%);
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 6px 16px rgba(2, 132, 199, 0.18);
+}
+
+.anex-guard h2 {
+	margin: 0 0 8px;
+	font-size: 18px;
+	line-height: 1.3;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	word-break: break-word;
+}
+
+.anex-guard p {
+	margin: 0 0 16px;
+	font-size: 13px;
+	line-height: 1.55;
+	color: var(--ax-ink-2);
+}
+
+.anex-guard-target {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 20px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--ax-muted);
+}
+
+.anex-guard-target .ax-select {
+	flex: 1 1 auto;
+}
+
+.anex-guard-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.anex-guard-actions .ax-btn {
+	height: 36px;
+	padding: 0 16px;
+	font-size: 13px;
+}
+
+.anex-guard-gap {
+	flex: 1 1 auto;
+}
+
+/* ---------------------------------------------------------------- shared */
+.anex-guard-target span { white-space: nowrap; }
+.anex-new-pill { display: inline-flex; align-items: center; height: 17px; padding: 0 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; letter-spacing: .04em; color: #fff; background: linear-gradient(180deg, #34D399, #059669); box-shadow: 0 1px 3px rgba(5, 150, 105, .35); flex: none; }
+
+/* ----------------------------------------------------------------- guide */
+.anex-help-backdrop { position: fixed; inset: 0; z-index: 10060; display: none; align-items: center; justify-content: center; background: rgba(15, 23, 42, .45); backdrop-filter: blur(6px); font-family: var(--ax-font, 'Segoe UI', sans-serif); }
+.anex-help-backdrop.open { display: flex; }
+.anex-help { width: min(1180px, 94vw); height: min(820px, 90vh); display: flex; flex-direction: column; background: #fff; border-radius: 18px; box-shadow: 0 30px 80px rgba(15, 23, 42, .35); overflow: hidden; }
+.anex-help-head { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #E2E8F0; background: linear-gradient(180deg, #F0F9FF, #fff); }
+.anex-help-brand { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.anex-help-logo { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: linear-gradient(180deg, #38BDF8, #0369A1); box-shadow: 0 4px 12px rgba(2, 132, 199, .35); }
+.anex-help-title { font-size: 18px; font-weight: 800; color: #0F172A; }
+.anex-help-sub { font-size: 12px; color: #64748B; }
+.anex-help-search { display: flex; align-items: center; gap: 8px; width: 340px; height: 38px; padding: 0 12px; border: 1px solid #CBD5E1; border-radius: 10px; color: #64748B; background: #fff; }
+.anex-help-search:focus-within { border-color: #0EA5E9; box-shadow: 0 0 0 3px rgba(14, 165, 233, .25); }
+.anex-help-search-input { flex: 1; border: 0; outline: 0; font-size: 13px; background: transparent; }
+.anex-help-close { width: 38px; height: 38px; border-radius: 10px; border: 1px solid #E2E8F0; background: #fff; color: #334155; cursor: pointer; display: grid; place-items: center; }
+.anex-help-close:hover { background: #FEE2E2; color: #B91C1C; border-color: #FECACA; }
+.anex-help-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 240px 1fr; }
+.anex-help-nav { padding: 14px 10px; border-right: 1px solid #E2E8F0; background: #F8FAFC; display: flex; flex-direction: column; gap: 3px; overflow: auto; }
+.anex-help-nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 0; border-radius: 10px; background: transparent; font-size: 13px; font-weight: 600; color: #334155; cursor: pointer; text-align: left; }
+.anex-help-nav-item:hover { background: #E0F2FE; color: #0369A1; }
+.anex-help-nav-item.active { background: linear-gradient(180deg, #38BDF8, #0284C7); color: #fff; box-shadow: 0 3px 10px rgba(2, 132, 199, .3); }
+.anex-help-nav-icon { display: grid; place-items: center; }
+.anex-help-nav-foot { margin-top: auto; padding: 12px; font-size: 11px; color: #64748B; line-height: 1.6; }
+.anex-help-main { overflow: auto; padding: 22px 28px 32px; }
+.anex-help-h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 21px; color: #0F172A; }
+.anex-help-h2-icon { color: #0284C7; display: grid; }
+.anex-help-h3 { margin: 22px 0 10px; font-size: 14px; color: #0F172A; }
+.anex-help-lead { margin: 0 0 18px; font-size: 13px; color: #475569; line-height: 1.6; max-width: 820px; }
+.anex-help-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+.anex-help-card { border: 1px solid #E2E8F0; border-radius: 14px; padding: 16px 18px; background: linear-gradient(180deg, #fff, #F8FAFC); box-shadow: 0 1px 3px rgba(15, 23, 42, .05); font-size: 12.5px; color: #334155; line-height: 1.6; }
+.anex-help-card h3 { margin: 0 0 8px; font-size: 14px; color: #0F172A; }
+.anex-help-card ul, .anex-help-steps { margin: 0; padding-left: 18px; }
+.anex-help-steps li { margin-bottom: 4px; }
+.anex-help-card-from { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #0284C7; margin-bottom: 4px; }
+.anex-help-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.anex-help-action { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #BAE6FD; background: #F0F9FF; color: #0369A1; font-size: 12px; font-weight: 700; cursor: pointer; }
+.anex-help-action:hover { background: #0284C7; color: #fff; border-color: #0284C7; }
+.anex-help kbd { display: inline-block; min-width: 20px; padding: 2px 7px; border: 1px solid #CBD5E1; border-bottom-width: 2px; border-radius: 6px; background: #fff; font: 600 11px/1.5 Consolas, monospace; color: #0F172A; white-space: nowrap; }
+.anex-help-or { margin: 0 5px; font-size: 10px; color: #94A3B8; }
+.anex-help-key-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+.anex-help-key-group { border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px 14px; background: #fff; }
+.anex-help-key-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 13px; color: #0F172A; }
+.anex-help-count { font-size: 10px; font-weight: 700; color: #0369A1; background: #E0F2FE; border-radius: 999px; padding: 1px 7px; }
+.anex-help-key-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px dashed #E2E8F0; font-size: 12px; color: #334155; }
+.anex-help-key-row:last-child { border-bottom: 0; }
+.anex-help-kbds { flex: none; text-align: right; }
+.anex-help-table td { padding: 4px 8px 4px 0; vertical-align: middle; }
+.anex-help-shape { display: inline-block; width: 34px; height: 20px; border: 2px solid #0284C7; background: #E0F2FE; }
+.anex-help-shape.pill { border-radius: 10px; }
+.anex-help-shape.diamond { width: 18px; height: 18px; transform: rotate(45deg); margin: 0 8px; }
+.anex-help-shape.para { transform: skewX(-18deg); }
+.anex-help-shape.doc { border-radius: 2px 2px 10px 2px; }
+.anex-help-shape.cyl { border-radius: 50% / 28%; }
+.anex-help-catalogue { display: grid; gap: 14px; margin-top: 18px; }
+.anex-help-collection { border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px 16px; background: #fff; }
+.anex-help-collection-head { display: flex; align-items: center; gap: 8px; }
+.anex-help-collection-head h3 { margin: 0; font-size: 14px; }
+.anex-help-collection p { margin: 4px 0 10px; font-size: 12px; color: #64748B; }
+.anex-help-bp-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.anex-help-bp { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #CBD5E1; border-radius: 9px; background: linear-gradient(180deg, #fff, #EAF2FB); font-size: 12px; font-weight: 600; color: #0F172A; cursor: pointer; }
+.anex-help-bp:hover { border-color: #0EA5E9; box-shadow: 0 3px 10px rgba(2, 132, 199, .2); }
+.anex-help-empty { padding: 30px; text-align: center; color: #64748B; font-size: 13px; }
+@media (max-width: 900px) { .anex-help-body { grid-template-columns: 1fr; } .anex-help-nav { display: none; } .anex-help-search { width: 200px; } }
+
+/* ----------------------------------------------------------------- tools */
+.anex-tools { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.anex-tool { border: 1px solid #E2E8F0; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, .05); }
+.anex-tool > summary { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; list-style: none; }
+.anex-tool > summary::-webkit-details-marker { display: none; }
+.anex-tool[open] > summary { border-bottom: 1px solid #F1F5F9; }
+.anex-tool-icon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; color: #0284C7; background: #E0F2FE; flex: none; }
+.anex-tool-head { display: flex; flex-direction: column; min-width: 0; }
+.anex-tool-head b { font-size: 12.5px; color: #0F172A; }
+.anex-tool-head small { font-size: 10.5px; color: #64748B; }
+.anex-tool-body { padding: 10px 12px 12px; font-size: 12px; color: #334155; }
+.anex-tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.anex-tool-grid .ax-btn { justify-content: flex-start; }
+.anex-tool-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; flex: 1; min-width: 0; }
+.anex-tool-field small { font-size: 10px; color: #94A3B8; }
+.anex-tool-label { font-size: 11px; font-weight: 700; color: #475569; }
+.anex-tool-input { height: 30px; padding: 0 8px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 12px; width: 100%; box-sizing: border-box; background: #fff; }
+.anex-tool-input:focus { outline: 0; border-color: #0EA5E9; box-shadow: 0 0 0 3px rgba(14, 165, 233, .2); }
+.anex-tool-row { display: flex; gap: 8px; }
+.anex-tool-check { display: flex; align-items: center; gap: 7px; margin: 4px 0; font-size: 12px; cursor: pointer; }
+.anex-tool-seg { display: flex; padding: 3px; gap: 3px; border-radius: 10px; background: #F1F5F9; margin-bottom: 10px; }
+.anex-tool-seg-btn { flex: 1; height: 28px; border: 0; border-radius: 8px; background: transparent; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+.anex-tool-seg-btn.active { background: #fff; color: #0369A1; box-shadow: 0 1px 4px rgba(15, 23, 42, .12); }
+.anex-tool-results { margin-top: 10px; }
+.anex-tool-results:empty { display: none; }
+.anex-tool-ok, .anex-tool-note, .anex-tool-warn { padding: 8px 10px; border-radius: 8px; font-size: 11.5px; line-height: 1.5; margin-top: 8px; }
+.anex-tool-ok { background: #ECFDF5; color: #047857; }
+.anex-tool-note { background: #F0F9FF; color: #0369A1; }
+.anex-tool-warn { background: #FFFBEB; color: #B45309; }
+.anex-tool-findings { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.anex-tool-findings li { padding: 8px 10px; border-radius: 8px; border-left: 3px solid #0EA5E9; background: #F8FAFC; }
+.anex-tool-findings li.sev-critical { border-color: #DC2626; }
+.anex-tool-findings li.sev-warning { border-color: #D97706; }
+.anex-tool-findings p { margin: 3px 0; color: #475569; }
+.anex-tool-sev { font-size: 9.5px; font-weight: 800; text-transform: uppercase; margin-right: 6px; color: #64748B; }
+.anex-tool-pick { border: 1px solid #BAE6FD; border-radius: 12px; padding: 10px; background: linear-gradient(180deg, #F0F9FF, #fff); }
+.anex-tool-pick-head { display: flex; gap: 10px; align-items: center; }
+.anex-tool-pick-head img { width: 72px; height: 44px; object-fit: contain; }
+.anex-tool-pick-head div { display: flex; flex-direction: column; }
+.anex-tool-pick-head small { font-size: 10px; font-weight: 700; color: #059669; text-transform: uppercase; }
+.anex-tool-pick-head b { font-size: 14px; color: #0F172A; }
+.anex-tool-pick-head span { font-size: 11px; color: #64748B; }
+.anex-tool-pick-specs, .anex-tool-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; }
+.anex-tool-pick-specs div, .anex-tool-stats div { padding: 6px 8px; border-radius: 8px; background: #fff; border: 1px solid #E2E8F0; display: flex; flex-direction: column; }
+.anex-tool-pick-specs small, .anex-tool-stats small { font-size: 10px; color: #64748B; }
+.anex-tool-reasons { margin: 4px 0; padding-left: 16px; font-size: 11.5px; }
+.anex-tool-actions { margin-top: 8px; }
+.anex-tool-alts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.anex-tool-alts small { color: #64748B; }
+.anex-tool-dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0; }
+.anex-tool-dl dt { color: #64748B; }
+.anex-tool-dl dd { margin: 0; font-weight: 700; color: #0F172A; }
+.anex-tool-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 11.5px; }
+.anex-tool-table th { text-align: left; font-size: 10px; color: #64748B; padding: 4px; border-bottom: 1px solid #E2E8F0; }
+.anex-tool-table td { padding: 5px 4px; border-bottom: 1px solid #F1F5F9; vertical-align: top; }
+.anex-tool-table small { display: block; color: #94A3B8; font-size: 10px; }
+.anex-tool-ports { max-height: 340px; overflow: auto; }
+.mono { font-family: Consolas, 'Cascadia Mono', monospace; }
+.anex-tool-settings-group { margin-bottom: 12px; }
+.anex-tool-settings-title { font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #0284C7; margin-bottom: 6px; }
+.anex-tool-setting { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed #E2E8F0; cursor: pointer; }
+.anex-tool-setting.select { flex-direction: column; align-items: stretch; }
+.anex-tool-setting > span { display: flex; flex-direction: column; }
+.anex-tool-setting b { font-size: 12px; font-weight: 600; color: #0F172A; }
+.anex-tool-setting small { font-size: 10.5px; color: #64748B; }
+.anex-switch { position: relative; width: 36px; height: 20px; flex: none; }
+.anex-switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.anex-switch i { position: absolute; inset: 0; border-radius: 999px; background: #CBD5E1; transition: background .2s; pointer-events: none; }
+.anex-switch i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s; }
+.anex-switch input:checked + i { background: linear-gradient(180deg, #38BDF8, #0284C7); }
+.anex-switch input:checked + i::after { transform: translateX(16px); }
+.anex-switch input:focus-visible + i { box-shadow: 0 0 0 3px rgba(14, 165, 233, .35); }
+.anex-tool-reset { margin-top: 4px; }
+
+/* -------------------------------------------------------------- 3D view */
+.anex-3d-backdrop { position: fixed; inset: 0; z-index: 10070; display: flex; flex-direction: column; background: radial-gradient(ellipse at 50% 30%, #1E3A5F 0%, #0B1220 70%); font-family: var(--ax-font, 'Segoe UI', sans-serif); }
+.anex-3d-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #E2E8F0; background: rgba(15, 23, 42, .6); border-bottom: 1px solid rgba(148, 163, 184, .2); }
+.anex-3d-bar b { font-size: 15px; }
+.anex-3d-hint { flex: 1; font-size: 12px; color: #94A3B8; }
+.anex-3d-explode { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.anex-3d-stage { flex: 1; position: relative; overflow: hidden; perspective: 1800px; cursor: grab; touch-action: none; }
+.anex-3d-stage:active { cursor: grabbing; }
+.anex-3d-world { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transition: transform .08s linear; }
+.anex-3d-plane { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.anex-3d-plane svg { overflow: visible; display: block; }
+.anex-3d-floor { inset: -60px; border-radius: 24px; background: linear-gradient(rgba(148, 163, 184, .14) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgba(148, 163, 184, .14) 1px, transparent 1px) 0 0 / 40px 40px, rgba(241, 245, 249, .92); box-shadow: 0 40px 120px rgba(0, 0, 0, .6); }
+.anex-3d-plane.zones svg { filter: drop-shadow(0 10px 14px rgba(15, 23, 42, .25)); opacity: .94; }
+.anex-3d-plane.devices svg { filter: drop-shadow(0 14px 10px rgba(15, 23, 42, .35)); }
+.anex-3d-plane.flow path[fill="none"] { stroke-dasharray: 10 7; animation: anex3dFlow 1s linear infinite; }
+@keyframes anex3dFlow { to { stroke-dashoffset: -17; } }

@@ -23,6 +23,9 @@
     <link rel="stylesheet" type="text/css" href="styles/grapheditor.css">
 	<link rel="stylesheet" type="text/css" href="styles/anexdraw-studio.css">
 	<link rel="stylesheet" type="text/css" href="styles/anexdraw-workspace.css">
+	<link rel="stylesheet" type="text/css" href="styles/anexdraw-design-system.css">
+	<link rel="stylesheet" type="text/css" href="styles/anexdraw-network.css">
+	<link rel="stylesheet" type="text/css" href="styles/anexdraw-experience.css">
 	<link rel="stylesheet" media="(forced-colors: active)" href="styles/high-contrast.css" id="high-contrast-stylesheet">
 	<script src="js/bootstrap.js"></script>
 	<script src="js/anexdraw-templates-catalog.js"></script>
@@ -31,6 +34,25 @@
 	<script src="js/anexdraw-print.js"></script>
 	<script src="js/anexdraw-studio.js"></script>
 	<script src="js/anexdraw-workspace.js"></script>
+	<script src="js/anexdraw/core.js"></script>
+	<script src="js/anexdraw/catalog.js"></script>
+	<script src="js/anexdraw/catalog-products.js"></script>
+	<script src="js/anexdraw/catalog-network.js"></script>
+	<script src="js/anexdraw/shape-factory.js"></script>
+	<script src="js/anexdraw/blueprints.js"></script>
+	<script src="js/anexdraw/blueprint-renderers.js"></script>
+	<script src="js/anexdraw/blueprints-solutions.js"></script>
+	<script src="js/anexdraw/blueprints-topologies.js"></script>
+	<script src="js/anexdraw/blueprints-learning.js"></script>
+	<script src="js/anexdraw/design-checks.js"></script>
+	<script src="js/anexdraw/sidebar-network.js"></script>
+	<script src="js/anexdraw/inspector.js"></script>
+	<script src="js/anexdraw/start-center.js"></script>
+	<script src="js/anexdraw/document-guard.js"></script>
+	<script src="js/anexdraw/guide.js"></script>
+	<script src="js/anexdraw/view3d.js"></script>
+	<script src="js/anexdraw/tools.js"></script>
+	<script src="js/anexdraw/app.js"></script>
 	<style type="text/css">
 		#geInfo {
 			display:flex;
@@ -51,29 +73,28 @@
 			text-decoration:underline;
 			cursor:pointer;
 		}
-		.geSplashLogo {
-			width:72px;
-			height:72px;
-			animation:geSplashPulse 1.2s ease-in-out infinite alternate;
-		}
-		#geInfo:has(#geStatus:not(:empty)) .geSplashLogo {
-			animation:none;
-		}
-		@media (prefers-reduced-motion: reduce), (scripting: none) {
-			.geSplashLogo {
-				animation:none;
-			}
-		}
-		@keyframes geSplashPulse {
-			from {
-				opacity:1;
-				transform:scale(1);
-			}
-			to {
-				opacity:0.55;
-				transform:scale(0.95);
-			}
-		}
+		#geInfo { background: radial-gradient(ellipse at 50% 40%, #F0F9FF 0%, #E0F2FE 45%, #F8FAFC 100%); }
+		.anex-splash { position: relative; width: 168px; height: 168px; display: grid; place-items: center; }
+		.anex-splash::before { content: ''; position: absolute; inset: 26px; border-radius: 50%; background: radial-gradient(circle, rgba(14,165,233,.45), rgba(14,165,233,0) 70%); animation: anexGlow 2.4s ease-in-out infinite; }
+		.anex-splash-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid transparent; border-top-color: #0284C7; border-right-color: rgba(2,132,199,.35); animation: anexSpin 1.6s cubic-bezier(.6,.2,.4,.8) infinite; }
+		.anex-splash-ring.r2 { inset: 16px; border-top-color: #38BDF8; border-left-color: rgba(56,189,248,.3); border-right-color: transparent; animation-duration: 2.4s; animation-direction: reverse; }
+		.anex-splash-orbit { position: absolute; inset: -6px; animation: anexSpin 5s linear infinite; }
+		.anex-splash-orbit i { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(180deg, #38BDF8, #0369A1); box-shadow: 0 0 10px rgba(14,165,233,.8); }
+		.anex-splash-orbit i:nth-child(1) { top: 0; left: 50%; margin-left: -5px; }
+		.anex-splash-orbit i:nth-child(2) { bottom: 18%; left: 4%; background: linear-gradient(180deg, #34D399, #059669); box-shadow: 0 0 10px rgba(16,185,129,.8); }
+		.anex-splash-orbit i:nth-child(3) { bottom: 18%; right: 4%; background: linear-gradient(180deg, #A78BFA, #6D28D9); box-shadow: 0 0 10px rgba(139,92,246,.8); }
+		.geSplashLogo { position: relative; width: 84px; height: 84px; border-radius: 50%; object-fit: contain; background: #fff; padding: 6px; box-shadow: 0 10px 30px rgba(2,132,199,.35), inset 0 0 0 1px rgba(2,132,199,.15); animation: anexFloat 2.4s ease-in-out infinite; }
+		.anex-splash-brand { font: 800 26px/1 'Inter','Segoe UI',sans-serif; letter-spacing: .02em; background: linear-gradient(90deg, #0F172A 0%, #0284C7 40%, #38BDF8 50%, #0284C7 60%, #0F172A 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: anexShine 2.2s linear infinite; }
+		.anex-splash-sub { margin-top: -14px; font: 500 12.5px 'Inter','Segoe UI',sans-serif; color: #64748B; letter-spacing: .04em; }
+		.anex-splash-bar { width: 180px; height: 4px; border-radius: 99px; background: rgba(2,132,199,.15); overflow: hidden; margin-top: -8px; }
+		.anex-splash-bar i { display: block; width: 40%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #38BDF8, #0284C7); animation: anexBar 1.3s ease-in-out infinite; }
+		#geInfo:has(#geStatus:not(:empty)) .anex-splash *, #geInfo:has(#geStatus:not(:empty)) .anex-splash::before { animation: none; }
+		@media (prefers-reduced-motion: reduce), (scripting: none) { .anex-splash *, .anex-splash::before, .anex-splash-brand, .anex-splash-bar i { animation: none !important; } }
+		@keyframes anexSpin { to { transform: rotate(360deg); } }
+		@keyframes anexGlow { 0%, 100% { transform: scale(.9); opacity: .6; } 50% { transform: scale(1.15); opacity: 1; } }
+		@keyframes anexFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+		@keyframes anexShine { to { background-position: -200% 0; } }
+		@keyframes anexBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
 		.geAppIcon {
 			background-color: transparent !important;
 			background-image: url('images/anexgate-icon.png') !important;
@@ -153,16 +174,6 @@
 			background-color: rgba(10, 156, 255, 0.12) !important;
 			border-radius: 6px;
 		}
-		.gePrimaryBtn,
-		.geBtn.gePrimaryBtn {
-			background: linear-gradient(135deg, #0A9CFF 0%, #2563EB 100%) !important;
-			border: 1px solid rgba(2, 132, 199, 0.5) !important;
-			color: #FFFFFF !important;
-			box-shadow: 0 4px 12px rgba(10, 156, 255, 0.25) !important;
-		}
-		.gePrimaryBtn:hover {
-			box-shadow: 0 6px 18px rgba(10, 156, 255, 0.38) !important;
-		}
 		.geDialog {
 			background: rgba(255, 255, 255, 0.96) !important;
 			border: 1px solid rgba(148, 163, 184, 0.32) !important;
@@ -187,7 +198,15 @@
 </head>
 <body class="geEditor geClassic">
 <div id="geInfo">
-	<img class="geSplashLogo" src="images/anexgate-icon.png" alt="AnexDRAW" style="border-radius: 50%; object-fit: contain;" />
+	<div class="anex-splash" aria-hidden="true">
+		<span class="anex-splash-ring"></span>
+		<span class="anex-splash-ring r2"></span>
+		<span class="anex-splash-orbit"><i></i><i></i><i></i></span>
+		<img class="geSplashLogo" src="images/anexgate-icon.png" alt="AnexDRAW" />
+	</div>
+	<div class="anex-splash-brand">AnexDRAW</div>
+	<div class="anex-splash-sub">Network &amp; flow diagram studio</div>
+	<div class="anex-splash-bar"><i></i></div>
 	<div id="geStatus"></div>
 	<noscript>
 		<h1>AnexDRAW - Flowchart Maker and Online Diagram Software</h1>
@@ -470,6 +489,13 @@ document.addEventListener('click', function(e) {
 							hidePreviewCard: hidePreviewCard
 						});
 					}
+					if (window.AnexDraw && window.AnexDraw.app && typeof window.AnexDraw.app.mount === 'function') {
+						try {
+							window.AnexDraw.app.mount(this, { loadTemplate: handleTemplateSelect });
+						} catch (anexAppErr) {
+							console.error('[AnexDraw] network modules failed to mount', anexAppErr);
+						}
+					}
 					if (!this.__anexPageFitBound && this.editor && typeof this.editor.addListener === 'function') {
 						this.__anexPageFitBound = true;
 						var uiRef = this;
@@ -673,6 +699,16 @@ document.addEventListener('click', function(e) {
 		return '<div style="width:100%;height:100%;border-radius:10px;border:1px solid rgba(2,132,199,0.24);background:rgba(255,255,255,0.94);padding:10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,1);"><div style="font-size:11px;font-weight:700;color:#0284C7;">' + info.title + '</div><pre style="margin:0;font-family:monospace;font-size:10.5px;line-height:1.45;color:#1E293B;white-space:pre-wrap;">' + info.code + '</pre></div>';
 	}
 
+	/** Resolves a template item to diagram XML: AnexGATE blueprints render in-browser, other templates are fetched. */
+	function loadTemplateXml(item) {
+		if (item.kind === 'blueprint') {
+			return new Promise(function(resolve) {
+				resolve(window.AnexDraw.blueprints.toXml(item.blueprint));
+			});
+		}
+		return fetch(item.file + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.text(); });
+	}
+
 	function showPreviewForItem(item, rowEl, deptTitle) {
 		clearTimeout(previewHideTimer);
 		clearTimeout(previewHoverTimer);
@@ -715,8 +751,7 @@ document.addEventListener('click', function(e) {
 
 		stage.innerHTML = '<span style="font-size:11px;color:#64748B;">Rendering preview...</span>';
 		previewHoverTimer = setTimeout(function() {
-			fetch(item.file + '?t=' + Date.now(), { cache: 'no-store' })
-				.then(function(r) { return r.text(); })
+			loadTemplateXml(item)
 				.then(function(xmlText) {
 					var pg = getOffscreenPreviewGraph();
 					if (!pg) return;
@@ -750,7 +785,7 @@ document.addEventListener('click', function(e) {
 		}, 65);
 	}
 
-	var loadXmlIntoCanvas = function(xml, isBuiltin) {
+	var loadXmlIntoCanvas = function(xml, isBuiltin, options) {
 		if (!activeUi || !activeUi.editor || !activeUi.editor.graph) return;
 		var doc = mxUtils.parseXml(xml);
 		var graph = activeUi.editor.graph;
@@ -794,7 +829,7 @@ document.addEventListener('click', function(e) {
 				boxes.push(vertices[i]);
 			}
 		}
-		if (boxes.length > 0 && !isBuiltin) {
+		if (boxes.length > 0 && !isBuiltin && !(options && options.keepOrder)) {
 			graph.orderCells(false, boxes);
 			graph.refresh();
 		}
@@ -825,10 +860,22 @@ document.addEventListener('click', function(e) {
 			return;
 		}
 		if (!item.file) return;
-		fetch(item.file + '?t=' + Date.now(), { cache: 'no-store' })
-			.then(function(r) { return r.text(); })
-			.then(function(xml) { loadXmlIntoCanvas(xml, item.kind === 'builtin'); })
+		loadTemplateXml(item)
+			.then(function(xml) {
+				loadXmlIntoCanvas(xml, item.kind === 'builtin', { keepOrder: item.kind === 'blueprint' });
+				if (item.kind === 'blueprint' && activeUi.editor && typeof activeUi.editor.setFilename === 'function') {
+					activeUi.editor.setFilename(item.label + '.anexdraw');
+				}
+			})
 			.catch(function(err) { console.error('Failed to load template:', err); });
+	};
+
+	// Ask to save the current diagram before a template replaces it (AnexDraw document guard).
+	var applyTemplateSelect = handleTemplateSelect;
+	handleTemplateSelect = function(item) {
+		var guard = window.AnexDraw && window.AnexDraw.documentGuard;
+		if (!guard || !item || item.kind === 'action' || item.kind === 'studio-topo') return applyTemplateSelect(item);
+		return guard.run(item.label, function() { return applyTemplateSelect(item); });
 	};
 
 	var updateTemplateSummary = function() {
@@ -1222,19 +1269,20 @@ body.geEditor .geCollapsibleTitle {
 body.geEditor .geFormatSection button:not(.geColorBtn):not(.geStyleBtn):not(.geGraphStyleTile):not(.geOptionInfo):not(.geFormatSearchButton):not(.gePrimaryBtn),
 body.geEditor .geDialog button:not(.gePrimaryBtn):not(.geBtn):not(.geColorBtn):not(.geStyleBtn):not(.gePreviewTile):not(.gePreviewFormat):not(.geToastBtn):not(.geOptionInfo):not(.geButton),
 body.geEditor .mxWindow button:not(.gePrimaryBtn):not(.geBtn):not(.geColorBtn):not(.geStyleBtn):not(.geButton) {
-	background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%) !important;
-	border: 1px solid rgba(148, 163, 184, 0.42) !important;
-	box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 4px rgba(15, 23, 42, 0.06) !important;
-	color: #0F172A !important;
-	border-radius: 7px !important;
+	background: var(--ax-sheen), var(--ax-neutral-fill) !important;
+	border: 1px solid var(--ax-line) !important;
+	box-shadow: var(--ax-shadow-neutral) !important;
+	color: var(--ax-ink) !important;
+	border-radius: var(--ax-radius-sm) !important;
 	font-weight: 500;
 }
 body.geEditor .geFormatSection button:not(.geColorBtn):not(.geStyleBtn):not(.geGraphStyleTile):not(.geOptionInfo):not(.geFormatSearchButton):not(.gePrimaryBtn):hover:not([disabled]),
 body.geEditor .geDialog button:not(.gePrimaryBtn):not(.geBtn):not(.geColorBtn):not(.geStyleBtn):not(.gePreviewTile):not(.gePreviewFormat):not(.geToastBtn):not(.geOptionInfo):not(.geButton):hover:not([disabled]),
 body.geEditor .mxWindow button:not(.gePrimaryBtn):not(.geBtn):not(.geColorBtn):not(.geStyleBtn):not(.geButton):hover:not([disabled]) {
-	background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%) !important;
+	background: var(--ax-sheen), var(--ax-neutral-fill-hover) !important;
 	border-color: rgba(2, 132, 199, 0.48) !important;
-	color: #0369A1 !important;
+	box-shadow: var(--ax-shadow-neutral-hover) !important;
+	color: var(--ax-brand-strong) !important;
 }
 body.geEditor .geFormatSection button[disabled],
 body.geEditor .geBtn[disabled] {
@@ -1270,35 +1318,35 @@ body.geEditor .geGraphStyleName {
 }
 body.geEditor .geBtn,
 body.geEditor button.geBtn {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.95) 100%) !important;
-	border: 1px solid rgba(148, 163, 184, 0.36) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 2px 8px rgba(15, 23, 42, 0.06) !important;
-	color: #0F172A !important;
-	border-radius: 9px !important;
-	transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+	background: var(--ax-sheen), var(--ax-neutral-fill) !important;
+	border: 1px solid var(--ax-line) !important;
+	box-shadow: var(--ax-shadow-neutral) !important;
+	color: var(--ax-ink) !important;
+	border-radius: var(--ax-radius) !important;
+	transition: background 0.18s var(--ax-ease), box-shadow 0.18s var(--ax-ease), border-color 0.18s var(--ax-ease), transform 0.18s var(--ax-ease) !important;
 }
 body.geEditor .geBtn:hover:not([disabled]),
 body.geEditor button.geBtn:hover:not([disabled]) {
-	background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%) !important;
+	background: var(--ax-sheen), var(--ax-neutral-fill-hover) !important;
 	border-color: rgba(2, 132, 199, 0.45) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 4px 14px rgba(2, 132, 199, 0.14) !important;
+	box-shadow: var(--ax-shadow-neutral-hover) !important;
 	transform: translateY(-0.5px);
 }
 body.geEditor .gePrimaryBtn,
 body.geEditor .geBtn.gePrimaryBtn,
 body.geEditor button.gePrimaryBtn {
-	background: linear-gradient(180deg, #38BDF8 0%, #0284C7 52%, #0369A1 100%) !important;
-	border: 1px solid rgba(2, 132, 199, 0.65) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 16px rgba(2, 132, 199, 0.24) !important;
+	background: var(--ax-primary-sheen), var(--ax-primary-fill) !important;
+	border: 1px solid rgba(3, 105, 161, 0.7) !important;
+	box-shadow: var(--ax-shadow-primary) !important;
 	color: #FFFFFF !important;
-	border-radius: 9px !important;
+	border-radius: var(--ax-radius) !important;
 }
 body.geEditor .gePrimaryBtn:hover:not([disabled]),
 body.geEditor .geBtn.gePrimaryBtn:hover:not([disabled]),
 body.geEditor button.gePrimaryBtn:hover:not([disabled]) {
-	background: linear-gradient(180deg, #7DD3FC 0%, #0EA5E9 48%, #0284C7 100%) !important;
-	border-color: #0284C7 !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 22px rgba(2, 132, 199, 0.32) !important;
+	background: var(--ax-primary-sheen), var(--ax-primary-fill-hover) !important;
+	border-color: var(--ax-brand) !important;
+	box-shadow: var(--ax-shadow-primary-hover) !important;
 }
 body.geEditor input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]),
 body.geEditor select,
