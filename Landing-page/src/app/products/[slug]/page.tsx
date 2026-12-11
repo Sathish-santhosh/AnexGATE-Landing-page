@@ -74,11 +74,11 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                     key={item.src}
                     className="rounded-xl bg-white/95 border border-slate-200/80 overflow-hidden shadow-sm flex flex-col"
                   >
-                    <div className="h-56 sm:h-64 p-3 flex items-center justify-center bg-gradient-to-b from-white to-slate-50/80">
+                    <div className="h-56 sm:h-64 p-3 flex items-center justify-center bg-gradient-to-b from-white to-[#EEF4FC]/85">
                       <img
                         src={item.src}
                         alt={item.caption}
-                        className="max-h-full max-w-full object-contain rounded-lg"
+                        className="light-theme-product-img max-h-full max-w-full object-contain rounded-lg"
                       />
                     </div>
                     <div className="px-3.5 py-2.5 border-t border-slate-200/70 bg-sky-50/40 text-xs text-slate-700 leading-snug">

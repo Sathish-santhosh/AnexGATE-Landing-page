@@ -8,13 +8,15 @@ import { ArrowRight, ShieldCheck, Router, Cpu, Activity } from 'lucide-react';
 const HERO_SLIDES = [
   {
     src: '/Hero/hero-1.jpeg',
-    alt: 'AnexGATE highway EV charging infrastructure with solar canopies',
-    objectPosition: 'object-[center_62%]',
+    alt: 'AnexGATE highway EV charging infrastructure protected by solar-powered edge networking',
   },
   {
     src: '/Hero/hero-2.jpeg',
     alt: 'AnexGATE enterprise data center corridor with illuminated server racks',
-    objectPosition: 'object-[center_45%]',
+  },
+  {
+    src: '/Hero/hero-3.jpeg',
+    alt: 'AnexGATE secure retail and financial enterprise network connectivity',
   },
 ];
 
@@ -50,13 +52,55 @@ export default function Hero() {
   return (
     <section
       ref={heroRef}
-      className="relative overflow-hidden bg-[#F4F8FD] gradient-hero-glow border-b border-slate-200/80 lg:min-h-[640px] flex flex-col lg:flex-row lg:items-center"
+      className="relative overflow-hidden bg-[#F4F8FD] gradient-hero-glow border-b border-slate-200/80 lg:min-h-[600px] xl:min-h-[680px] flex flex-col lg:flex-row lg:items-center"
     >
-      <div className="pointer-events-none absolute inset-0 cyber-grid opacity-70" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 cyber-grid opacity-60" aria-hidden="true" />
+
+      {/* 16:9 Responsive Background Crossfade */}
+      <div
+        className="order-2 lg:order-none relative w-full aspect-video lg:aspect-auto lg:absolute lg:inset-0 overflow-hidden pointer-events-none select-none z-10"
+        aria-hidden="true"
+      >
+        {HERO_SLIDES.map((slide, index) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            className={`light-theme-hero-img absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
+              index === activeImage ? 'opacity-70' : 'opacity-0'
+            }`}
+          />
+        ))}
+
+        {/* Soft Light-Theme Wash & Feather Scrims */}
+        <div
+          className="absolute inset-0 bg-[#F4F8FD]/25"
+        />
+        <div
+          className="absolute inset-x-0 top-0 h-14 lg:hidden"
+          style={{
+            background: 'linear-gradient(to bottom, #F4F8FD 0%, rgba(244,248,253,0.6) 50%, transparent 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-16"
+          style={{
+            background:
+              'linear-gradient(to top, rgba(244,248,253,0.88) 0%, rgba(244,248,253,0.3) 55%, transparent 100%)',
+          }}
+        />
+        <div
+          className="hidden lg:block absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(244,248,253,0.96) 0%, rgba(244,248,253,0.90) 38%, rgba(244,248,253,0.58) 58%, rgba(244,248,253,0.14) 78%, transparent 100%)',
+          }}
+        />
+      </div>
 
       {/* Left-aligned Light-Theme Content */}
-      <div className="relative z-20 w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 pt-14 pb-6 sm:pt-16 sm:pb-8 lg:py-24">
-        <div className="max-w-2xl space-y-6 text-left">
+      <div className="order-1 lg:order-none relative z-20 w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 pt-12 pb-6 sm:pt-14 sm:pb-8 lg:py-24 pointer-events-none">
+        <div className="max-w-2xl space-y-6 text-left pointer-events-auto">
           <h1 className="hero-stagger text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
             Understanding networks,{' '}
             <span className="bg-gradient-to-r from-[#1E3A8A] via-[#4F46E5] to-[#7C3AED] bg-clip-text text-transparent">
@@ -104,44 +148,6 @@ export default function Hero() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Responsive 2-image crossfade blended cleanly into light background */}
-      <div
-        className="relative w-full h-[300px] sm:h-[400px] md:h-[440px] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%] lg:h-full overflow-hidden pointer-events-none select-none z-10"
-        aria-hidden="true"
-      >
-        {HERO_SLIDES.map((slide, index) => (
-          <img
-            key={slide.src}
-            src={slide.src}
-            alt={slide.alt}
-            className={`absolute inset-0 w-full h-full object-cover ${slide.objectPosition} transition-opacity duration-1000 ease-in-out ${
-              index === activeImage ? 'opacity-95' : 'opacity-0'
-            }`}
-          />
-        ))}
-
-        {/* Soft Light-Theme Feather Scrims */}
-        <div
-          className="absolute inset-x-0 top-0 h-16 lg:hidden"
-          style={{
-            background: 'linear-gradient(to bottom, #F4F8FD 0%, rgba(244,248,253,0.65) 45%, transparent 100%)',
-          }}
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-16"
-          style={{
-            background: 'linear-gradient(to top, rgba(244,248,253,0.9) 0%, rgba(244,248,253,0.35) 55%, transparent 100%)',
-          }}
-        />
-        <div
-          className="hidden lg:block absolute inset-y-0 left-0 w-1/2"
-          style={{
-            background:
-              'linear-gradient(to right, #F4F8FD 0%, rgba(244,248,253,0.9) 28%, rgba(244,248,253,0.35) 62%, transparent 100%)',
-          }}
-        />
       </div>
     </section>
   );
