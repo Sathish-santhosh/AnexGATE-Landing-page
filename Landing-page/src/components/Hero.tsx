@@ -26,6 +26,10 @@ const HERO_SLIDES = [
     src: '/Hero/hero-5.jpeg',
     alt: 'AnexGATE secure Industrial network connectivity',
   },
+  {
+    src: '/Hero/hero-6.jpeg',
+    alt: 'AnexGATE secure Jewellery network connectivity',
+  },
 ];
 
 export default function Hero() {
