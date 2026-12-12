@@ -26,8 +26,17 @@ export default function HomeExperience() {
     ScrollTrigger.config({ ignoreMobileResize: true });
 
     const ctx = gsap.context(() => {
+      // Skip tweens whose target or trigger is not on the page (some sections are switched off),
+      // instead of creating dead ScrollTriggers and console warnings.
+      const fromIf = (selector: string, vars: gsap.TweenVars) => {
+        const trigger = (vars.scrollTrigger as { trigger?: unknown } | undefined)?.trigger;
+        if (!document.querySelector(selector)) return;
+        if (typeof trigger === 'string' && !document.querySelector(trigger)) return;
+        gsap.from(selector, vars);
+      };
+
       // Section 2: Manifesto clip unveil + staggered monolith pillars
-      gsap.from('.trust-manifesto', {
+      fromIf('.trust-manifesto', {
         x: -22,
         opacity: 0,
         duration: 0.42,
@@ -35,7 +44,7 @@ export default function HomeExperience() {
         clearProps: 'transform,opacity',
         scrollTrigger: { trigger: '.trust-manifesto', start: 'top 92%', once: true, fastScrollEnd: true },
       });
-      gsap.from('.trust-pillar', {
+      fromIf('.trust-pillar', {
         y: 16,
         opacity: 0,
         duration: 0.36,
@@ -46,7 +55,7 @@ export default function HomeExperience() {
       });
 
       // Section 3: 3D perspective tilt-in Console
-      gsap.from('.cap-console', {
+      fromIf('.cap-console', {
         rotateX: 5,
         y: 22,
         opacity: 0,
@@ -57,7 +66,7 @@ export default function HomeExperience() {
       });
 
       // Section 4: Diagonal staggered rack-blade cascade
-      gsap.from('.product-blade', {
+      fromIf('.product-blade', {
         y: 20,
         x: -10,
         scale: 0.98,
@@ -70,7 +79,7 @@ export default function HomeExperience() {
       });
 
       // Section 5: Opposing split entrance for Industry index & Dossier
-      gsap.from('.ind-rail-left', {
+      fromIf('.ind-rail-left', {
         x: -24,
         opacity: 0,
         duration: 0.42,
@@ -78,7 +87,7 @@ export default function HomeExperience() {
         clearProps: 'transform,opacity',
         scrollTrigger: { trigger: '#industries', start: 'top 90%', once: true, fastScrollEnd: true },
       });
-      gsap.from('.ind-dossier-right', {
+      fromIf('.ind-dossier-right', {
         x: 24,
         opacity: 0,
         duration: 0.42,
@@ -88,7 +97,7 @@ export default function HomeExperience() {
       });
 
       // Section 6: Depth scale reveal for NOC Deck
-      gsap.from('.noc-deck', {
+      fromIf('.noc-deck', {
         scale: 0.97,
         y: 18,
         opacity: 0,
@@ -99,7 +108,7 @@ export default function HomeExperience() {
       });
 
       // Section 7: Stepped cascading upward reveal for Learning Lab tiles
-      gsap.from('.lab-step-tile', {
+      fromIf('.lab-step-tile', {
         y: 26,
         opacity: 0,
         duration: 0.4,
@@ -132,7 +141,7 @@ export default function HomeExperience() {
       });
 
       // Section 10: Sequential left-to-right ledger wipe
-      gsap.from('.ledger-row-item', {
+      fromIf('.ledger-row-item', {
         x: -18,
         opacity: 0,
         duration: 0.34,
@@ -155,7 +164,7 @@ export default function HomeExperience() {
       });
 
       // Section 11: Final CTA depth focus
-      gsap.from('.cta-horizon', {
+      fromIf('.cta-horizon', {
         scale: 0.98,
         y: 16,
         opacity: 0,

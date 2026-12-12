@@ -28,12 +28,12 @@
 			label: 'Save from the prompt to',
 			type: 'select',
 			options: [
-				['recent', 'AnexDraw library (Recent)'],
-				['download', 'Download .anexdraw file'],
-				['both', 'Library + download'],
+				['both', 'Downloads/AnexDraw folder + Recent'],
+				['download', 'Downloads/AnexDraw folder only'],
+				['recent', 'AnexDraw library (Recent) only'],
 			],
 			section: 'Files',
-			default: 'recent',
+			default: 'both',
 			order: 31,
 		});
 
@@ -285,7 +285,9 @@
 			}
 
 			this.markClean();
-			this.toast(target === 'download' ? 'Downloaded ' + title + '.anexdraw' : 'Saved "' + title + '" to Recent');
+			if (target === 'recent') {
+				this.toast('Saved "' + title + '" to Recent');
+			}
 
 			return Promise.resolve();
 		}

@@ -1,0 +1,234 @@
+﻿/*
+ * AnexDRAW UX & performance overrides (loaded after the other AnexDRAW sheets).
+ */
+
+/* ---------------------------------------------------------------- performance
+ * backdrop-filter blur on ~20 panels (several float over the canvas) forced the
+ * browser to re-blur on every canvas repaint (flow animation, pan, drag). The
+ * panels are already 90%+ opaque, so a solid background looks the same.
+ */
+body.geEditor *,
+body.geEditor *::before,
+body.geEditor *::after {
+	-webkit-backdrop-filter: none !important;
+	backdrop-filter: none !important;
+}
+
+/* Flow animation pauses while the user drags, pans or zooms (see ux-tweaks.js). */
+body.anex-interacting .geDiagramContainer svg path {
+	animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.geEditor .anex-left-rail svg *,
+	body.geEditor .anex-dock-ico svg * {
+		animation: none !important;
+	}
+}
+
+/* ------------------------------------------------------------------ toolbar
+ * Keep only Undo, Redo, Connection, Waypoints and Pen (Freehand). Zoom lives in
+ * the minimap bar; delete / front / back / fill / line / shadow in the Edit tab;
+ * shapes & table in Elements; auto-layout in the Layout tab.
+ */
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > .geSeparator,
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > .geZoomInput,
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="View"],
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="Zoom"],
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="Delete"],
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="To Front"],
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="To Back"],
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="Fill"],
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="Line Color"],
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="Shadow"],
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="Insert"],
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="Shapes"],
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="Table"],
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="Layout"] {
+	display: none !important;
+}
+
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="Connection"],
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="Freehand"] {
+	margin-left: 14px !important;
+	position: relative;
+}
+
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="Connection"]::before,
+.geToolbarContainer .geToolbar:not(.geToolbarEnd) > a.geButton[title^="Freehand"]::before {
+	content: '';
+	position: absolute;
+	left: -8px;
+	top: 6px;
+	bottom: 6px;
+	width: 1px;
+	background: rgba(148, 163, 184, 0.45);
+}
+
+/* ------------------------------------------------------- top-right buttons */
+#anex-topbar-save,
+#anex-topbar-export {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 6px;
+	height: 30px;
+	padding: 0 14px !important;
+	margin: 0 6px 0 0 !important;
+	border-radius: 10px !important;
+	font: 600 13px/1 'Inter', 'Segoe UI', sans-serif !important;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+#anex-topbar-save svg,
+#anex-topbar-export svg {
+	flex-shrink: 0;
+}
+
+.anex-topbar-btn--ghost,
+#anex-menubar-print-btn.anex-topbar-btn--ghost {
+	background: #FFFFFF !important;
+	color: #0369A1 !important;
+	border: 1px solid rgba(2, 132, 199, 0.35) !important;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+}
+
+.anex-topbar-btn--ghost:hover {
+	background: #F0F9FF !important;
+}
+
+.anex-ux-menu {
+	position: fixed;
+	z-index: 20000;
+	min-width: 248px;
+	padding: 6px;
+	border-radius: 12px;
+	border: 1px solid rgba(148, 163, 184, 0.3);
+	background: #FFFFFF;
+	box-shadow: 0 18px 44px rgba(15, 23, 42, 0.18);
+	font-family: 'Inter', 'Segoe UI', sans-serif;
+	animation: anexUxPop 0.12s ease-out;
+}
+
+.anex-ux-menu-item {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	width: 100%;
+	padding: 7px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: #0F172A;
+	text-align: left;
+	cursor: pointer;
+}
+
+.anex-ux-menu-item b {
+	font-size: 12.5px;
+	font-weight: 600;
+}
+
+.anex-ux-menu-item small {
+	font-size: 11px;
+	color: #64748B;
+}
+
+.anex-ux-menu-item:hover,
+.anex-ux-menu-item:focus-visible {
+	background: #E0F2FE;
+	outline: none;
+}
+
+.anex-ux-menu-sep {
+	height: 1px;
+	margin: 5px 6px;
+	background: rgba(148, 163, 184, 0.3);
+}
+
+@keyframes anexUxPop {
+	from { opacity: 0; transform: translateY(-4px); }
+	to { opacity: 1; transform: none; }
+}
+
+/* ----------------------------------------------------------------- tooltip */
+#anex-ux-tip {
+	position: fixed;
+	z-index: 30000;
+	max-width: 240px;
+	padding: 6px 9px;
+	border-radius: 8px;
+	background: #0F172A;
+	color: #F8FAFC;
+	font: 500 11.5px/1.4 'Inter', 'Segoe UI', sans-serif;
+	box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(2px);
+	transition: opacity 0.12s ease, transform 0.12s ease;
+	visibility: hidden;
+}
+
+#anex-ux-tip.show {
+	opacity: 1;
+	transform: none;
+	visibility: visible;
+}
+
+/* ---------------------------------------------- Edit tab: sticky previews
+ * The image / text preview stays at the top while you scroll through that
+ * card's controls, and scrolls away once you scroll past the card.
+ */
+.anex-edit-scroll .anex-img-studio .anex-img-stage,
+.anex-edit-scroll .anex-etxt-preview {
+	position: sticky;
+	top: 0;
+	z-index: 6;
+	box-shadow: 0 -10px 0 #FFFFFF, 0 8px 16px -6px rgba(15, 23, 42, 0.18);
+}
+
+.anex-etxt-preview {
+	border-radius: 11px;
+	border: 1px solid rgba(148, 163, 184, 0.32);
+	background: #F8FAFC;
+	padding: 6px;
+}
+
+.anex-etxt-preview-label {
+	font: 700 9.5px/1 'Inter', 'Segoe UI', sans-serif;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #64748B;
+	margin: 1px 2px 5px;
+}
+
+.anex-etxt-preview-text {
+	min-height: 34px;
+	max-height: 96px;
+	overflow: hidden;
+	padding: 8px 10px;
+	border-radius: 8px;
+	border: 1px dashed rgba(2, 132, 199, 0.35);
+	white-space: pre-wrap;
+	word-break: break-word;
+	line-height: 1.25;
+}
+
+/* Fullscreen: use the whole screen. */
+body.anex-is-fullscreen {
+	overflow: hidden;
+}
+
+/* Share is not used in AnexDRAW (draw.io re-shows it, so hide by class). */
+.anex-hide-share {
+	display: none !important;
+}
+
+/* draw.io's filename strip overlaps the right-hand menubar buttons. */
+#anex-topbar-save,
+#anex-topbar-export,
+#anex-menubar-print-btn {
+	position: relative;
+	z-index: 3;
+}

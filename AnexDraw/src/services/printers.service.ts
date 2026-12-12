@@ -5,6 +5,16 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
+import {
+  describeBlockingState,
+  ippGetPrinterAttributes,
+  ippPrintJob,
+  PWG_MEDIA,
+  resolvePwgMedia,
+  type IppAttributes,
+  type IppTarget,
+  type IppValue,
+} from './ipp-client';
 
 const execFileAsync = promisify(execFile);
 
@@ -18,10 +28,23 @@ export interface PrinterInfo {
   isVirtual: boolean;
   isOnline: boolean;
   status: string;
+  /** Why the printer cannot print right now (not connected, needs attention…), when known. */
+  statusReason?: string;
   portName: string;
   driverName: string;
   paperSizes: string[];
   resolutions: string[];
+}
+
+/** Result of the pre-print health probe (spooler state + network reachability). */
+export interface PrinterHealth {
+  name: string;
+  ready: boolean;
+  status: string;
+  reason?: string;
+  host?: string;
+  port?: number;
+  reachable?: boolean | null;
 }
 
 export interface PrinterEnvironmentInfo {
@@ -57,6 +80,8 @@ export interface PrintJobResult {
   paperSize: string;
   landscape: boolean;
   documentName: string;
+  /** 'ipp' = page sent straight to the printer over the network; 'spooler' = through the Windows/CUPS driver. */
+  via?: 'ipp' | 'spooler';
 }
 
 const VIRTUAL_PRINTER_RE = /(microsoft print to pdf|onenote|xps document writer|fax|pdf24|foxit|cute\s*pdf|adobe pdf)/i;
@@ -79,7 +104,15 @@ interface CachedPrinterDetails {
   resolutions?: string[];
   updatedAt: number;
   capabilitiesProbed?: boolean;
+  healthReady?: boolean;
+  healthStatus?: string;
+  healthReason?: string;
+  healthAt?: number;
 }
+
+const HEALTH_CACHE_TTL_MS = 60 * 1000;
+const PRINT_SPOOL_TIMEOUT_MS = 25 * 1000;
+let healthWarmupInFlight: Promise<void> | null = null;
 
 const printerDetailsCache = new Map<string, CachedPrinterDetails>();
 let statusWarmupInFlight: Promise<void> | null = null;
@@ -190,6 +223,117 @@ foreach ($name in [System.Drawing.Printing.PrinterSettings]::InstalledPrinters) 
   } catch {}
 }
 @($list) | ConvertTo-Json -Depth 4 -Compress
+`.trim();
+
+// Printer health: spooler state + can we actually reach the device on the network?
+// Printing to an unreachable WSD / IPP / TCP printer makes the Windows driver pop up a
+// native "Waiting for printer connection..." dialog on the server, so we check first.
+// ANEX_PRINTER_NAME limits the probe to one printer (pre-print check); empty = all.
+const PS_PRINTER_HEALTH = `
+$ErrorActionPreference = 'SilentlyContinue'
+$only = $env:ANEX_PRINTER_NAME
+# LocalPrintServer and the registry are fast; Get-Printer / Get-PnpDeviceProperty take seconds.
+Add-Type -AssemblyName System.Printing
+$lps = New-Object System.Printing.LocalPrintServer
+$printers = @()
+foreach ($q in $lps.GetPrintQueues()) {
+  if ($only -and $q.Name -ne $only) { continue }
+  $portName = ''
+  try { $portName = [string]$q.QueuePort.Name } catch {}
+  $flags = @(([string]$q.QueueStatus) -split ',\\s*' | Where-Object { $_ -and $_ -ne 'None' })
+  $printers += [PSCustomObject]@{ Name = $q.Name; PortName = $portName; Flags = $flags }
+}
+$tcpPortsKey = 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Print\\Monitors\\Standard TCP/IP Port\\Ports\\'
+$wsdLoc = @{}
+foreach ($k in @(Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\SWD\\DAFWSDProvider\\*')) {
+  if ($k.LocationInformation) { $wsdLoc[([string]$k.PSChildName).ToLower()] = [string]$k.LocationInformation }
+}
+$bad = @{
+  'Offline' = 'Printer is offline. Turn it on and check its cable / Wi-Fi.'
+  'NotAvailable' = 'Printer is not available. Turn it on and connect it to the same network.'
+  'UserIntervention' = 'Printer needs attention: it is not connected or is asking for help (paper, toner, door or Wi-Fi). Check the printer.'
+  'Error' = 'Printer reports an error. Check the printer display.'
+  'PaperJam' = 'Paper jam. Clear the jam and try again.'
+  'PaperOut' = 'Printer is out of paper.'
+  'PaperProblem' = 'Paper problem. Check the tray.'
+  'DoorOpen' = 'Printer door is open.'
+  'NoToner' = 'Printer is out of toner / ink.'
+  'OutOfMemory' = 'Printer is out of memory.'
+  'Paused' = 'Printer queue is paused. Resume it in Windows Printers settings.'
+}
+$rows = @()
+foreach ($p in $printers) {
+  $target = $null
+  $port = $null
+  if ($p.PortName -and $p.PortName -notlike 'WSD-*' -and $p.PortName -notmatch '[:/\\\\]') {
+    $tcp = Get-ItemProperty ($tcpPortsKey + $p.PortName)
+    if ($tcp) {
+      $hostAddr = if ($tcp.HostName) { [string]$tcp.HostName } else { [string]$tcp.IPAddress }
+      if ($hostAddr) { $port = [PSCustomObject]@{ PrinterHostAddress = $hostAddr; PortNumber = $tcp.PortNumber } }
+    }
+  }
+  if ($p.PortName -like 'WSD-*') {
+    $pnp = Get-ItemProperty ('HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Print\\Printers\\' + $p.Name + '\\PnPData')
+    if ($pnp -and $pnp.DeviceContainerId) {
+      $guid = (New-Object Guid (,[byte[]]$pnp.DeviceContainerId)).ToString().ToLower()
+      $loc = $wsdLoc['urn:uuid:' + $guid]
+      if ($loc) { try { $u = [Uri]([string]$loc); $target = @{ host = $u.DnsSafeHost; port = $u.Port } } catch {} }
+    }
+  } elseif ($port -and $port.PrinterHostAddress) {
+    $pn = 9100
+    if ($port.PortNumber) { $pn = [int]$port.PortNumber }
+    $target = @{ host = [string]$port.PrinterHostAddress; port = $pn }
+  } elseif ($p.PortName -match '^(https?|ipps?)://') {
+    try { $u = [Uri]$p.PortName; $pn = $u.Port; if ($pn -le 0) { $pn = 631 }; $target = @{ host = $u.DnsSafeHost; port = $pn } } catch {}
+  }
+  $client = $null
+  $task = $null
+  if ($target -and $target.host) {
+    $client = New-Object System.Net.Sockets.TcpClient
+    try {
+      $ip = $null
+      if ([System.Net.IPAddress]::TryParse([string]$target.host, [ref]$ip)) {
+        $client = New-Object System.Net.Sockets.TcpClient($ip.AddressFamily)
+        $task = $client.ConnectAsync($ip, [int]$target.port)
+      } else {
+        $task = $client.ConnectAsync([string]$target.host, [int]$target.port)
+      }
+    } catch { $task = $null }
+  }
+  $rows += [PSCustomObject]@{ p = $p; target = $target; client = $client; task = $task }
+}
+$deadline = [DateTime]::UtcNow.AddMilliseconds(1800)
+$out = @()
+foreach ($r in $rows) {
+  $reachable = $null
+  if ($r.target) {
+    $reachable = $false
+    if ($r.task) {
+      $left = [int][Math]::Max(0, ($deadline - [DateTime]::UtcNow).TotalMilliseconds)
+      try { if ($r.task.Wait($left) -and $r.client.Connected) { $reachable = $true } } catch {}
+    }
+    try { $r.client.Dispose() } catch {}
+  }
+  $status = 'Normal'
+  $reason = $null
+  foreach ($f in $r.p.Flags) {
+    if ($bad.ContainsKey($f)) { $status = $f; $reason = $bad[$f]; break }
+  }
+  if ($reachable -eq $false) {
+    $reason = 'Printer is not connected: it cannot be reached on the network (' + $r.target.host + '). Turn it on and connect it to the same Wi-Fi / LAN as this computer, then click Scan.'
+    $status = 'Not connected'
+  }
+  $out += [PSCustomObject]@{
+    name = $r.p.Name
+    ready = (-not $reason)
+    status = $(if ($status -eq 'Normal') { 'Ready' } elseif ($status -eq 'UserIntervention') { 'Needs attention' } else { $status })
+    reason = $reason
+    host = $(if ($r.target) { [string]$r.target.host } else { $null })
+    port = $(if ($r.target) { [int]$r.target.port } else { $null })
+    reachable = $reachable
+  }
+}
+@($out) | ConvertTo-Json -Depth 3 -Compress
 `.trim();
 
 // Native WPF XPS print pipeline (cleanly supports v4 Microsoft IPP Class Drivers without GDI-to-XPS banding corruption)
@@ -458,6 +602,68 @@ try {
 }
 `.trim();
 
+// Composes the exact physical sheet (portrait media, landscape content pre-rotated, margins,
+// fit) as one JPEG, so the printer receives a finished page and no driver can rescale it.
+const PS_RENDER_PAGE_JPEG = `
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Drawing
+$inv = [System.Globalization.CultureInfo]::InvariantCulture
+$pageWmm = [double]::Parse($env:ANEX_PAGE_W_MM, $inv)
+$pageHmm = [double]::Parse($env:ANEX_PAGE_H_MM, $inv)
+$dpi = [int]$env:ANEX_DPI
+$marginMm = [double]::Parse($env:ANEX_MARGIN_MM, $inv)
+$isLandscape = ($env:ANEX_LANDSCAPE -eq '1')
+$fitToPage = ($env:ANEX_FIT -ne '0')
+$maxBytes = [long]$env:ANEX_MAX_BYTES
+
+$pageW = [int][Math]::Round($pageWmm / 25.4 * $dpi)
+$pageH = [int][Math]::Round($pageHmm / 25.4 * $dpi)
+$marginPx = $marginMm / 25.4 * $dpi
+
+$src = [System.Drawing.Image]::FromFile($env:ANEX_IMAGE_PATH)
+$img = New-Object System.Drawing.Bitmap($src.Width, $src.Height, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+$g0 = [System.Drawing.Graphics]::FromImage($img)
+$g0.Clear([System.Drawing.Color]::White)
+$g0.DrawImage($src, 0, 0, $src.Width, $src.Height)
+$g0.Dispose()
+$src.Dispose()
+if ($isLandscape) { $img.RotateFlip([System.Drawing.RotateFlipType]::Rotate270FlipNone) }
+
+$page = New-Object System.Drawing.Bitmap($pageW, $pageH, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+$page.SetResolution($dpi, $dpi)
+$g = [System.Drawing.Graphics]::FromImage($page)
+$g.Clear([System.Drawing.Color]::White)
+$g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+$g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+$g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+
+$availW = [Math]::Max(10.0, $pageW - 2.0 * $marginPx)
+$availH = [Math]::Max(10.0, $pageH - 2.0 * $marginPx)
+$fitRatio = [Math]::Min($availW / $img.Width, $availH / $img.Height)
+$ratio = if ($fitToPage) { $fitRatio } else { [Math]::Min($fitRatio, $dpi / 96.0) }
+$w = [Math]::Max(1.0, $img.Width * $ratio)
+$h = [Math]::Max(1.0, $img.Height * $ratio)
+$x = ($pageW - $w) / 2.0
+$y = ($pageH - $h) / 2.0
+$attrs = New-Object System.Drawing.Imaging.ImageAttributes
+$attrs.SetWrapMode([System.Drawing.Drawing2D.WrapMode]::TileFlipXY)
+$dest = New-Object System.Drawing.Rectangle([int][Math]::Round($x), [int][Math]::Round($y), [int][Math]::Round($w), [int][Math]::Round($h))
+$g.DrawImage($img, $dest, 0, 0, $img.Width, $img.Height, [System.Drawing.GraphicsUnit]::Pixel, $attrs)
+$g.Dispose()
+$img.Dispose()
+
+$codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' } | Select-Object -First 1
+foreach ($q in @(92, 85, 75, 60)) {
+  $ep = New-Object System.Drawing.Imaging.EncoderParameters(1)
+  $ep.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter([System.Drawing.Imaging.Encoder]::Quality, [long]$q)
+  $page.Save($env:ANEX_OUT_PATH, $codec, $ep)
+  $ep.Dispose()
+  if ($maxBytes -le 0 -or (Get-Item $env:ANEX_OUT_PATH).Length -le $maxBytes) { break }
+}
+$page.Dispose()
+[Console]::Out.Write($pageW.ToString() + 'x' + $pageH.ToString() + '@' + $dpi.ToString())
+`.trim();
+
 function encodePowershellScript(script: string): string {
   return Buffer.from(script, 'utf16le').toString('base64');
 }
@@ -471,10 +677,50 @@ function isRunningInContainer(): boolean {
   }
 }
 
+/** Spooler state + network reachability for one printer (or all when name is omitted). Windows only. */
+export async function probePrinterHealth(name?: string): Promise<PrinterHealth[]> {
+  const { stdout } = await execFileAsync(
+    'powershell.exe',
+    ['-NoProfile', '-NonInteractive', '-EncodedCommand', encodePowershellScript(PS_PRINTER_HEALTH)],
+    { timeout: 15000, maxBuffer: 2 * 1024 * 1024, env: { ...process.env, ANEX_PRINTER_NAME: name || '' } }
+  );
+  const trimmed = String(stdout || '').trim();
+  if (!trimmed) return [];
+  const parsed = JSON.parse(trimmed) as PrinterHealth[] | PrinterHealth;
+  const rows = (Array.isArray(parsed) ? parsed : [parsed]).filter((row) => row && typeof row.name === 'string');
+  const now = Date.now();
+  for (const row of rows) {
+    const prev = printerDetailsCache.get(row.name);
+    printerDetailsCache.set(row.name, {
+      ...prev,
+      updatedAt: prev?.updatedAt ?? 0,
+      healthReady: row.ready !== false,
+      healthStatus: row.status || undefined,
+      healthReason: row.reason || undefined,
+      healthAt: now,
+    });
+  }
+  return rows;
+}
+
+function scheduleHealthWarmup(): void {
+  if (process.platform !== 'win32' || process.env.VITEST || process.env.NODE_ENV === 'test' || healthWarmupInFlight) {
+    return;
+  }
+  healthWarmupInFlight = probePrinterHealth()
+    .then(() => undefined)
+    .catch(() => undefined)
+    .finally(() => {
+      healthWarmupInFlight = null;
+    });
+}
+
 function scheduleWarmups(): void {
   if (process.platform !== 'win32' || process.env.VITEST || process.env.NODE_ENV === 'test') {
     return;
   }
+
+  scheduleHealthWarmup();
 
   if (!statusWarmupInFlight) {
     statusWarmupInFlight = execFileAsync(
@@ -590,10 +836,14 @@ async function listWindowsPrintersFast(): Promise<PrinterInfo[]> {
     if (!isFresh || !cached?.capabilitiesProbed) {
       needsWarmup = true;
     }
+    if (!cached?.healthAt || now - cached.healthAt > HEALTH_CACHE_TTL_MS) {
+      scheduleHealthWarmup();
+    }
 
     const isVirtual = VIRTUAL_PRINTER_RE.test(name);
     const inferredColor = !MONO_PRINTER_RE.test(name);
-    const isOnline = cached?.isOnline !== undefined ? cached.isOnline : true;
+    const healthBlocked = cached?.healthReady === false;
+    const isOnline = !healthBlocked && (cached?.isOnline !== undefined ? cached.isOnline : true);
 
     return {
       name,
@@ -604,7 +854,8 @@ async function listWindowsPrintersFast(): Promise<PrinterInfo[]> {
       isValid: cached?.isValid !== undefined ? cached.isValid : isOnline,
       isVirtual,
       isOnline,
-      status: cached?.status || (isOnline ? 'Ready' : 'Offline'),
+      status: healthBlocked ? cached?.healthStatus || 'Not ready' : cached?.status || (isOnline ? 'Ready' : 'Offline'),
+      statusReason: healthBlocked ? cached?.healthReason : undefined,
       portName: cached?.portName || portHintMap.get(name) || '',
       driverName: cached?.driverName || '',
       paperSizes: cached?.paperSizes && cached.paperSizes.length > 0 ? cached.paperSizes : ['A4', 'Letter', 'Legal', 'A3'],
@@ -663,8 +914,20 @@ async function listCupsPrinters(): Promise<PrinterInfo[]> {
   }
 }
 
-export async function listSystemPrintersWithEnvironment(): Promise<PrintersDiscoveryResult> {
+export async function listSystemPrintersWithEnvironment(options: { refreshHealth?: boolean } = {}): Promise<PrintersDiscoveryResult> {
   const startedAt = Date.now();
+
+  // First listing (or Scan): wait briefly for the reachability probe so a printer that is
+  // not connected is never shown as Ready / auto-selected.
+  if (process.platform === 'win32' && !process.env.VITEST && process.env.NODE_ENV !== 'test') {
+    const anyHealth = Array.from(printerDetailsCache.values()).some((d) => d.healthAt);
+    if (options.refreshHealth || !anyHealth) {
+      await Promise.race([
+        (healthWarmupInFlight && !options.refreshHealth ? healthWarmupInFlight : probePrinterHealth().then(() => undefined)).catch(() => undefined),
+        new Promise((resolve) => setTimeout(resolve, 4500)),
+      ]);
+    }
+  }
   const inContainer = isRunningInContainer();
 
   if (process.platform !== 'win32') {
@@ -740,6 +1003,50 @@ export async function printToSystemPrinter(req: PrintJobRequest): Promise<PrintJ
   const duplex = req.duplex && VALID_DUPLEX.has(req.duplex) ? req.duplex : 'Simplex';
   const marginMm = typeof req.marginMm === 'number' && Number.isFinite(req.marginMm) ? Math.max(0, Math.min(40, req.marginMm)) : 12;
 
+  const baseResult = { queued: true, printerName: matched.name, copies, paperSize, landscape, documentName: docName };
+
+  // Pre-flight: never hand a job to a printer we cannot reach — its driver would show a
+  // blocking "Waiting for printer connection..." dialog on this machine.
+  if (process.platform === 'win32' && !matched.isVirtual && !process.env.VITEST && process.env.NODE_ENV !== 'test') {
+    const health = await probePrinterHealth(matched.name).catch(() => [] as PrinterHealth[]);
+    const row = health.find((h) => h.name === matched.name);
+
+    // Network printer that speaks IPP: send the finished page straight to it (exact size,
+    // orientation and resolution), skipping the Windows driver entirely.
+    if (IPP_DIRECT_ENABLED && row?.host && row.reachable !== false) {
+      const target: IppTarget = { host: row.host, port: 631, path: '/ipp/print', timeoutMs: 5000 };
+      const attrs = await ippGetPrinterAttributes(target).catch(() => null);
+      if (attrs && (attrs['document-format-supported'] || []).includes('image/jpeg')) {
+        const blocked = describeBlockingState(attrs);
+        if (blocked) {
+          throw new Error(`Printer not ready: ${matched.name} — ${blocked}`);
+        }
+        await fs.writeFile(tmpFile, pngBuffer);
+        try {
+          await printPageViaIpp(target, attrs, {
+            imagePath: tmpFile,
+            printerName: matched.name,
+            docName,
+            copies,
+            landscape,
+            paperSize,
+            color: req.color !== false,
+            duplex,
+            fitToPage: req.fitToPage !== false,
+            marginMm,
+          });
+        } finally {
+          await fs.unlink(tmpFile).catch(() => {});
+        }
+        return { ...baseResult, via: 'ipp' };
+      }
+    }
+
+    if (row && row.ready === false) {
+      throw new Error(`Printer not ready: ${matched.name} — ${row.reason || row.status}`);
+    }
+  }
+
   await fs.writeFile(tmpFile, pngBuffer);
   try {
     if (process.platform === 'win32') {
@@ -747,7 +1054,10 @@ export async function printToSystemPrinter(req: PrintJobRequest): Promise<PrintJ
         'powershell.exe',
         ['-NoProfile', '-NonInteractive', '-STA', '-EncodedCommand', encodePowershellScript(PS_SPOOL_PRINT)],
         {
-          timeout: 35000,
+          // If the driver blocks (e.g. its "Waiting for printer connection..." dialog), the
+          // process is killed, which also closes that dialog.
+          timeout: PRINT_SPOOL_TIMEOUT_MS,
+          killSignal: 'SIGKILL',
           env: {
             ...process.env,
             ANEX_PRINTER_NAME: matched.name,
@@ -782,16 +1092,132 @@ export async function printToSystemPrinter(req: PrintJobRequest): Promise<PrintJ
       lpArgs.push(tmpFile);
       await execFileAsync('lp', lpArgs, { timeout: 25000 });
     }
+  } catch (err) {
+    const e = err as { killed?: boolean; signal?: string; code?: string; stderr?: string; message?: string };
+    if (e && (e.killed || e.signal === 'SIGKILL' || e.code === 'ETIMEDOUT')) {
+      printerDetailsCache.set(matched.name, {
+        ...printerDetailsCache.get(matched.name),
+        updatedAt: printerDetailsCache.get(matched.name)?.updatedAt ?? 0,
+        healthReady: false,
+        healthStatus: 'Not responding',
+        healthReason: 'Printer did not respond — it is probably not connected. Check that it is on and on the same network.',
+        healthAt: Date.now(),
+      });
+      throw new Error(
+        `Printer not ready: ${matched.name} — it did not respond within ${Math.round(PRINT_SPOOL_TIMEOUT_MS / 1000)}s (probably not connected). ` +
+          'Check that it is on and on the same network, then click Scan, or use Browser Print.'
+      );
+    }
+    const detail = (e && typeof e.stderr === 'string' && e.stderr.trim().split(/\r?\n/).find((line) => line.trim())) || (e && e.message) || 'unknown error';
+    throw new Error(`Print failed on ${matched.name}: ${detail}`);
   } finally {
     await fs.unlink(tmpFile).catch(() => {});
   }
 
-  return {
-    queued: true,
-    printerName: matched.name,
-    copies,
-    paperSize,
-    landscape,
-    documentName: docName,
-  };
+  return { ...baseResult, via: 'spooler' };
+}
+
+const IPP_DIRECT_ENABLED = process.env.ANEX_PRINT_DIRECT_IPP !== '0';
+
+function ippUpper(values: IppValue[] | undefined, fallback: number): number {
+  const v = values?.[0];
+  if (typeof v === 'number') return v;
+  if (v && typeof v === 'object' && 'upper' in v) return v.upper;
+  return fallback;
+}
+
+interface IppPageJob {
+  imagePath: string;
+  printerName: string;
+  docName: string;
+  copies: number;
+  landscape: boolean;
+  paperSize: string;
+  color: boolean;
+  duplex: string;
+  fitToPage: boolean;
+  marginMm: number;
+}
+
+/** Renders the full physical sheet as a JPEG and submits it with an IPP Print-Job. */
+async function printPageViaIpp(target: IppTarget, attrs: IppAttributes, job: IppPageJob): Promise<void> {
+  const media = resolvePwgMedia(job.paperSize);
+  const mediaSupported = (attrs['media-supported'] || []).map(String);
+  if (mediaSupported.length && !mediaSupported.includes(media.keyword)) {
+    const offered = Object.entries(PWG_MEDIA)
+      .filter(([, m]) => mediaSupported.includes(m.keyword))
+      .map(([k]) => k);
+    throw new Error(
+      `Print failed on ${job.printerName}: paper ${job.paperSize} is not supported by this printer` +
+        (offered.length ? ` (use ${offered.join(', ')})` : '')
+    );
+  }
+
+  // Highest resolution the printer takes, limited by its largest accepted JPEG.
+  const resolutions = (attrs['printer-resolution-supported'] || [])
+    .map((r) => (r && typeof r === 'object' && 'x' in r && r.units === 3 ? r.x : 0))
+    .filter((x) => x > 0);
+  const maxDpi = Math.min(600, resolutions.length ? Math.max(...resolutions) : 600);
+  const maxX = ippUpper(attrs['jpeg-x-dimension-supported'], 6000) || 6000;
+  const maxY = ippUpper(attrs['jpeg-y-dimension-supported'], 6000) || 6000;
+  const dpi = Math.max(150, Math.min(maxDpi, Math.floor(Math.min(maxX / (media.wMm / 25.4), maxY / (media.hMm / 25.4)))));
+  const maxBytes = (ippUpper(attrs['jpeg-k-octets-supported'], 10240) || 10240) * 1024;
+
+  // Never put content inside the printer's unprintable edge (values are in 1/100 mm).
+  const hwMarginMm =
+    Math.max(
+      ...['top', 'bottom', 'left', 'right'].map((side) =>
+        Math.max(0, ...(attrs[`media-${side}-margin-supported`] || []).map((v) => (typeof v === 'number' ? v : 0)))
+      )
+    ) / 100;
+  const marginMm = Math.max(job.marginMm, hwMarginMm + 0.5);
+
+  const jpegPath = job.imagePath.replace(/\.png$/i, '') + '-page.jpg';
+  try {
+    await execFileAsync('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', encodePowershellScript(PS_RENDER_PAGE_JPEG)], {
+      timeout: 45000,
+      env: {
+        ...process.env,
+        ANEX_IMAGE_PATH: job.imagePath,
+        ANEX_OUT_PATH: jpegPath,
+        ANEX_PAGE_W_MM: String(media.wMm),
+        ANEX_PAGE_H_MM: String(media.hMm),
+        ANEX_DPI: String(dpi),
+        ANEX_MARGIN_MM: String(marginMm),
+        ANEX_LANDSCAPE: job.landscape ? '1' : '0',
+        ANEX_FIT: job.fitToPage ? '1' : '0',
+        ANEX_MAX_BYTES: String(maxBytes),
+      },
+    });
+    const jpeg = await fs.readFile(jpegPath);
+
+    const colorModes = (attrs['print-color-mode-supported'] || []).map(String);
+    const colorMode = job.color && colorModes.includes('color') ? 'color' : colorModes.includes('monochrome') ? 'monochrome' : undefined;
+    const sidesWanted = job.duplex === 'Vertical' ? 'two-sided-long-edge' : job.duplex === 'Horizontal' ? 'two-sided-short-edge' : 'one-sided';
+    const sides = (attrs['sides-supported'] || []).map(String).includes(sidesWanted) ? sidesWanted : undefined;
+    const maxCopies = ippUpper(attrs['copies-supported'], 1) || 1;
+
+    await ippPrintJob(
+      { ...target, timeoutMs: 90000 },
+      {
+        jobName: job.docName,
+        documentFormat: 'image/jpeg',
+        copies: Math.min(job.copies, Math.max(1, maxCopies)),
+        media: media.keyword,
+        orientation: 3, // content is already laid out on the portrait sheet
+        colorMode,
+        sides,
+      },
+      jpeg
+    );
+  } catch (err) {
+    const msg = (err as Error)?.message || 'unknown error';
+    if (/^Print failed on /.test(msg)) throw err;
+    if (/timed out|ECONNREFUSED|EHOSTUNREACH|ENETUNREACH|ECONNRESET|socket hang up/i.test(msg)) {
+      throw new Error(`Printer not ready: ${job.printerName} — lost connection while sending the page (${msg}). Check the printer and try again.`);
+    }
+    throw new Error(`Print failed on ${job.printerName}: ${msg}`);
+  } finally {
+    await fs.unlink(jpegPath).catch(() => {});
+  }
 }

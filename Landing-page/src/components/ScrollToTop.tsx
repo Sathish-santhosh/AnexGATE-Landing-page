@@ -1,23 +1,50 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
+
+const RADIUS = 19;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 export default function ScrollToTop() {
   const [visible, setVisible] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const ringRef = useRef<SVGCircleElement | null>(null);
 
+  // At most one update per frame; the progress ring is written straight to the DOM, so scrolling
+  // no longer re-renders React on every scroll event.
   useEffect(() => {
-    const updateScroll = () => {
+    let raf = 0;
+    let docHeight = 0;
+    const measure = () => {
+      docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    };
+    const update = () => {
+      raf = 0;
       const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setVisible(scrollTop > 280);
-      setProgress(docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0);
+      setVisible((prev) => (prev === scrollTop > 280 ? prev : scrollTop > 280));
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      ringRef.current?.setAttribute('stroke-dashoffset', String(CIRCUMFERENCE * (1 - progress)));
+    };
+    const onScroll = () => {
+      if (raf === 0) raf = requestAnimationFrame(update);
+    };
+    const onResize = () => {
+      measure();
+      onScroll();
     };
 
-    updateScroll();
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    return () => window.removeEventListener('scroll', updateScroll);
+    measure();
+    update();
+    const ro = new ResizeObserver(onResize);
+    ro.observe(document.body);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      ro.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+    };
   }, []);
 
   const handleScrollTop = () => {
@@ -32,10 +59,6 @@ export default function ScrollToTop() {
       behavior: reduced ? 'auto' : 'smooth',
     });
   };
-
-  const radius = 19;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference * (1 - progress);
 
   return (
     <button
@@ -55,7 +78,7 @@ export default function ScrollToTop() {
         <circle
           cx="22"
           cy="22"
-          r={radius}
+          r={RADIUS}
           fill="none"
           stroke="rgba(15,23,42,0.1)"
           strokeWidth="2"
@@ -63,13 +86,14 @@ export default function ScrollToTop() {
         <circle
           cx="22"
           cy="22"
-          r={radius}
+          ref={ringRef}
+          r={RADIUS}
           fill="none"
           stroke="url(#topBtnGrad)"
           strokeWidth="2.2"
           strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={offset}
+          strokeDasharray={CIRCUMFERENCE}
+          strokeDashoffset={CIRCUMFERENCE}
         />
         <defs>
           <linearGradient id="topBtnGrad" x1="0%" y1="0%" x2="100%" y2="100%">

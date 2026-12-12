@@ -6,9 +6,10 @@ import {
   validatePrintJobPayload,
 } from '../services/printers.service.js';
 
-export async function listPrintersHandler(_req: Request, res: Response): Promise<void> {
+export async function listPrintersHandler(req: Request, res: Response): Promise<void> {
   try {
-    const result = await listSystemPrintersWithEnvironment();
+    const refresh = String((req.query && req.query.refresh) || '') === '1';
+    const result = await listSystemPrintersWithEnvironment({ refreshHealth: refresh });
     res.status(200).json(result);
   } catch (err) {
     res.status(500).json({
@@ -30,7 +31,7 @@ export async function printDiagramHandler(req: Request, res: Response): Promise<
     res.status(200).json(result);
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Failed to print diagram';
-    const status = msg.startsWith('Printer not found:') ? 404 : 500;
+    const status = msg.startsWith('Printer not found:') ? 404 : msg.startsWith('Printer not ready:') ? 409 : 500;
     res.status(status).json({ statusCode: status, message: msg });
   }
 }

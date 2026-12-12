@@ -3,6 +3,7 @@ import './globals.css';
 import SmoothScroll from '@/components/SmoothScroll';
 import PageTransition from '@/components/PageTransition';
 import ScrollToTop from '@/components/ScrollToTop';
+import OffscreenAnimationPause from '@/components/OffscreenAnimationPause';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://anexgate.com'),
@@ -13,9 +14,14 @@ export const metadata: Metadata = {
   description:
     'Indigenous Make-in-India Unified Security Gateways (USG), ACE SD-WAN routers, VPN Concentrators, cloud network management, and interactive Learning Lab engineered since 2004.',
   icons: {
-    icon: [{ url: '/anexgate-icon.png', type: 'image/png' }],
-    shortcut: '/anexgate-icon.png',
-    apple: '/anexgate-icon.png',
+    // Small dedicated icons: the 2833px /anexgate-icon.png (1.8 MB) was downloaded twice on every page.
+    icon: [
+      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/anexgate-icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    shortcut: '/favicon-32.png',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
     type: 'website',
@@ -43,6 +49,7 @@ export default function RootLayout({
         <SmoothScroll>
           <PageTransition>{children}</PageTransition>
           <ScrollToTop />
+          <OffscreenAnimationPause />
         </SmoothScroll>
       </body>
     </html>

@@ -65,56 +65,86 @@ export default function HeroGravityLens({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    // Start WebGL only after the page has painted and hydrated, so shader compilation never
+    // blocks the first render.
+    let teardown: (() => void) | null = null;
+    let cancelled = false;
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const start = () => {
+      if (!cancelled) teardown = setup(canvas);
+    };
+    const idleId = w.requestIdleCallback ? w.requestIdleCallback(start, { timeout: 700 }) : window.setTimeout(start, 200);
+
+    return () => {
+      cancelled = true;
+      if (w.cancelIdleCallback) w.cancelIdleCallback(idleId);
+      else window.clearTimeout(idleId);
+      teardown?.();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [anchorRef, opacity, pad]);
+
+  function setup(canvas: HTMLCanvasElement): (() => void) | null {
     const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
     if (!gl) {
       setGlFailed(true);
-      return;
+      return null;
     }
 
-    const compile = (type: number, src: string) => {
-      const sh = gl.createShader(type);
-      if (!sh) return null;
-      gl.shaderSource(sh, src);
-      gl.compileShader(sh);
-      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-        console.warn('[HeroGravityLens]', gl.getShaderInfoLog(sh));
-        gl.deleteShader(sh);
-        return null;
-      }
-      return sh;
-    };
-
-    const vs = compile(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}');
-    const fs = compile(gl.FRAGMENT_SHADER, FRAG);
-    const prog = vs && fs ? gl.createProgram() : null;
-    if (!prog || !vs || !fs) {
+    // Compile + link without blocking: with KHR_parallel_shader_compile the driver compiles on
+    // a background thread and we poll for completion before the first draw.
+    const vs = gl.createShader(gl.VERTEX_SHADER);
+    const fs = gl.createShader(gl.FRAGMENT_SHADER);
+    const prog = gl.createProgram();
+    if (!vs || !fs || !prog) {
       setGlFailed(true);
-      return;
+      return null;
     }
+    gl.shaderSource(vs, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}');
+    gl.shaderSource(fs, FRAG);
+    gl.compileShader(vs);
+    gl.compileShader(fs);
     gl.attachShader(prog, vs);
     gl.attachShader(prog, fs);
     gl.bindAttribLocation(prog, 0, 'a');
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      setGlFailed(true);
-      return;
-    }
+    const parallel = gl.getExtension('KHR_parallel_shader_compile') as { COMPLETION_STATUS_KHR: number } | null;
 
     const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    gl.useProgram(prog);
+    let ut: WebGLUniformLocation | null = null;
+    let uc: WebGLUniformLocation | null = null;
+    let us: WebGLUniformLocation | null = null;
+    let uop: WebGLUniformLocation | null = null;
+    let upad: WebGLUniformLocation | null = null;
+    let linked = false;
 
-    const ut = gl.getUniformLocation(prog, 't');
-    const uc = gl.getUniformLocation(prog, 'ctr');
-    const us = gl.getUniformLocation(prog, 's');
-    const uop = gl.getUniformLocation(prog, 'op');
-    const upad = gl.getUniformLocation(prog, 'pad');
+    const finishLink = (): boolean => {
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        console.warn('[HeroGravityLens]', gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(prog));
+        setGlFailed(true);
+        return false;
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.useProgram(prog);
+      ut = gl.getUniformLocation(prog, 't');
+      uc = gl.getUniformLocation(prog, 'ctr');
+      us = gl.getUniformLocation(prog, 's');
+      uop = gl.getUniformLocation(prog, 'op');
+      upad = gl.getUniformLocation(prog, 'pad');
+      linked = true;
+      readTuning();
+      return true;
+    };
 
     // Responsive tuning comes from CSS custom properties, so breakpoints stay in Tailwind classes
     const readTuning = () => {
+      if (!linked) return;
       const cs = getComputedStyle(canvas);
       const num = (name: string, fallback: number) => {
         const v = parseFloat(cs.getPropertyValue(name));
@@ -129,37 +159,64 @@ export default function HeroGravityLens({
     let readyFired = false;
     let inView = true;
     let pageVisible = !document.hidden;
+    let lastDraw = 0;
+    let trackUntil = 0; // follow the logo every frame while it is still animating in
 
-    const draw = (now: number) => {
+    // Lens geometry relative to the canvas. Canvas and logo scroll together, so it only changes
+    // on resize or while the logo animates; it is not re-read (forced layout) on every frame.
+    const geom = { cx: 0, cy: 0, radius: 0, k: 1, ok: false };
+    const measure = () => {
       const cr = canvas.getBoundingClientRect();
-      if (!cr.width || !cr.height) return;
-      const k = canvas.width / cr.width;
+      if (!cr.width || !cr.height) {
+        geom.ok = false;
+        return;
+      }
+      geom.k = canvas.width / cr.width;
+      geom.cx = cr.width * 0.5;
+      geom.cy = cr.height * 0.5;
+      geom.radius = Math.min(cr.width, cr.height) * 0.12;
       const anchor = anchorRef.current;
-      let cx = cr.width * 0.5;
-      let cy = cr.height * 0.5;
-      let radius = Math.min(cr.width, cr.height) * 0.12;
       if (anchor) {
         const ar = anchor.getBoundingClientRect();
         if (ar.width > 0) {
-          cx = ar.left + ar.width / 2 - cr.left;
-          cy = cr.bottom - (ar.top + ar.height / 2); // GL origin is bottom-left
-          radius = ar.width / 2;
+          geom.cx = ar.left + ar.width / 2 - cr.left;
+          geom.cy = cr.bottom - (ar.top + ar.height / 2); // GL origin is bottom-left
+          geom.radius = ar.width / 2;
         }
       }
+      geom.ok = true;
+    };
+
+    const draw = (now: number) => {
+      if (now < trackUntil || !geom.ok) measure();
+      if (!geom.ok) return;
       gl.uniform1f(ut, reduced ? 2.0 : now / 1000);
-      gl.uniform2f(uc, cx * k, cy * k);
-      gl.uniform1f(us, (radius / LOGO_R) * k);
+      gl.uniform2f(uc, geom.cx * geom.k, geom.cy * geom.k);
+      gl.uniform1f(us, (geom.radius / LOGO_R) * geom.k);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (!readyFired) {
         readyFired = true;
+        trackUntil = now + 1400; // logo eases back to scale 1 (0.6s) right after onReady
         setReady(true);
         onReadyRef.current?.();
       }
     };
 
+    // The rings drift slowly: ~30 fps looks the same and halves the GPU work.
+    const FRAME_MS = 1000 / 30;
     const loop = (now: number) => {
       rafId = 0;
-      draw(now);
+      if (!linked) {
+        if (parallel && !gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) {
+          rafId = requestAnimationFrame(loop);
+          return;
+        }
+        if (!finishLink()) return;
+      }
+      if (now - lastDraw >= FRAME_MS - 2 || !readyFired) {
+        lastDraw = now;
+        draw(now);
+      }
       if (!reduced && inView && pageVisible) rafId = requestAnimationFrame(loop);
     };
     const kick = () => {
@@ -176,7 +233,9 @@ export default function HeroGravityLens({
         canvas.height = h;
         gl.viewport(0, 0, w, h);
       }
+      geom.ok = false; // re-measure on the next frame
       readTuning();
+      lastDraw = 0;
       kick();
     };
     resize();
@@ -218,7 +277,7 @@ export default function HeroGravityLens({
       gl.deleteShader(fs);
       gl.deleteBuffer(buf);
     };
-  }, [anchorRef, opacity, pad]);
+  }
 
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">

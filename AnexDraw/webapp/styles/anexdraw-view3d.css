@@ -1,0 +1,652 @@
+﻿/* AnexDRAW 3D component viewer (js/anexdraw/view3d.js) */
+
+.anex-v3d {
+	position: fixed;
+	inset: 0;
+	z-index: 10070;
+	display: grid;
+	grid-template-columns: 312px minmax(0, 1fr);
+	gap: 14px;
+	padding: 14px;
+	box-sizing: border-box;
+	background: linear-gradient(160deg, #F8FAFC 0%, #EEF2F7 55%, #E2E8F0 100%);
+	color: #0F172A;
+	font-family: var(--ax-font, 'Inter', 'Segoe UI', system-ui, sans-serif);
+	font-size: 13px;
+	outline: none;
+}
+
+.anex-v3d *,
+.anex-v3d *::before,
+.anex-v3d *::after {
+	box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------ side list */
+
+.anex-v3d-side,
+.anex-v3d-bar,
+.anex-v3d-details {
+	background: rgba(255, 255, 255, .86);
+	border: 1px solid rgba(15, 23, 42, .08);
+	border-radius: 16px;
+	box-shadow: 0 10px 30px rgba(15, 23, 42, .07);
+	backdrop-filter: blur(16px) saturate(1.3);
+}
+
+.anex-v3d-side {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.anex-v3d-side-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 16px 8px;
+	font-size: 14px;
+}
+
+.anex-v3d-count {
+	min-width: 26px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: rgba(2, 132, 199, .1);
+	color: #0284C7;
+	font-size: 12px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.anex-v3d-search {
+	margin: 0 12px 8px;
+	padding: 8px 12px;
+	border: 1px solid #E2E8F0;
+	border-radius: 10px;
+	background: #F8FAFC;
+	color: #0F172A;
+	font: inherit;
+	outline: none;
+	transition: border-color .15s, box-shadow .15s;
+}
+
+.anex-v3d-search:focus {
+	border-color: #0284C7;
+	background: #FFFFFF;
+	box-shadow: 0 0 0 3px rgba(2, 132, 199, .15);
+}
+
+.anex-v3d-list {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 0 8px 10px;
+	overscroll-behavior: contain;
+}
+
+.anex-v3d-group-head {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	justify-content: space-between;
+	padding: 10px 8px 5px;
+	background: linear-gradient(#FFFFFF 75%, rgba(255, 255, 255, 0));
+	color: #64748B;
+	font-size: 10.5px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+
+.anex-v3d-group-head span {
+	font-weight: 600;
+	color: #94A3B8;
+}
+
+.anex-v3d-row {
+	display: grid;
+	grid-template-columns: 46px minmax(0, 1fr);
+	align-items: center;
+	gap: 10px;
+	padding: 6px 8px;
+	border-radius: 10px;
+	border: 1px solid transparent;
+	cursor: pointer;
+	content-visibility: auto;
+	contain-intrinsic-size: auto 50px;
+	scroll-margin: 34px 0 6px;
+}
+
+.anex-v3d-row:hover {
+	background: #F1F5F9;
+}
+
+.anex-v3d-row[aria-selected="true"] {
+	background: rgba(2, 132, 199, .09);
+	border-color: rgba(2, 132, 199, .35);
+}
+
+.anex-v3d-row[hidden] {
+	display: none;
+}
+
+.anex-v3d-thumb {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 46px;
+	height: 36px;
+	padding: 3px;
+	overflow: hidden;
+	border-radius: 8px;
+	border: 1px solid #E2E8F0;
+	background: #FFFFFF;
+	color: #94A3B8;
+}
+
+.anex-v3d-thumb img,
+.anex-v3d-thumb svg {
+	display: block;
+	max-width: 100%;
+	max-height: 100%;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	pointer-events: none;
+}
+
+.anex-v3d-thumb.is-pending {
+	background: linear-gradient(90deg, #F1F5F9, #F8FAFC, #F1F5F9);
+}
+
+.anex-v3d-row-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.anex-v3d-row-label,
+.anex-v3d-row-sub {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.anex-v3d-row-label {
+	font-weight: 600;
+	color: #0F172A;
+}
+
+.anex-v3d-row-sub {
+	font-size: 11.5px;
+	color: #64748B;
+}
+
+/* ---------------------------------------------------------- main column */
+
+.anex-v3d-main {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	gap: 12px;
+	min-width: 0;
+	min-height: 0;
+}
+
+.anex-v3d-bar {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding: 8px 10px 8px 16px;
+}
+
+.anex-v3d-title {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	flex: 1;
+	font-size: 15px;
+}
+
+.anex-v3d-counter {
+	color: #64748B;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.anex-v3d-group {
+	display: flex;
+	gap: 4px;
+	padding-right: 10px;
+	border-right: 1px solid #E2E8F0;
+}
+
+.anex-v3d-toggle.is-on {
+	background: rgba(2, 132, 199, .12);
+	border-color: #0284C7;
+	color: #0284C7;
+}
+
+.anex-v3d-stage {
+	position: relative;
+	overflow: hidden;
+	border-radius: 16px;
+	border: 1px solid rgba(15, 23, 42, .08);
+	background: radial-gradient(ellipse at 50% 32%, #FFFFFF 0%, #F1F5F9 52%, #DCE4EE 100%);
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 10px 30px rgba(15, 23, 42, .07);
+	perspective: 1600px;
+	perspective-origin: 50% 38%;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+}
+
+.anex-v3d-stage.is-dragging {
+	cursor: grabbing;
+}
+
+.anex-v3d-tag {
+	position: absolute;
+	top: 14px;
+	left: 16px;
+	display: flex;
+	flex-direction: column;
+	max-width: 46%;
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, .85);
+	border: 1px solid rgba(15, 23, 42, .06);
+	box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+	pointer-events: none;
+}
+
+.anex-v3d-tag b {
+	font-size: 14px;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.anex-v3d-tag span {
+	font-size: 11.5px;
+	color: #0284C7;
+	font-weight: 600;
+}
+
+.anex-v3d-hint {
+	position: absolute;
+	right: 14px;
+	bottom: 10px;
+	font-size: 11.5px;
+	color: #64748B;
+	pointer-events: none;
+}
+
+/* -------------------------------------------------------------- 3D scene */
+
+.anex-v3d-scene {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 0;
+	height: 0;
+	transform-style: preserve-3d;
+	will-change: transform;
+}
+
+.anex-v3d-scene.is-easing {
+	transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.anex-v3d-obj {
+	position: absolute;
+	left: 0;
+	top: 0;
+	transform-style: preserve-3d;
+	animation: anexV3dDrop .5s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+
+@keyframes anexV3dDrop {
+	from { transform: translateY(-46px) scale(.86); }
+	to { transform: none; }
+}
+
+.anex-v3d-face {
+	position: absolute;
+	overflow: hidden;
+	backface-visibility: hidden;
+	border-radius: 3px;
+	background: var(--v3d-side, #94A3B8);
+}
+
+/* lighting overlay; --shade is set per face from the current rotation */
+.anex-v3d-face::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: #0F172A;
+	opacity: var(--shade, 0);
+	pointer-events: none;
+}
+
+.anex-v3d-face--front {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--v3d-front, #FFFFFF);
+}
+
+.anex-v3d-face--back {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--v3d-back, #E2E8F0);
+}
+
+.anex-v3d-face--top {
+	background: var(--v3d-top, #CBD5E1);
+}
+
+.anex-v3d-face--front > svg,
+.anex-v3d-art {
+	display: block;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.anex-v3d-art {
+	object-fit: contain;
+}
+
+.anex-v3d-missing {
+	padding: 8px;
+	font-weight: 600;
+	text-align: center;
+}
+
+/* glossy highlight on the front face */
+.anex-v3d-face--front::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(135deg, rgba(255, 255, 255, .32) 0%, rgba(255, 255, 255, 0) 42%);
+	pointer-events: none;
+}
+
+/* product front/rear panels fill the face; sides look like brushed metal */
+.anex-v3d-obj--panel .anex-v3d-art {
+	object-fit: fill;
+}
+
+.anex-v3d-obj--panel .anex-v3d-face--top,
+.anex-v3d-obj--panel .anex-v3d-face--bottom {
+	background:
+		repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 2px, rgba(0, 0, 0, .05) 2px 4px),
+		linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(0, 0, 0, .12)),
+		var(--v3d-top);
+}
+
+.anex-v3d-obj--panel .anex-v3d-face--left,
+.anex-v3d-obj--panel .anex-v3d-face--right {
+	background:
+		repeating-linear-gradient(0deg, transparent 0 10px, rgba(0, 0, 0, .25) 10px 12px) 50% 50% / 40% 46% no-repeat,
+		var(--v3d-side);
+}
+
+/* icon tiles: icon floats on a rounded light tile */
+.anex-v3d-obj--tile .anex-v3d-face--front {
+	padding: 12%;
+}
+
+.anex-v3d-obj--tile .anex-v3d-face--front .anex-v3d-art {
+	filter: drop-shadow(0 6px 8px rgba(15, 23, 42, .18));
+}
+
+.anex-v3d-obj--link .anex-v3d-face--front,
+.anex-v3d-obj--note .anex-v3d-face--front {
+	box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .08);
+}
+
+.anex-v3d-face--front > svg.is-flow path[fill="none"] {
+	stroke-dasharray: 10 7;
+	animation: anexV3dFlow 1s linear infinite;
+}
+
+@keyframes anexV3dFlow {
+	to { stroke-dashoffset: -17; }
+}
+
+/* floor: fading grid with a soft contact shadow */
+.anex-v3d-floor {
+	position: absolute;
+	border-radius: 50%;
+	background:
+		linear-gradient(rgba(2, 132, 199, .16) 1px, transparent 1px) 50% 50% / 28px 28px,
+		linear-gradient(90deg, rgba(2, 132, 199, .16) 1px, transparent 1px) 50% 50% / 28px 28px,
+		radial-gradient(closest-side, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0));
+	-webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 100%);
+	mask-image: radial-gradient(closest-side, #000 35%, transparent 100%);
+	pointer-events: none;
+}
+
+.anex-v3d-shadow {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	border-radius: 50%;
+	background: radial-gradient(closest-side, rgba(15, 23, 42, .5), rgba(15, 23, 42, .2) 55%, rgba(15, 23, 42, 0));
+}
+
+/* ------------------------------------------------------------- details */
+
+.anex-v3d-details {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+	gap: 18px;
+	max-height: 32vh;
+	padding: 14px 16px;
+	overflow-y: auto;
+}
+
+.anex-v3d-info-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.anex-v3d-info-head h3 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.anex-v3d-pill {
+	flex: none;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: #F1F5F9;
+	color: #475569;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.anex-v3d-pill--product {
+	background: rgba(2, 132, 199, .12);
+	color: #0284C7;
+}
+
+.anex-v3d-pill--link {
+	background: rgba(13, 148, 136, .12);
+	color: #0F766E;
+}
+
+.anex-v3d-pill--note {
+	background: rgba(217, 119, 6, .12);
+	color: #B45309;
+}
+
+.anex-v3d-meta {
+	margin-top: 3px;
+	color: #64748B;
+	font-size: 12px;
+}
+
+.anex-v3d-summary {
+	margin: 8px 0 0;
+	color: #334155;
+	line-height: 1.5;
+}
+
+.anex-v3d-product {
+	margin-top: 10px;
+	padding: 10px 12px;
+	border-radius: 12px;
+	border: 1px solid #E0F2FE;
+	background: linear-gradient(180deg, #F0F9FF, #FFFFFF);
+}
+
+.anex-v3d-product-name {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.anex-v3d-product-name span {
+	color: #64748B;
+	font-size: 12px;
+}
+
+.anex-v3d-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.anex-v3d-facts span {
+	display: flex;
+	flex-direction: column;
+	padding: 5px 9px;
+	border-radius: 10px;
+	background: #FFFFFF;
+	border: 1px solid #E2E8F0;
+}
+
+.anex-v3d-facts small {
+	color: #64748B;
+	font-size: 10.5px;
+}
+
+.anex-v3d-link {
+	display: inline-block;
+	margin-top: 8px;
+	color: #0284C7;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.anex-v3d-link:hover {
+	text-decoration: underline;
+}
+
+.anex-v3d-links h4 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 8px;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	color: #64748B;
+}
+
+.anex-v3d-links h4 span {
+	padding: 0 7px;
+	border-radius: 999px;
+	background: #F1F5F9;
+	color: #475569;
+}
+
+.anex-v3d-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.anex-v3d-chip {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	max-width: 100%;
+	padding: 5px 10px;
+	border-radius: 10px;
+	border: 1px solid #E2E8F0;
+	background: #FFFFFF;
+	color: #0F172A;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: border-color .15s, background .15s;
+}
+
+.anex-v3d-chip:hover:not([disabled]) {
+	border-color: #0284C7;
+	background: #F0F9FF;
+}
+
+.anex-v3d-chip[disabled] {
+	cursor: default;
+	opacity: .6;
+}
+
+.anex-v3d-chip b {
+	font-weight: 600;
+	font-size: 12.5px;
+}
+
+.anex-v3d-chip small {
+	color: #64748B;
+	font-size: 11px;
+}
+
+.anex-v3d-empty {
+	margin: 0;
+	color: #94A3B8;
+}
+
+.anex-v3d-locate {
+	margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+	.anex-v3d {
+		grid-template-columns: 1fr;
+		grid-template-rows: 34vh minmax(0, 1fr);
+	}
+
+	.anex-v3d-details {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.anex-v3d-obj,
+	.anex-v3d-face--front > svg.is-flow path[fill="none"] {
+		animation: none;
+	}
+
+	.anex-v3d-scene.is-easing {
+		transition: none;
+	}
+}

@@ -29,7 +29,7 @@ export default function SectionBridge({
         aria-hidden="true"
       >
         <div
-          className="w-full max-w-[1440px] mx-auto rounded-2xl bg-white/85 backdrop-blur-2xl border border-white shadow-[0_16px_40px_-14px_rgba(15,23,42,0.12),inset_0_1.5px_0_rgba(255,255,255,1)] px-3 sm:px-6 py-3.5 space-y-2.5"
+          className="w-full max-w-[1440px] mx-auto rounded-2xl bg-white/90 border border-white shadow-[0_16px_40px_-14px_rgba(15,23,42,0.12),inset_0_1.5px_0_rgba(255,255,255,1)] px-3 sm:px-6 py-3.5 space-y-2.5"
           style={{
             backgroundImage: 'radial-gradient(rgba(2,132,199,0.08) 1px, transparent 1px)',
             backgroundSize: '16px 16px',
@@ -60,7 +60,7 @@ export default function SectionBridge({
 
             {/* Lane 1: OT Network -> OT Shield (Green OT-data) */}
             <div className="flex flex-col justify-center py-1">
-              <div className="relative h-5 flex items-center">
+              <div className="relative h-5 flex items-center fw-lane">
                 <div className="w-full h-[2px] rounded-full bg-gradient-to-r from-emerald-400/70 to-emerald-600/80" />
                 <span className="absolute right-0 text-[10px] text-emerald-600 font-bold leading-none">→</span>
                 <span className="fw-secure-1 absolute top-1/2 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-mono font-bold shadow-sm whitespace-nowrap">
@@ -89,14 +89,14 @@ export default function SectionBridge({
 
             {/* Lane 2: 2-Line Request (→) & Response (←) */}
             <div className="flex flex-col justify-center gap-2 py-1">
-              <div className="relative h-5 flex items-center">
+              <div className="relative h-5 flex items-center fw-lane">
                 <div className="w-full h-[2px] rounded-full bg-gradient-to-r from-emerald-500/80 to-emerald-600/90" />
                 <span className="absolute right-0 text-[10px] text-emerald-600 font-bold leading-none">→</span>
                 <span className="fw-secure-2 absolute top-1/2 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-mono font-bold shadow-sm whitespace-nowrap">
                   OT → IT ✓
                 </span>
               </div>
-              <div className="relative h-5 flex items-center">
+              <div className="relative h-5 flex items-center fw-lane">
                 <div className="w-full h-[2px] rounded-full bg-gradient-to-l from-orange-500/70 to-rose-600/80" />
                 <span className="absolute left-0 text-[10px] text-rose-600 font-bold leading-none">←</span>
                 <span className="fw-diode-kill absolute top-1/2 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[9.5px] font-mono font-bold shadow-sm whitespace-nowrap">
@@ -136,7 +136,7 @@ export default function SectionBridge({
 
             {/* Lane 3: AnexUSG -> IT Network (Green Secure) */}
             <div className="flex flex-col justify-center py-1">
-              <div className="relative h-5 flex items-center">
+              <div className="relative h-5 flex items-center fw-lane">
                 <div className="w-full h-[2px] rounded-full bg-gradient-to-l from-emerald-500/70 to-emerald-600/80" />
                 <span className="absolute left-0 text-[10px] text-emerald-600 font-bold leading-none">←</span>
                 <span className="fw-attack-left-1 absolute top-1/2 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-mono font-bold shadow-sm whitespace-nowrap">
@@ -167,14 +167,14 @@ export default function SectionBridge({
 
             {/* Lane 4: Internet -> AnexUSG (Orange Untrusted Req & Orange DDoS) */}
             <div className="flex flex-col justify-center gap-2 py-1">
-              <div className="relative h-5 flex items-center">
+              <div className="relative h-5 flex items-center fw-lane">
                 <div className="w-full h-[2px] rounded-full bg-gradient-to-l from-orange-500/80 to-[#1E3A8A]/60" />
                 <span className="absolute left-0 text-[10px] text-orange-600 font-bold leading-none">←</span>
                 <span className="fw-attack-left-1 absolute top-1/2 px-2 py-0.5 rounded-full bg-orange-500 text-white text-[9.5px] font-mono font-bold shadow-sm whitespace-nowrap">
                   ← Breach
                 </span>
               </div>
-              <div className="relative h-5 flex items-center">
+              <div className="relative h-5 flex items-center fw-lane">
                 <div className="w-full h-[2px] rounded-full bg-gradient-to-l from-orange-500/80 to-rose-600/70" />
                 <span className="absolute left-0 text-[10px] text-rose-600 font-bold leading-none">←</span>
                 <span className="fw-attack-left-2 absolute top-1/2 px-2 py-0.5 rounded-full bg-orange-600 text-white text-[9.5px] font-mono font-bold shadow-sm whitespace-nowrap">

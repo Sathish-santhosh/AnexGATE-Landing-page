@@ -45,7 +45,7 @@ function MarqueeRow({
       {[...list, ...list].map((item, i) => (
         <li
           key={`${item.name}-${i}`}
-          className="group flex items-center gap-3.5 pl-3 pr-7 py-2.5 rounded-2xl bg-white/90 backdrop-blur border border-slate-200/80 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.25)] hover:shadow-[0_16px_36px_-14px_rgba(15,23,42,0.35)] hover:-translate-y-0.5 transition-all whitespace-nowrap"
+          className="group flex items-center gap-3.5 pl-3 pr-7 py-2.5 rounded-2xl bg-white/95 border border-slate-200/80 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.25)] hover:shadow-[0_16px_36px_-14px_rgba(15,23,42,0.35)] hover:-translate-y-0.5 transition-all whitespace-nowrap"
         >
           {item.logo ? (
             <div className="w-16 h-11 rounded-xl bg-[#F8FBFF] border border-sky-100/80 p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-inner">

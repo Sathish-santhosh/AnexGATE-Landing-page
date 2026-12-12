@@ -3,11 +3,22 @@
 
 	var AUTOSAVE_KEY = 'anexdraw_autosave_current_v1';
 	var RECENT_KEY = 'anexdraw_recent_diagrams_v1';
+	var FLOW_PREF_KEY = 'anexdraw_flow_enabled_v1';
+
+	function readFlowPref() {
+		try {
+			return localStorage.getItem(FLOW_PREF_KEY) === '1';
+		} catch (e) {
+			return false;
+		}
+	}
 
 	function AnexStudioController(ui) {
 		this.ui = ui;
 		this.graph = ui.editor.graph;
-		this.flowEnabled = true;
+		// Flow animation repaints every link each frame (~40% CPU on a mid-size diagram),
+		// so it starts paused; the user's last choice is remembered.
+		this.flowEnabled = readFlowPref();
 		this.flowSpeed = '500';
 		this.flowType = 'dash';
 		this.quizState = { active: false, originals: new Map(), hiddenOrder: [], revealed: new Set() };
@@ -111,6 +122,9 @@
 			model.endUpdate();
 		}
 		g.refresh();
+		try {
+			localStorage.setItem(FLOW_PREF_KEY, this.flowEnabled ? '1' : '0');
+		} catch (e) {}
 		this.updateFlowButtons();
 	};
 
@@ -756,8 +770,9 @@
 		if (!toggleBtn) return;
 		toggleBtn.classList.toggle('active', this.flowEnabled);
 		var ico = toggleBtn.querySelector('.anex-dock-ico');
-		if (ico) ico.innerHTML = this.flowEnabled ? '&#9654;' : '&#9208;';
-		else toggleBtn.innerHTML = this.flowEnabled ? '&#9654; Flow' : '&#9208; Flow';
+		// The icon shows what a click does: play when paused, pause when running.
+		if (ico) ico.innerHTML = this.flowEnabled ? '&#9208;' : '&#9654;';
+		else toggleBtn.innerHTML = this.flowEnabled ? '&#9208; Flow' : '&#9654; Flow';
 	};
 
 	AnexStudioController.prototype.updateModeButtons = function() {

@@ -881,7 +881,9 @@
 
 			var subText = p.isBrowserOnly
 				? escapeHtml(p.driverName)
-				: ('Paper: ' + escapeHtml((p.paperSizes || []).slice(0, 5).join(', ')) + (p.portName ? (' • ' + escapeHtml(p.portName)) : ''));
+				: (p.isOnline === false && p.statusReason
+					? '<span style="color:#B91C1C;">' + escapeHtml(p.statusReason) + '</span>'
+					: ('Paper: ' + escapeHtml((p.paperSizes || []).slice(0, 5).join(', ')) + (p.portName ? (' • ' + escapeHtml(p.portName)) : '')));
 
 			card.innerHTML = [
 				'<div class="anex-printer-name">' + escapeHtml(p.name) + '</div>',
@@ -973,9 +975,10 @@
 		refreshPreviewSheet();
 	}
 
-	function fetchPrinters() {
+	function fetchPrinters(forceCheck) {
 		setPrintStatus('Scanning installed & network printers...', false);
-		fetch('/api/printers')
+		// Scan button: re-check which printers are really connected right now.
+		fetch(forceCheck === true ? '/api/printers?refresh=1' : '/api/printers')
 			.then(function(r) {
 				return r.json().then(function(data) {
 					if (!r.ok) {
@@ -1049,6 +1052,24 @@
 		}
 		if (PrintManager.selectedPrinter.isBrowserOnly) {
 			triggerBrowserPrintDialog();
+			return;
+		}
+		// A printer that is not connected would make Windows show "Waiting for printer connection...".
+		if (PrintManager.selectedPrinter.isOnline === false) {
+			var notReady = PrintManager.selectedPrinter.statusReason
+				|| (PrintManager.selectedPrinter.name + ' is ' + (PrintManager.selectedPrinter.status || 'offline') + '.');
+			setPrintStatus(notReady + ' Pick another printer, click Scan after fixing it, or use Browser Print.', true);
+			updatePrintingOverlay({
+				visible: true,
+				mode: 'error',
+				title: 'Printer Not Ready',
+				subtitle: notReady + ' — Pick another printer, click Scan after fixing it, or use the System Print Dialog below.',
+				progress: 100,
+				steps: [
+					{ label: 'Checked ' + PrintManager.selectedPrinter.name, state: 'error' },
+					{ label: 'Use another printer or the Browser Print Dialog', state: 'active' }
+				]
+			});
 			return;
 		}
 
@@ -1144,6 +1165,12 @@
 			})
 			.catch(function(err) {
 				var msg = err && err.message ? err.message : 'Failed to send print job';
+				if (/^Printer not ready:/.test(msg) && PrintManager.selectedPrinter && PrintManager.selectedPrinter.name === printerName) {
+					PrintManager.selectedPrinter.isOnline = false;
+					PrintManager.selectedPrinter.status = 'Not ready';
+					PrintManager.selectedPrinter.statusReason = msg.replace(/^Printer not ready:\s*[^—]*—\s*/, '');
+					renderPrintersList();
+				}
 				setPrintStatus(msg, true);
 				updatePrintingOverlay({
 					visible: true,
@@ -1405,7 +1432,7 @@
 			PrintManager.searchQuery = e.target.value;
 			renderPrintersList();
 		};
-		document.getElementById('anex-printer-scan').onclick = fetchPrinters;
+		document.getElementById('anex-printer-scan').onclick = function() { fetchPrinters(true); };
 		document.getElementById('anex-print-paper').onchange = function(e) {
 			PrintManager.options.paperSize = e.target.value;
 			refreshPreviewSheet();

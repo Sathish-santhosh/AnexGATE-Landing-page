@@ -17,8 +17,9 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
   useEffect(() => {
     const lenis = new Lenis({
       autoRaf: true,
-      lerp: 0.065,
-      wheelMultiplier: 0.95,
+      // 0.065 trailed the wheel noticeably (felt laggy); 0.1 stays smooth but follows input quickly.
+      lerp: 0.1,
+      wheelMultiplier: 1,
       touchMultiplier: 1.15,
       smoothWheel: true,
       anchors: {
