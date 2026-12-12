@@ -162,6 +162,9 @@ export class PrinterInfoDto {
   @ApiProperty({ example: 'Ready' })
   status!: string;
 
+  @ApiProperty({ required: false, example: 'Printer is not connected: it cannot be reached on the network.' })
+  statusReason?: string;
+
   @ApiProperty({ example: 'WSD-1234' })
   portName!: string;
 

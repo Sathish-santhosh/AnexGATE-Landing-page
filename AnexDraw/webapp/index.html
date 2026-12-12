@@ -17,15 +17,17 @@
 	<meta name="theme-color" content="#0A9CFF">
     <link rel="canonical" href="https://anexgate.com">
 	<link rel="manifest" href="images/manifest.json">
-	<link rel="icon" href="images/anexgate-icon.png" type="image/png">
-	<link rel="shortcut icon" href="images/anexgate-icon.png">
-    <link rel="apple-touch-icon" href="images/anexgate-icon.png">
+	<link rel="icon" href="images/anexgate-icon-192.png" type="image/png">
+	<link rel="shortcut icon" href="images/anexgate-icon-192.png">
+    <link rel="apple-touch-icon" href="images/anexgate-icon-192.png">
     <link rel="stylesheet" type="text/css" href="styles/grapheditor.css">
 	<link rel="stylesheet" type="text/css" href="styles/anexdraw-studio.css">
 	<link rel="stylesheet" type="text/css" href="styles/anexdraw-workspace.css">
 	<link rel="stylesheet" type="text/css" href="styles/anexdraw-design-system.css">
 	<link rel="stylesheet" type="text/css" href="styles/anexdraw-network.css">
 	<link rel="stylesheet" type="text/css" href="styles/anexdraw-experience.css">
+	<link rel="stylesheet" type="text/css" href="styles/anexdraw-view3d.css">
+	<link rel="stylesheet" type="text/css" href="styles/anexdraw-ux.css">
 	<link rel="stylesheet" media="(forced-colors: active)" href="styles/high-contrast.css" id="high-contrast-stylesheet">
 	<script src="js/bootstrap.js"></script>
 	<script src="js/anexdraw-templates-catalog.js"></script>
@@ -53,6 +55,10 @@
 	<script src="js/anexdraw/view3d.js"></script>
 	<script src="js/anexdraw/tools.js"></script>
 	<script src="js/anexdraw/app.js"></script>
+	<script src="js/anexdraw/local-save.js"></script>
+	<script src="js/anexdraw/html-export.js"></script>
+	<script src="js/anexdraw/branding.js"></script>
+	<script src="js/anexdraw/ux-tweaks.js"></script>
 	<style type="text/css">
 		#geInfo {
 			display:flex;
@@ -97,7 +103,7 @@
 		@keyframes anexBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
 		.geAppIcon {
 			background-color: transparent !important;
-			background-image: url('images/anexgate-icon.png') !important;
+			background-image: url('images/anexgate-icon-192.png') !important;
 			background-size: contain !important;
 			background-repeat: no-repeat !important;
 			background-position: center center !important;
@@ -202,7 +208,7 @@
 		<span class="anex-splash-ring"></span>
 		<span class="anex-splash-ring r2"></span>
 		<span class="anex-splash-orbit"><i></i><i></i><i></i></span>
-		<img class="geSplashLogo" src="images/anexgate-icon.png" alt="AnexDRAW" />
+		<img class="geSplashLogo" src="images/anexgate-icon-192.png" alt="AnexDRAW" />
 	</div>
 	<div class="anex-splash-brand">AnexDRAW</div>
 	<div class="anex-splash-sub">Network &amp; flow diagram studio</div>
@@ -270,6 +276,10 @@ document.addEventListener('click', function(e) {
 
 (function() {
 	var activeUi = null;
+	// Flow animation repaints every link each frame: follow the user's Flow toggle (default off).
+	var anexFlowDefault = function() {
+		try { return localStorage.getItem('anexdraw_flow_enabled_v1') === '1' ? '1' : '0'; } catch (e) { return '0'; }
+	};
 	var applyAnexEdgeDefaults = function(graph) {
 		try {
 			var docThemes = window.Graph && Graph.prototype && Graph.prototype.defaultThemes;
@@ -295,7 +305,7 @@ document.addEventListener('click', function(e) {
 						setThemeAttr('labelBackgroundColor', 'default', true);
 						setThemeAttr('labelPadding', '2 6', false);
 						if (styleName === 'defaultEdge') {
-							setThemeAttr('flowAnimation', '1', true);
+							setThemeAttr('flowAnimation', anexFlowDefault(), false);
 							var strokeEl = styleNode.querySelector('add[as="strokeColor"]');
 							if (!strokeEl || strokeEl.getAttribute('value') === 'default') {
 								setThemeAttr('strokeColor', '#0284C7', false);
@@ -310,8 +320,12 @@ document.addEventListener('click', function(e) {
 			}
 			if (graph && graph.getStylesheet) {
 				var ss = graph.getStylesheet();
-				var patchStyle = function(styleObj, isEdge) {
+				var patchStyle = function(styleObj, isEdge, isNewEdgeStyle) {
 					if (!styleObj) return;
+					// New connections default to a 3pt line (existing diagrams keep their own widths).
+					if (isNewEdgeStyle && (styleObj.strokeWidth == null || styleObj.strokeWidth === '1' || styleObj.strokeWidth === 1)) {
+						styleObj.strokeWidth = '3';
+					}
 					styleObj.defaultLabelBackgroundColor = 'page';
 					if (styleObj.labelBackgroundColor == null) {
 						styleObj.labelBackgroundColor = 'default';
@@ -326,7 +340,7 @@ document.addEventListener('click', function(e) {
 						styleObj.strokeColor = '#0284C7';
 					}
 					if (isEdge && styleObj.flowAnimation == null) {
-						styleObj.flowAnimation = '1';
+						styleObj.flowAnimation = anexFlowDefault();
 					}
 				};
 				if (ss.getDefaultEdgeStyle) {
@@ -336,10 +350,10 @@ document.addEventListener('click', function(e) {
 					patchStyle(ss.styles.edgeLabel, false);
 				}
 				if (graph.defaultEdgeStyle) {
-					patchStyle(graph.defaultEdgeStyle, true);
+					patchStyle(graph.defaultEdgeStyle, true, true);
 				}
 				if (graph.currentEdgeStyle) {
-					patchStyle(graph.currentEdgeStyle, true);
+					patchStyle(graph.currentEdgeStyle, true, true);
 				}
 			}
 		} catch (err) {}
@@ -1082,7 +1096,8 @@ document.addEventListener('click', function(e) {
 		new MutationObserver(function(muts) {
 			muts.forEach(function(m) {
 				m.addedNodes.forEach(function(node) {
-					if (node.nodeType === 1) {
+					// Skip canvas SVG and anything without form fields: this runs for every node draw.io adds.
+					if (node.nodeType === 1 && !(node instanceof SVGElement) && node.getElementsByTagName && (node.tagName === 'INPUT' || node.tagName === 'SELECT' || node.getElementsByTagName('input').length || node.getElementsByTagName('option').length)) {
 						var inputs = node.querySelectorAll ? node.querySelectorAll('input[type="text"], input:not([type])') : [];
 						inputs.forEach(function(inp) {
 							if (inp.value && (/\.drawio/i.test(inp.value) || /Untitled Diagram/.test(inp.value))) {

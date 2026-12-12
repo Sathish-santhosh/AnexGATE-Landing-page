@@ -1320,7 +1320,7 @@
 			'  <div class="anex-filter-row" style="margin-top:2px;">',
 			'    <button type="button" class="anex-action-btn primary" id="anex-img-apply-canvas" style="flex:1;height:28px;">Apply to Canvas</button>',
 			'    <button type="button" class="anex-action-btn" id="anex-img-save-lib" style="height:28px;" title="Save PNG to gallery">Save PNG</button>',
-			'    <button type="button" class="anex-action-btn" id="anex-img-dl-png" style="height:28px;" title="Download PNG">&#11015;</button>',
+			'    <button type="button" class="anex-action-btn" id="anex-img-dl-png" style="height:28px;padding:0 9px;" title="Download PNG to Downloads/AnexDraw" aria-label="Download PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>',
 			'  </div>',
 			'</div>',
 
@@ -1718,8 +1718,16 @@
 		} else if (kind === 'image') {
 			this.editSelBanner.classList.add('active');
 			this.editSelTxt.textContent = 'Image Selected • Clean BG, Rotate, Crop & Enhance';
-			if (imgCell && (!this.studioImg || this.studioImg.targetCell !== imgCell)) {
-				this.loadCanvasImageIntoStudio(imgCell, { stayInTab: true });
+			// Image Studio decoding is heavy (canvas + colour scan): only while the Edit tab is
+			// visible, and only once the selection settles (selectTab('edit') re-syncs).
+			if (imgCell && this.activeTab === 'edit' && !this.collapsed && (!this.studioImg || this.studioImg.targetCell !== imgCell)) {
+				var wsSelf = this;
+				clearTimeout(this.studioLoadTimer);
+				this.studioLoadTimer = setTimeout(function() {
+					if (wsSelf.getSelectedImageCell() === imgCell && wsSelf.activeTab === 'edit' && (!wsSelf.studioImg || wsSelf.studioImg.targetCell !== imgCell)) {
+						wsSelf.loadCanvasImageIntoStudio(imgCell, { stayInTab: true });
+					}
+				}, 120);
 			}
 		} else if (kind === 'table') {
 			this.editSelBanner.classList.add('active');
@@ -3205,9 +3213,14 @@
 		body.querySelector('#anex-img-dl-png').onclick = function() {
 			var res = self.processStudioImage(1400);
 			if (!res) return;
+			var pngName = (self.studioImg.name || 'anexdraw-image').replace(/\.[a-z0-9]+$/i, '') + '-clean.png';
+			if (global.AnexDraw && global.AnexDraw.localSave) {
+				global.AnexDraw.localSave.saveFile(pngName, fetch(res.dataUrl).then(function(r) { return r.blob(); }), 'image/png');
+				return;
+			}
 			var a = document.createElement('a');
 			a.href = res.dataUrl;
-			a.download = (self.studioImg.name || 'anexdraw-image').replace(/\.[a-z0-9]+$/i, '') + '-clean.png';
+			a.download = pngName;
 			document.body.appendChild(a);
 			a.click();
 			document.body.removeChild(a);

@@ -148,33 +148,66 @@
 				'<b>' + esc(bp.title) + '</b><small>' + esc(bp.source ? 'From: ' + bp.source.title : '') + '</small>' +
 				'<span class="anex-start-bp-cta">Use blueprint ' + ICONS.arrow + '</span></span></button>').join('');
 
-			this.queueThumbnails(blueprints.map((bp) => bp.id));
+			this.queueThumbnails();
 		}
 
-		/** Renders thumbnails one per frame so the UI stays responsive. */
-		queueThumbnails(ids) {
-			const queue = ids.slice();
-			const step = () => {
-				const id = queue.shift();
+		/**
+		 * Renders thumbnails lazily: only cards that scroll into view while the
+		 * start center is open, one per idle slot. Nothing renders while it is
+		 * closed, so the editor stays idle (rendering every blueprint up front
+		 * kept the CPU busy for seconds after start-up).
+		 */
+		queueThumbnails() {
+			const gallery = this.root.querySelector('[data-role="gallery"]');
+			const pending = [];
+			let scheduled = false;
+			const idle = global.requestIdleCallback
+				? (fn) => global.requestIdleCallback(fn, { timeout: 250 })
+				: (fn) => global.setTimeout(fn, 16);
+			const pump = () => {
+				scheduled = false;
+				const slot = pending.shift();
 
-				if (!id) {
-					return;
-				}
-
-				const slot = this.root.querySelector('[data-thumb="' + id + '"]');
-
-				if (slot) {
+				if (slot && slot.isConnected && !slot.dataset.rendered) {
+					slot.dataset.rendered = '1';
 					try {
-						slot.innerHTML = this.thumbs.render(id);
+						slot.innerHTML = this.thumbs.render(slot.getAttribute('data-thumb'));
 					} catch (err) {
 						slot.innerHTML = '<span class="anex-start-thumb-error">Preview unavailable</span>';
 					}
 				}
 
-				global.setTimeout(step, 16);
+				if (pending.length) {
+					schedule();
+				}
+			};
+			const schedule = () => {
+				if (!scheduled) {
+					scheduled = true;
+					idle(pump);
+				}
 			};
 
-			global.setTimeout(step, 30);
+			if (this.thumbObserver) {
+				this.thumbObserver.disconnect();
+			}
+
+			if (!global.IntersectionObserver) {
+				gallery.querySelectorAll('[data-thumb]').forEach((slot) => pending.push(slot));
+				schedule();
+				return;
+			}
+
+			this.thumbObserver = new global.IntersectionObserver((entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						this.thumbObserver.unobserve(entry.target);
+						pending.push(entry.target);
+					}
+				});
+				schedule();
+			}, { rootMargin: '240px 0px' });
+			gallery.querySelectorAll('[data-thumb]').forEach((slot) => this.thumbObserver.observe(slot));
 		}
 
 		// ------------------------------------------------------------ state
