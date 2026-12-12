@@ -20,6 +20,14 @@ const HERO_SLIDES = [
     src: '/Hero/hero-3.jpeg',
     alt: 'AnexGATE secure retail and financial enterprise network connectivity',
   },
+  {
+    src: '/Hero/hero-4.jpeg',
+    alt: 'AnexGATE secure Healthcare network connectivity',
+  },
+  {
+    src: '/Hero/hero-5.jpeg',
+    alt: 'AnexGATE secure Industrial network connectivity',
+  },
 ];
 const SLIDE_COUNT = HERO_SLIDES.length;
 const AUTOPLAY_MS = 4500;
@@ -159,6 +167,30 @@ export default function HeroSection() {
     return () => ctx.revert();
   }, []);
 
+  // Only slide 1 is needed for the first paint; the rest load once the page is idle, well
+  // before autoplay reaches them, so they no longer compete with the initial page load.
+  const [restSlidesReady, setRestSlidesReady] = useState(false);
+  useEffect(() => {
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const go = () => setRestSlidesReady(true);
+    let idleId = 0;
+    const schedule = () => {
+      idleId = w.requestIdleCallback ? w.requestIdleCallback(go, { timeout: 1500 }) : window.setTimeout(go, 300);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+    return () => {
+      window.removeEventListener('load', schedule);
+      if (idleId) {
+        if (w.cancelIdleCallback) w.cancelIdleCallback(idleId);
+        else window.clearTimeout(idleId);
+      }
+    };
+  }, []);
+
   const trackSlides = [...HERO_SLIDES, HERO_SLIDES[0]];
 
   return (
@@ -182,11 +214,18 @@ export default function HeroSection() {
               className="w-full min-w-full h-full flex-shrink-0 relative"
               aria-hidden={index === pos && index !== SLIDE_COUNT ? undefined : true}
             >
-              <img
-                src={slide.src}
-                alt={index === SLIDE_COUNT ? '' : slide.alt}
-                className="absolute inset-0 w-full h-full object-cover object-center"
-              />
+              {(index === 0 || index === SLIDE_COUNT || restSlidesReady || index === pos) && (
+                <img
+                  src={slide.src}
+                  alt={index === SLIDE_COUNT ? '' : slide.alt}
+                  width={1280}
+                  height={720}
+                  decoding="async"
+                  // React 18.2 only forwards the lowercase attribute
+                  {...{ fetchpriority: index === 0 ? 'high' : 'low' }}
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                />
+              )}
             </div>
           ))}
         </div>
