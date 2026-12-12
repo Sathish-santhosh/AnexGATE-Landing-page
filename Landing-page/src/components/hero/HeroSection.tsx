@@ -28,6 +28,10 @@ const HERO_SLIDES = [
     src: '/Hero/hero-5.jpeg',
     alt: 'AnexGATE secure Industrial network connectivity',
   },
+  {
+    src: '/Hero/hero-6.jpeg',
+    alt: 'AnexGATE secure Jewellery network connectivity',
+  },
 ];
 const SLIDE_COUNT = HERO_SLIDES.length;
 const AUTOPLAY_MS = 4500;
@@ -236,7 +240,7 @@ export default function HeroSection() {
           className="absolute inset-0 lg:hidden"
           style={{
             background:
-              'linear-gradient(to bottom, rgba(244,248,253,0.9) 0%, rgba(244,248,253,0.78) 45%, rgba(244,248,253,0.74) 75%, rgba(244,248,253,0.84) 100%)',
+              'linear-gradient(to bottom, rgba(244,248,253,0.82) 0%, rgba(244,248,253,0.7) 45%, rgba(244,248,253,0.66) 75%, rgba(244,248,253,0.78) 100%)',
           }}
         />
         {/* lg+: directional light wash behind the left-hand copy */}
@@ -245,7 +249,7 @@ export default function HeroSection() {
           className="hidden lg:block absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(244,248,253,0.96) 0%, rgba(244,248,253,0.90) 36%, rgba(244,248,253,0.58) 54%, rgba(244,248,253,0.14) 74%, transparent 100%)',
+              'linear-gradient(90deg, rgba(244,248,253,0.84) 0%, rgba(244,248,253,0.74) 36%, rgba(244,248,253,0.44) 54%, rgba(244,248,253,0.1) 74%, transparent 100%)',
           }}
         />
         {/* Seamless hand-off into the next section */}
@@ -258,23 +262,42 @@ export default function HeroSection() {
           }}
         />
       </div>
-
       {/*
         FX 21 · Gravity Lens — rings + soft light pad, drawn exactly around the logo.
-        <lg the lens sits behind the copy, so the pad is lighter and the rings a touch softer.
+        The logo sits behind the left-hand copy, so the pad keeps the text readable over the rings.
       */}
       <HeroGravityLens
         anchorRef={logoRef}
         onReady={onLensReady}
-        className="z-[15] [--lens-opacity:0.85] [--lens-pad:0.3] lg:[--lens-opacity:1] lg:[--lens-pad:0.82]"
+        className="z-[15] [--lens-opacity:0.85] [--lens-pad:0.25] lg:[--lens-opacity:0.9] lg:[--lens-pad:0.38]"
       />
 
       {/*
-        Content. Layer stack on <lg (front → back): copy + buttons → logo & lens (centre of the hero)
-        → background photo. lg+: copy left, logo & lens right.
+        Content. Left: copy, with the logo & lens behind it (all breakpoints).
+        Right side is left open so the background slider photo shows through.
       */}
-      <div className="relative z-20 max-w-7xl mx-auto w-full px-5 sm:px-10 lg:px-16 pt-12 pb-16 sm:pt-14 sm:pb-20 lg:py-20 grid lg:gap-8 lg:items-center lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,600px)_minmax(0,1fr)] pointer-events-none">
-        <div className="relative text-left flex flex-col items-start gap-5 sm:gap-6 pointer-events-auto">
+      <div className="relative z-20 max-w-7xl mx-auto w-full px-5 sm:px-10 lg:px-16 pt-12 pb-16 sm:pt-14 sm:pb-20 lg:py-20 grid lg:items-center lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,600px)_minmax(0,1fr)] pointer-events-none">
+        <div className="relative isolate text-left flex flex-col items-start gap-5 sm:gap-6 pointer-events-auto">
+          {/* Logo stage — centred behind the copy; the lens is drawn around this logo */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center"
+          >
+            <div
+              ref={logoRef}
+              className={`hero-logo ${lensReady ? '' : 'hero-logo-breathe'} relative aspect-square w-[132px] min-[400px]:w-[144px] sm:w-[168px] md:w-[184px] lg:w-[176px] xl:w-[196px] rounded-full bg-white opacity-[0.10] shadow-[0_18px_44px_-14px_rgba(30,58,138,0.5),0_0_0_4px_rgba(255,255,255,0.8)]`}
+            >
+              <Image
+                src="/anexgate-icon-hero.png"
+                alt=""
+                fill
+                sizes="(min-width: 1280px) 196px, (min-width: 1024px) 176px, (min-width: 768px) 184px, (min-width: 640px) 168px, 144px"
+                className="select-none object-contain"
+                draggable={false}
+              />
+            </div>
+          </div>
+
           {/* 2-Line Headline */}
           <h1 className="text-[32px] min-[400px]:text-[36px] sm:text-[44px] lg:text-[42px] xl:text-[50px] font-extrabold tracking-tight text-slate-900 leading-[1.12]">
             <span className="hero-mask-line block pb-1">Understanding networks,</span>
@@ -305,30 +328,6 @@ export default function HeroSection() {
               <ShieldCheck className="w-4 h-4 text-[#1E3A8A]" />
               <span>Our Story</span>
             </Link>
-          </div>
-        </div>
-
-        {/*
-          Logo stage — the lens is centred on this logo at every breakpoint.
-          <lg: absolutely centred in the hero, behind the copy (watermark strength so text stays readable).
-          lg+: second grid column on the right.
-        */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center lg:relative lg:inset-auto lg:z-auto lg:h-[420px] xl:h-[480px] 2xl:h-[520px]"
-        >
-          <div
-            ref={logoRef}
-            className={`hero-logo ${lensReady ? '' : 'hero-logo-breathe'} relative aspect-square w-[136px] min-[400px]:w-[148px] sm:w-[172px] md:w-[190px] lg:w-[150px] xl:w-[184px] 2xl:w-[200px] rounded-full bg-white opacity-[0.32] lg:opacity-100 shadow-[0_18px_44px_-14px_rgba(30,58,138,0.5),0_0_0_4px_rgba(255,255,255,0.8)]`}
-          >
-            <Image
-              src="/anexgate-icon-hero.png"
-              alt=""
-              fill
-              sizes="(min-width: 1536px) 200px, (min-width: 1280px) 184px, (min-width: 1024px) 150px, (min-width: 768px) 190px, (min-width: 640px) 172px, 148px"
-              className="select-none object-contain"
-              draggable={false}
-            />
           </div>
         </div>
       </div>
