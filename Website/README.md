@@ -4,7 +4,7 @@ The public anexgate.com site, rebuilt from a full dump of the live site (Decembe
 
 | Part | What | Port |
 | --- | --- | --- |
-| `web/` | Next.js 16 (App Router, TypeScript): the 42 pages, statically generated | 3010 |
+| `web/` | Next.js 16 (App Router, TypeScript): the 42 pages, statically generated | 3007 |
 | `api/` | NestJS 12: captcha, the four forms, mail notifications, SQLite storage, admin export | 4010 |
 | `packages/contracts/` | Shared TypeScript: form schemas (Zod), datasheet and case-study catalog, API types | – |
 | `tools/legacy-import/` | Scripts that turned the dump into `web/` (pages, CSS, assets) | – |
@@ -29,7 +29,7 @@ cp web/.env.example web/.env.local    # optional: analytics IDs, site URL
 npm run dev        # contracts (watch) + API (watch) + Next.js dev server
 ```
 
-Open http://localhost:3010. The browser only talks to Next.js; `/api/*` is forwarded to the API
+Open http://localhost:3007. The browser only talks to Next.js; `/api/*` is forwarded to the API
 (`API_URL`, default `http://127.0.0.1:4010`). Swagger UI: http://localhost:4010/api/docs.
 
 In development every notification mail is written to `api/var/mail/*.eml` instead of being sent.
@@ -46,7 +46,7 @@ Set in `api/.env`: `NODE_ENV=production`, `MAIL_TRANSPORT=smtp` with `SMTP_URL` 
 `NEXT_PUBLIC_SITE_URL` (and the analytics IDs, if wanted) before `npm run build`, because they
 are built into the pages.
 
-Put a reverse proxy (nginx, Caddy, a load balancer) in front of port 3010 for TLS. The API only
+Put a reverse proxy (nginx, Caddy, a load balancer) in front of port 3007 for TLS. The API only
 needs to be reachable from the Next.js server. Keep `api/var/` (the SQLite database) on a
 persistent disk and back it up.
 
