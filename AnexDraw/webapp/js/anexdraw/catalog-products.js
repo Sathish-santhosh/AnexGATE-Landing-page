@@ -27,6 +27,8 @@
 			description: 'Next-gen firewall / UTM appliances for HO, branches and data centers.' })
 		.defineCategory({ id: 'anexgate-ace', title: 'AnexGATE · ACE SD-WAN Routers', group: 'anexgate', order: 20, expanded: true,
 			description: 'Multi-WAN 4G/LTE branch routers with failover, VPN and Wi-Fi.' })
+		.defineCategory({ id: 'anexgate-edge', title: 'AnexGATE · AnexFUSE & VPN Concentrators', group: 'anexgate', order: 25, expanded: true,
+			description: 'AnexFUSE packet-level SD-WAN controller and the Secure VPN concentrator family (VPN 10 - VPN 400).' })
 		.defineCategory({ id: 'anexgate-cloud', title: 'AnexGATE · Cloud & Management', group: 'anexgate', order: 30, expanded: true,
 			description: 'AnexHUB, AnexSHIELD, AnexSPOT and AnexConnect cloud services.' })
 		.defineCategory({ id: 'anexgate-rear', title: 'AnexGATE · Rear Panels', group: 'anexgate', order: 90, expanded: false,
@@ -50,6 +52,7 @@
 		'Check signal strength (RSSI/SINR) before fixing the location; mount the router and antennas high and away from metal enclosures.',
 		'Build an SSL VPN (or IPSec) tunnel to the HO USG / VPN concentrator - never expose DVR/NVR or POS ports to the internet.',
 		'Enrol the router in AnexConnect / AnexHUB for zero-touch configuration, health alerts and remote troubleshooting.',
+		'Need more than one link for a single session (FTP, SMB, VoIP)? Terminate the ACE on an AnexFUSE Controller for packet-level aggregation or zero-loss duplication.',
 		'Enable QoS to prioritise billing/POS and video traffic; rate-limit guest Wi-Fi.',
 		'Put CCTV, POS and staff devices on separate LAN ports/VLANs and disable unused ports.',
 		'Change default credentials, use WPA2/WPA3 for Wi-Fi and keep firmware updated.',
@@ -260,11 +263,12 @@
 			size: { w: 150, h: 92 },
 			series: 'Cloud NMS · Centralized monitoring & management',
 			datasheet: "AnexGATE's Tailored Network Security Solutions for Specs Markers.pdf",
-			summary: 'AnexHUB is the centralized console that collects data from all branch devices and provides a unified management interface: monitor device health, bandwidth usage and traffic in real time from HO, with zero-touch deployment and centralized configuration.',
-			highlights: [['Scope', 'All branches'], ['Deployment', 'Zero-touch'], ['Monitoring', 'Real-time'], ['Policies', 'Unified']],
-			features: ['Comprehensive network visibility', 'Unified policies for bandwidth, web filtering and access control', 'Real-time branch health dashboard', 'Proven at 1,743 branches (Asirvad Finance)'],
+			summary: 'AnexHUB is the centralized console and zero-touch deployment platform for AnexGATE ACE routers: an ACE talks to the AnexHUB cloud, sets itself up and synchronises its configuration; changes made in AnexHUB or on the device are synced both ways, the most recent configuration winning. Monitor device health, bandwidth usage and alerts in real time from HO.',
+			highlights: [['Scope', 'All branches'], ['Deployment', 'Zero-touch'], ['Config sync', 'Two-way'], ['Policies', 'Unified']],
+			features: ['Zero-touch deployment with one click', 'Two-way configuration sync (newest configuration wins)', 'Device zones and user zones for delegated administration', 'Dashboard: online / offline devices, bandwidth per device, alerts', 'Unified policies for bandwidth, web filtering and access control', 'Proven at 1,743 branches (Asirvad Finance)'],
 			bestPractices: [
 				'Onboard devices with zero-touch provisioning and name them by site code for quick search.',
+				'Group devices into device zones and give each admin only the user zone they manage.',
 				'Create policy templates per branch type (office, ATM, store) and apply them consistently.',
 				'Review bandwidth and failover reports weekly to plan ISP upgrades.',
 			],
@@ -277,9 +281,9 @@
 			size: { w: 150, h: 92 },
 			series: 'Cloud security · Web filtering & threat detection',
 			datasheet: 'Asirvad One pager Case Study.pdf',
-			summary: 'AnexSHIELD provides advanced threat detection and real-time mitigation across the enterprise network: granular web filtering, monitoring of incoming and outgoing traffic, and consistent security policies across all branches.',
-			highlights: [['Filtering', 'Granular web'], ['Threats', 'Real-time'], ['Compliance', 'RBI-ready'], ['Scope', 'All branches']],
-			features: ['Web filtering and threat detection', 'Phishing and malicious-site blocking', 'Consistent policy enforcement across branches', 'Compliance management'],
+			summary: 'AnexSHIELD (AnexGATE DNS cloud web security) provides DNS web filtering, threat detection and real-time mitigation across the enterprise network: the ACE redirects every DNS request to AnexGATE DNS, which checks it against the web policy and grants or blocks access - one consistent policy for all branches.',
+			highlights: [['Filtering', 'DNS · granular web'], ['Threats', 'Real-time'], ['Compliance', 'RBI-ready'], ['Scope', 'All branches']],
+			features: ['DNS web filtering: user → ACE → AnexGATE DNS → policy check → allow / block', 'Phishing and malicious-site blocking', 'Consistent policy enforcement per user / location and across branches', 'Compliance management'],
 			bestPractices: [
 				'Start with a strict category policy (malware, phishing, proxies blocked) and allow-list business domains.',
 				'Apply the same policy set to every branch to avoid security blind spots.',
@@ -345,13 +349,115 @@
 		highlights: [],
 		specs: [],
 		useCases: [],
-		tags: 'anexgate cloud service nms ' + service.id + ' ' + service.name,
+		tags: 'anexgate cloud service nms ' + service.id + ' ' + service.name + (service.id === 'anexshield' ? ' dns web filtering' : ''),
 		...service,
 	}));
+
+	// ------------------------------------------ AnexFUSE & VPN concentrators
+
+	/*
+	 * From the anexgate.com product pages (AnexFUSE Controller, AnexGATE VPN
+	 * Concentrator) and the VPN 10 & 25 / 50 & 100 / 250 & 400 datasheets
+	 * (Website/web/public/static/img/vpn).
+	 */
+	const ANEXFUSE = {
+		id: 'anexfuse-controller',
+		kind: 'product',
+		family: 'anexgate-edge',
+		category: 'anexgate-edge',
+		name: 'AnexFUSE Controller',
+		label: 'AnexFUSE Controller',
+		model: 'AnexFUSE',
+		series: 'SD-WAN controller · Packet-level bonding',
+		role: 'Data-center aggregation controller',
+		image: PRODUCT_IMG + 'anexfuse-controller.svg',
+		size: { w: 200, h: 37 },
+		summary: 'AnexFUSE works at the packet level: branch ACE routers spread the packets of even a single connection across all WAN links and the AnexFUSE Controller in the data center re-assembles them. It gives combined throughput, Active/Passive failover about 5x faster than traditional VPNs (Layer 2 + Layer 3), and a zero-packet-loss fault-tolerance mode.',
+		highlights: [['Bonding', 'Per packet'], ['Failover', '~5x faster than VPN'], ['Layers', 'L2 + L3'], ['Peers', 'ACE routers']],
+		specs: [
+			['Combined Throughput mode', 'Packets of every session distributed across all online WAN links and re-assembled at the controller - true aggregation even for single TCP sessions (FTP, SMB, rsync)'],
+			['Active/Passive Failover mode', 'Highest-priority WAN carries the VPN; when it goes offline the next-priority WAN (e.g. SIM 2) takes over and the VPN re-establishes automatically'],
+			['Fault Tolerance mode', 'Every packet sent over all links; the controller de-duplicates so packet loss on one link is restored from the other (zero packet loss, low jitter)'],
+			['Operating layers', 'Layer 2 and Layer 3'],
+			['Placement', 'Data center / head office, in front of the application servers'],
+			['Branch peers', 'AnexGATE ACE SD-WAN routers (dual / quad SIM, broadband)'],
+		],
+		features: ['Bandwidth aggregation per packet', 'Sub-minute Active/Passive failover', 'Zero-packet-loss mode for VoIP and video', 'Higher fault tolerance against link failures'],
+		useCases: ['VoIP, video and other loss-sensitive applications', 'Large file transfers / backups over several 4G links', 'Logistics, manufacturing, hospitals and surveillance sites'],
+		bestPractices: [
+			'Place the AnexFUSE Controller at the data center on a stable, high-bandwidth line - it terminates every branch tunnel.',
+			'Use links from different carriers at the branch (SIM 1 + SIM 2 + broadband) so a carrier outage never hits every path.',
+			'Choose the mode per site: Combined Throughput for bandwidth, Active/Passive to save data, Fault Tolerance for VoIP / packet-loss-sensitive apps.',
+			'Fault Tolerance sends every packet on every link - size the SIM data plans for the duplicate traffic.',
+		],
+		tags: 'anexgate anexfuse fuse controller sd-wan sdwan bonding aggregation packet failover fault tolerance zero packet loss data center',
+	};
+
+	/* VPN Concentrator family - rows from the VPN datasheets. */
+	const VPN_MODELS = [
+		{ id: 'vpn10', model: 'VPN 10', segment: 'Small enterprise', datasheet: 'VPN 10 & 25 Datasheet.pdf', platform: 'MIPS', rj45: '5', wan: '3', lan: '1', usb: '1', clients: '~15', ssl: '1' },
+		{ id: 'vpn25', model: 'VPN 25', segment: 'Small enterprise', datasheet: 'VPN 10 & 25 Datasheet.pdf', platform: 'Intel', rj45: '4', wan: '3*', lan: '1*', usb: '2', clients: '~30', ssl: '20' },
+		{ id: 'vpn50', model: 'VPN 50', segment: 'Medium enterprise', datasheet: 'VPN  50 & 100 Datasheet.pdf', platform: 'Intel', rj45: '4', wan: '3*', lan: '1*', usb: '2', clients: '~75', ssl: 'Unlimited' },
+		{ id: 'vpn100', model: 'VPN 100', segment: 'Medium enterprise', datasheet: 'VPN  50 & 100 Datasheet.pdf', platform: 'Intel', rj45: '4', wan: '3*', lan: '1*', usb: '2', clients: '~125', ssl: 'Unlimited' },
+		{ id: 'vpn250', model: 'VPN 250', segment: 'Large enterprise', datasheet: 'VPN  250 & 400 Datasheet.pdf', platform: '', rj45: '4', wan: '3*', lan: '1*', usb: '2', clients: '~300', ssl: 'Unlimited' },
+		{ id: 'vpn400', model: 'VPN 400', segment: 'Large enterprise', datasheet: 'VPN  250 & 400 Datasheet.pdf', platform: 'Intel', rj45: '4', wan: '4*', lan: '1', usb: '2', clients: '~400', ssl: 'Unlimited' },
+	];
+
+	const VPN_BEST_PRACTICES = [
+		'Terminate branch and remote-user tunnels on the concentrator at HO / DC and keep the LAN behind it.',
+		'Give the concentrator two ISP links (H1 / H2) and branches two links (B1 / B2) so the tunnel re-builds over any surviving pair.',
+		'Prefer SSL VPN or IPSec with AES-256 and Perfect Forward Secrecy; avoid PPTP for new deployments.',
+		'Write granular access rules per VPN user, network or location instead of full-LAN access.',
+		'Size by concurrent VPN clients with ~30% headroom and monitor connected / disconnected clients.',
+	];
+
+	function toVpnItem(row) {
+		const desktop = row.id === 'vpn10';
+
+		return {
+			id: 'anex-' + row.id,
+			kind: 'product',
+			family: 'anexgate-edge',
+			category: 'anexgate-edge',
+			name: 'AnexGATE ' + row.model + ' Concentrator',
+			label: 'AnexGATE ' + row.model,
+			model: row.model,
+			series: 'Secure VPN Concentrator · ' + row.segment,
+			role: 'VPN Concentrator',
+			datasheet: row.datasheet,
+			image: PRODUCT_IMG + (desktop ? 'vpn10-front.png' : 'vpn-concentrator.svg'),
+			size: desktop ? { w: 120, h: 79 } : { w: 200, h: 37 },
+			summary: 'AnexGATE ' + row.model + ' is a Secure VPN concentrator for ' + row.segment.toLowerCase() + 's: PPTP, IPSec and SSL VPN on one platform for remote offices, out-stationed employees and customers, with multi-ISP aggregation, load balancing and automatic tunnel failover. Its IPSec VPN interoperates with most third-party VPNs.',
+			highlights: [['VPN clients', row.clients], ['SSL VPN servers', row.ssl], ['Ports', row.wan + ' WAN · ' + row.lan + ' LAN'], ['Segment', row.segment]],
+			specs: [
+				['Series', 'Secure VPN Concentrator · ' + row.segment],
+				row.platform ? ['Platform', row.platform] : null,
+				['Port speed', '10/100/1000 Mbps'],
+				['RJ45 ports', row.rj45],
+				['WAN ports', row.wan],
+				['LAN ports', row.lan],
+				['USB ports', row.usb],
+				['VPN clients', row.clients],
+				['IPSec VPN', 'Yes'],
+				['SSL VPN servers', row.ssl],
+				['VPN protocols', 'PPTP, IPSec, SSL VPN'],
+				['Encryption', 'AES-256, RC2, Blowfish · Perfect Forward Secrecy'],
+				['Multi-ISP', 'Aggregation, load balancing and failover'],
+			].filter(Boolean),
+			features: ['Authentication, confidentiality, access control and data integrity', 'Granular access rules by VPN user, network address or location', 'Multiple VPN servers on the same hardware', 'Support for home / remote working'],
+			useCases: desktop
+				? ['Small offices and shops with Wi-Fi and 3G/4G backup', 'Branch end of a site-to-site tunnel']
+				: ['Head-office / data-center VPN hub for branches', 'Remote-access gateway for out-stationed staff'],
+			bestPractices: VPN_BEST_PRACTICES,
+			tags: ['anexgate', 'vpn', 'concentrator', 'secure vpn', 'ssl vpn', 'ipsec', 'pptp', 'remote access', 'site-to-site', row.model, row.id].join(' '),
+			sizing: { vpnClients: parseInt(row.clients.replace(/[^0-9]/g, ''), 10) || 0 },
+		};
+	}
 
 	// ------------------------------------------------------------ registration
 
 	catalog.addItems(USG_MODELS.map(toUsgItem));
 	catalog.addItems(ACE_MODELS.map(toAceItem));
+	catalog.addItems([ANEXFUSE].concat(VPN_MODELS.map(toVpnItem)));
 	catalog.addItems(CLOUD_SERVICES);
 })(typeof window !== 'undefined' ? window : this);

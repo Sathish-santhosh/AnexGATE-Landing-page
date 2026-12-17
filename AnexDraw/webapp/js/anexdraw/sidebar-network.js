@@ -29,6 +29,7 @@
 		'anexgate-usg': { w: 104, h: 34, variant: 'wide' },
 		'anexgate-rear': { w: 104, h: 34, variant: 'wide' },
 		'anexgate-ace': { w: 66, h: 50, variant: 'mid' },
+		'anexgate-edge': { w: 104, h: 34, variant: 'wide' },
 		'anexgate-cloud': { w: 76, h: 46, variant: 'mid' },
 		default: { w: 46, h: 38, variant: 'small' },
 	};

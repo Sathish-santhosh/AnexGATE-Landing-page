@@ -107,7 +107,7 @@
 					const b = ctx.byId.get(edge.target);
 					const families = new Set([a && a.family, b && b.family]);
 
-					return families.has('anexgate-ace') && families.has('anexgate-usg')
+					return families.has('anexgate-ace') && (families.has('anexgate-usg') || families.has('anexgate-edge'))
 						? [{ message: ctx.name(a) + ' ↔ ' + ctx.name(b) + ': use an SSL or IPSec VPN tunnel between sites.', cellIds: [edge.id] }]
 						: [];
 				});
@@ -146,7 +146,7 @@
 				const hasHa = ctx.snapshot.edges.some((edge) => edge.linkId === 'ha');
 
 				return hasHa ? [] : ctx.snapshot.nodes
-					.filter((node) => node.family === 'anexgate-usg' && node.itemId !== 'awp')
+					.filter((node) => (node.family === 'anexgate-usg' && node.itemId !== 'awp') || node.family === 'anexgate-edge')
 					.filter((node) => ctx.edgesOf(node.id).filter((edge) => edge.linkId === 'ssl-vpn' || edge.linkId === 'ipsec-vpn').length >= 2)
 					.map((node) => ({
 						message: ctx.name(node) + ' terminates several VPN tunnels. Consider an Active-Passive HA pair so branches stay connected.',

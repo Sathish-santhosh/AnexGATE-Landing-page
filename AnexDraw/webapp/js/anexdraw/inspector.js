@@ -26,6 +26,7 @@
 	const FAMILY_LABELS = {
 		'anexgate-usg': 'AnexGATE · Security Gateway',
 		'anexgate-ace': 'AnexGATE · SD-WAN Router',
+		'anexgate-edge': 'AnexGATE · AnexFUSE / VPN Concentrator',
 		'anexgate-cloud': 'AnexGATE · Cloud Service',
 	};
 	const SEVERITY_LABELS = { critical: 'Critical', warning: 'Warning', info: 'Suggestion' };
