@@ -1,0 +1,27 @@
+{
+  "name": "anexgate-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "anexgate.com rebuilt with Next.js (web) and NestJS (api).",
+  "workspaces": [
+    "packages/*",
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "build:contracts": "npm run build -w @anexgate/contracts",
+    "build": "npm run build:contracts && npm run build -w @anexgate/api && npm run build -w @anexgate/web",
+    "dev": "npm run build:contracts && concurrently -k -n contracts,api,web -c gray,magenta,cyan \"npm run dev -w @anexgate/contracts\" \"npm run start:dev -w @anexgate/api\" \"npm run dev -w @anexgate/web\"",
+    "start": "concurrently -k -n api,web -c magenta,cyan \"npm run start:prod -w @anexgate/api\" \"npm run start -w @anexgate/web\"",
+    "test": "npm run build:contracts && npm test -w @anexgate/contracts && npm test -w @anexgate/api && npm run test:e2e -w @anexgate/api",
+    "lint": "npm run lint -w @anexgate/api && npm run lint -w @anexgate/web",
+    "typecheck": "npm run build:contracts && npm exec -w @anexgate/web -- next typegen && tsc -p web --noEmit && tsc -p api --noEmit",
+    "import:legacy": "node tools/legacy-import/convert.mjs ../../site-dump/anexgate.com web && node tools/legacy-import/copy-assets.mjs ../../site-dump/anexgate.com web && node tools/legacy-import/extract-data.mjs ../../site-dump/anexgate.com packages/contracts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

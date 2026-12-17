@@ -1,0 +1,128 @@
+/*
+ * Styles for what the rebuild adds on top of the original markup: the confirmation popup that
+ * replaces Django's message box, inline form errors and a few resets for elements that were
+ * <span>/<a> on the live site and are now real buttons/labels. Everything else comes verbatim
+ * from the legacy stylesheets imported before this file.
+ */
+
+/* Confirmation popup after a form is sent (.msg_pop_up had no CSS on the live site). */
+.msg_pop_up {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.msg_pop_up__box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 28px 24px;
+  border-radius: 8px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  animation: msg-pop-in 0.25s ease-out;
+}
+
+.msg_pop_up__box p {
+  margin: 0;
+  color: #444;
+  font-size: 16px;
+}
+
+.msg_pop_up__icon {
+  display: block;
+  margin-bottom: 12px;
+  color: #28a745;
+  font-size: 52px;
+}
+
+.close_msg {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: #666;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close_msg:hover,
+.close_msg:focus-visible {
+  color: #002366;
+}
+
+@keyframes msg-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msg_pop_up__box {
+    animation: none;
+  }
+}
+
+/* Inline validation messages. */
+.field-error {
+  display: block;
+  margin: 2px 0 6px;
+  color: #dc3545;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+ul.form-errors {
+  margin: 8px 0;
+  padding-left: 18px;
+  color: #dc3545;
+  font-size: 14px;
+  text-align: left;
+}
+
+[aria-invalid='true'] {
+  border-color: #dc3545 !important;
+}
+
+/* Captcha image placeholder while a new challenge loads. */
+.captcha--loading {
+  opacity: 0.4;
+}
+
+/* The partner form's <th> text is now a <label>, which must look like plain header text. */
+.partner-label {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* The datasheet popup's close "×" was a <span>; it is a button now. */
+button.close_btns {
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+/* Disabled submit buttons while a request is in flight. */
+form [type='submit']:disabled,
+form button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}

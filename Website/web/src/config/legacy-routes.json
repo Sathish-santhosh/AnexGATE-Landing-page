@@ -1,0 +1,249 @@
+[
+  {
+    "route": "/",
+    "title": "AnexGate | SD-WAN Routers & UTM Firewalls Made in India",
+    "description": "Smart link aggregation, failover, and traffic optimization across multiple WANs. Reliable branch-to-branch and cloud access at scale.",
+    "inSitemap": true
+  },
+  {
+    "route": "/about/career/",
+    "title": "AnexGate | Careers",
+    "description": "AnexGATE is a company that believes in the core philosophy of problem solving and creating ingenious solutions for the global markets. We are always looking...",
+    "inSitemap": true
+  },
+  {
+    "route": "/about/internship/",
+    "title": "AnexGate | Internships",
+    "description": "AnexGATE accepts Interns at our Belagavi office in two slots per year — the first slot for interns is during the June/July/August months and the second slot...",
+    "inSitemap": true
+  },
+  {
+    "route": "/about/our-team/",
+    "title": "AnexGate | Our Team",
+    "description": "Rahul Gupta, a 1975 Engineering Graduate has been associated with the IT Industry for more than 30 years. Rahul Gupta started his IT career as an Associate...",
+    "inSitemap": true
+  },
+  {
+    "route": "/about/overview/",
+    "title": "AnexGate | About us",
+    "description": "“To make High Technology Products & Solutions as an end-to-end service to customers in domains that requires remote connectivity and monitoring”",
+    "inSitemap": true
+  },
+  {
+    "route": "/information/become-partner/",
+    "title": "AnexGate | Become Partner",
+    "description": "At AnexGate, we believe strong partnerships are built on trust, transparency, and shared success. Our Channel Partner Program is built for system...",
+    "inSitemap": true
+  },
+  {
+    "route": "/information/partner-benefits/",
+    "title": "AnexGate | Partner Benefits",
+    "description": "You want to offer a powerful and cost-saving security and access solution made in India to your customers? Then enjoy the benefits from our partnership...",
+    "inSitemap": false
+  },
+  {
+    "route": "/information/training-certification/",
+    "title": "AnexGate | Training Certificate",
+    "description": "SSSPL offers a range of training courses to AnexPartners to ensure you develop the necessary breadth and depth of expertise to achieve maximum sales growth....",
+    "inSitemap": false
+  },
+  {
+    "route": "/media/case-study/",
+    "title": "AnexGate | Case Studies",
+    "description": "This case study speaks about how we created a secure solution for a cruise line to have stable and secure connectivity, even a couple of kilometer off the...",
+    "inSitemap": false
+  },
+  {
+    "route": "/media/corporate/",
+    "title": "AnexGate | Corporate Profile",
+    "description": "The Solutions Portfolio speaks about how AnexGATE creates advanced secure connectivity and Network Security solutions for a wide range of industry verticals.",
+    "inSitemap": true
+  },
+  {
+    "route": "/media/datasheets/",
+    "title": "AnexGate | Product Datasheets",
+    "inSitemap": false
+  },
+  {
+    "route": "/media/datasheets/2/",
+    "title": "AnexGate | Product Datasheets",
+    "inSitemap": false
+  },
+  {
+    "route": "/media/datasheets/3/",
+    "title": "AnexGate | Product Datasheets",
+    "inSitemap": false
+  },
+  {
+    "route": "/media/datasheets/4/",
+    "title": "AnexGate | Product Datasheets",
+    "inSitemap": false
+  },
+  {
+    "route": "/products/anexconnect/",
+    "title": "AnexGate | AnexCONNECT Centralized Router Management Platform",
+    "description": "AnexCONNECT is a value addition to your network, acting as a powerful network management software that helps you connect and manage your entire fleet of ACE...",
+    "inSitemap": true
+  },
+  {
+    "route": "/products/anexfuse-controller/",
+    "title": "AnexGate | AnexFuse - Dual SIM Bandwidth Aggregation",
+    "description": "BANDWIDTH! - One of the most crucial tools for any business worldwide. Especially post pandemic, most businesses are adapting to the online model and run on...",
+    "inSitemap": false
+  },
+  {
+    "route": "/products/anexgate-ace-sdwan-router/",
+    "title": "AnexGate | ACE SD-WAN Router - Dual SIM Router",
+    "description": "AnexGATE ACE is a revolutionary cost effective secure connectivity appliance that allows you to securely interconnect your distributed locations to your...",
+    "inSitemap": true
+  },
+  {
+    "route": "/products/anexgate-dns-cloud-web-security/",
+    "title": "AnexGate | AnexDNS - Web-Filtering Solution",
+    "description": "Protect your business from online threats with AnexDNS. Our cloud-based DNS web filtering solution provides advanced protection against malware, phishing,...",
+    "inSitemap": false
+  },
+  {
+    "route": "/products/anexgate-patrol/",
+    "title": "AnexGate | AnexGate Patrol",
+    "description": "UNMATCHED SOLUTION FOR SECURING CONFIDENTIAL DATA EVEN WHILE WORKING FROM HOME OR WORKING REMOTELY.",
+    "inSitemap": false
+  },
+  {
+    "route": "/products/anexgate-unified-security-gateway/",
+    "title": "AnexGate | Unified Security Gateway Appliance",
+    "description": "AnexGATE USG is a Comprehensive Threat Management Solution designed to protect your network from external and internal threats as well as a Secure...",
+    "inSitemap": true
+  },
+  {
+    "route": "/products/anexgate-vpn-concentrator/",
+    "title": "AnexGate | VPN Concentrator and Load Balancer",
+    "description": "The Virtual Private Network is modernising the way that businesses communicate. It is moulding a secure pathway for companies to reduce on capital costs for...",
+    "inSitemap": true
+  },
+  {
+    "route": "/products/anexhub-zero-touch-deployment/",
+    "title": "AnexGate | AnexHub - Zero Touch Deployment Platform",
+    "description": "AnexHub is a value-add solution to your existing AnexGATE Network that enables Network Admins to deploy multiple appliances, manage and push configurations...",
+    "inSitemap": true
+  },
+  {
+    "route": "/products/anexshield-cloud-web-security/",
+    "title": "AnexGate | AnexDNS - Web-Filtering Solution",
+    "description": "Protect your business from online threats with AnexDNS. Our cloud-based DNS web filtering solution provides advanced protection against malware, phishing,...",
+    "inSitemap": true
+  },
+  {
+    "route": "/products/anexspot-cloud-based-aaa-solution/",
+    "title": "AnexSPOT | Cloud-managed Secure Hotspot solution",
+    "description": "AnexSPOT is a cloud-managed guest Wi-Fi hotspot and secure hotspot solution that has a wide spectrum of applications for industries and locations that offer...",
+    "inSitemap": true
+  },
+  {
+    "route": "/products/anexstore/",
+    "title": "AnexGate | AnexSTORE Centralized File Server and Data Security Appliance",
+    "description": "Data is one of the most critical assets for any company. Data-driven companies rely heavily on the easy availability and access of large volumes of data...",
+    "inSitemap": false
+  },
+  {
+    "route": "/solutions/ai-powered-data-loss-prevention/",
+    "title": "AnexGate | AI Powered Data Loss Prevention",
+    "description": "Sensitive data is one of the most valuable assets for enterprises and government organizations. Protecting confidential information from accidental exposure...",
+    "inSitemap": true
+  },
+  {
+    "route": "/solutions/hospitality-guest/",
+    "title": "AnexGate | Hospitality Guest Wi-Fi and Captive Portal AAA",
+    "description": "Guest connectivity has become a standard expectation across hospitality, healthcare, education, retail, and public venues. While guests demand seamless and...",
+    "inSitemap": true
+  },
+  {
+    "route": "/solutions/integrated-security/",
+    "title": "AnexGate | Integrated Security Solutions",
+    "description": "We create custom solutions for Network Security and Secure Connectivity, offering comprehensive integrated security solutions. This enables a secure...",
+    "inSitemap": false
+  },
+  {
+    "route": "/solutions/internal-threat-management/",
+    "title": "AnexGate | Internal Threat Management for Enterprise",
+    "description": "All companies manage confidential data and deal with proprietary intellectual property that needs to be protected at all times. The threats are not...",
+    "inSitemap": false
+  },
+  {
+    "route": "/solutions/malware-sandbox/",
+    "title": "AnexGate | Malware Sandbox and AI Threat Analysis",
+    "description": "Modern cyber threats are increasingly sophisticated, using techniques designed to evade traditional signature-based security controls. Zero-day malware,...",
+    "inSitemap": true
+  },
+  {
+    "route": "/solutions/mpls-replacement/",
+    "title": "AnexGate | MPLS Replacement",
+    "description": "In the conventional sense, most remote and distributed offices are still using MPLS Technology for their connectivity and this has served them well for most...",
+    "inSitemap": false
+  },
+  {
+    "route": "/solutions/multilink-failover/",
+    "title": "AnexGate | Multi-WAN Load Balancing and Failover",
+    "description": "Most companies rely on a single leased line or an MPLS Connection for all their internet needs. What if the connection is down? Every hour of downtime costs...",
+    "inSitemap": false
+  },
+  {
+    "route": "/solutions/scada-network-security/",
+    "title": "AnexGate | IoT OT and SCADA Network Security and Remote Maintenance",
+    "description": "Industrial and critical infrastructure environments rely on interconnected systems that must operate continuously and reliably. IoT, OT, and SCADA networks...",
+    "inSitemap": true
+  },
+  {
+    "route": "/solutions/secure-access-service-edge/",
+    "title": "AnexGate | Secure Access Service Edge Solution",
+    "description": "Secure Access Service Edge is a cloud-centric networking and security framework designed for modern, distributed enterprises. It converges access,...",
+    "inSitemap": true
+  },
+  {
+    "route": "/solutions/secure-branch-connectivity/",
+    "title": "AnexGate | Secure Branch Connectivity & SD-WAN Solution",
+    "description": "Modern enterprises operate across geographically distributed branch locations, cloud platforms, and hybrid IT environments. Reliable, secure, and...",
+    "inSitemap": true
+  },
+  {
+    "route": "/solutions/secure-remote-work/",
+    "title": "AnexGate | Secure Remote Work and VPN Access Solution",
+    "description": "Remote and hybrid work environments require secure and reliable access to enterprise applications. This solution enables encrypted connectivity for remote...",
+    "inSitemap": true
+  },
+  {
+    "route": "/solutions/unified-threat-management/",
+    "title": "AnexGate | Unified Threat Management Solution",
+    "description": "Unified Threat Management provides comprehensive network security by consolidating multiple protection functions into a single integrated platform. It...",
+    "inSitemap": true
+  },
+  {
+    "route": "/solutions/work-from-home/",
+    "title": "AnexGate | Secure Work from Home Solutions with 4G Backup",
+    "description": "All major industry verticals have announced work from home for all the major teams that don’t need to be physically present in the office. This has resulted...",
+    "inSitemap": false
+  },
+  {
+    "route": "/solutions/zero-touch-deployment/",
+    "title": "AnexGate | Zero Touch Deployment and Central Network Management",
+    "description": "Zero Touch Deployment enables rapid provisioning of network devices without manual configuration. Central Network Management provides unified visibility and...",
+    "inSitemap": true
+  },
+  {
+    "route": "/support/anexCare/",
+    "title": "AnexGate | AnexCARE Support and Warranty Subscription",
+    "description": "AnexCare is the official support and services subscription designed to keep your AnexGate deployments running securely, reliably, and without disruption....",
+    "inSitemap": true
+  },
+  {
+    "route": "/support/contact/",
+    "title": "AnexGate | Contact Us",
+    "description": "HEAD OFFICE Fourth Floor, AK Arcade, Katha No. 347, Old Madras Rd, above Unilet Showroom, TC Palya, Bhattrahalli, Bengaluru, Karnataka 560049 (INDIA)",
+    "inSitemap": true
+  },
+  {
+    "route": "/support/renewal-request/",
+    "title": "AnexGate | Support Renewal Request",
+    "inSitemap": false
+  }
+]
