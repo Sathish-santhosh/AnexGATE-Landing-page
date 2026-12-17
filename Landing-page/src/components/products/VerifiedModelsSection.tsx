@@ -34,6 +34,11 @@ const specTitle = (ds: DatasheetEntry): string => {
     const simText = ds.aceSpecs.simSlots > 0 ? `${ds.aceSpecs.simSlots} SIM (${ds.aceSpecs.simMode})` : ds.aceSpecs.simMode;
     return `${ds.modelName}: ${ds.aceSpecs.wanPorts} WAN + ${ds.aceSpecs.lanPorts} LAN (${ds.aceSpecs.portSpeed}) · ${simText} · Wi-Fi ${ds.aceSpecs.wifi} · IPsec ${ds.aceSpecs.ipsecTunnels} / SSL ${ds.aceSpecs.sslTunnels}. Click to download ${ds.fileName}`;
   }
+  if (ds.vpnSpecs) {
+    return `${ds.modelName}: ${ds.vpnSpecs.platform} · ${ds.vpnSpecs.rj45Ports} RJ45${
+      ds.vpnSpecs.sfpPorts ? ` + ${ds.vpnSpecs.sfpPorts} SFP` : ''
+    } · ${ds.vpnSpecs.vpnClients} clients · ${ds.vpnSpecs.sslVpnServers} SSL VPN server(s). Click to download ${ds.fileName}`;
+  }
   return `${ds.modelName} — ${ds.seriesLabel}. Click to download ${ds.fileName}`;
 };
 
@@ -88,6 +93,7 @@ export default function VerifiedModelsSection({ productSlug, models }: VerifiedM
   const tagValue = (ds: DatasheetEntry): string => {
     if (ds.specs) return metric.format(metric.pick(ds.specs));
     if (ds.aceSpecs) return formatAceTagMetric(ds.aceSpecs);
+    if (ds.vpnSpecs) return `${ds.vpnSpecs.vpnClients} clients`;
     if (ds.kind === 'case-study') return 'Case Study';
     return 'Guide';
   };
@@ -138,15 +144,28 @@ export default function VerifiedModelsSection({ productSlug, models }: VerifiedM
                 </a>
               </span>
             )}
-            {productDatasheets.length > 1 && !allHaveFirewallSpecs && (
+            {productDatasheets.length > 1 && !allHaveFirewallSpecs && productSlug === 'ace-sdwan' && (
               <span className="block mt-1 text-slate-600">
-                <strong className="text-slate-800">9 ACE router models + AWP</strong> · Multi-WAN, 10/100 &amp; Gigabit, 0–4
+                <strong className="text-slate-800">9 ACE router models + AWP + Comparison Sheet</strong> · Multi-WAN, 10/100 &amp; Gigabit, 0–4
                 SIM 4G LTE ·{' '}
                 <a
                   href="#spec-matrix"
                   className="inline-flex items-center gap-0.5 font-semibold text-[#1D4ED8] hover:text-[#1E3A8A] underline-offset-2 hover:underline"
                 >
                   Compare every model in the Spec Matrix
+                  <ArrowDown className="w-3 h-3" />
+                </a>
+              </span>
+            )}
+            {productDatasheets.length > 1 && productSlug === 'vpn-concentrators' && (
+              <span className="block mt-1 text-slate-600">
+                <strong className="text-slate-800">VPN 10 through VPN 500</strong> · Intel x86 Gigabit hubs, ~15 to ~500
+                baseline clients (scalable to 5,000+) ·{' '}
+                <a
+                  href="#spec-matrix"
+                  className="inline-flex items-center gap-0.5 font-semibold text-[#1D4ED8] hover:text-[#1E3A8A] underline-offset-2 hover:underline"
+                >
+                  Compare models &amp; IPsec vs SSL VPN below
                   <ArrowDown className="w-3 h-3" />
                 </a>
               </span>

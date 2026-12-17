@@ -66,7 +66,7 @@ export default function ScrollToTop() {
       onClick={handleScrollTop}
       aria-label="Return to top"
       title="Back to top"
-      className={`fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-white/90 backdrop-blur-xl border border-white shadow-[0_12px_30px_rgba(15,23,42,0.14),0_0_20px_rgba(10,156,255,0.18),inset_0_1px_0_rgba(255,255,255,1)] flex items-center justify-center text-slate-800 hover:text-[#1E3A8A] transition-all duration-200 ${
+      className={`fixed bottom-20 right-5 z-40 w-12 h-12 rounded-full bg-white/90 backdrop-blur-xl border border-white shadow-[0_12px_30px_rgba(15,23,42,0.14),0_0_20px_rgba(10,156,255,0.18),inset_0_1px_0_rgba(255,255,255,1)] flex items-center justify-center text-slate-800 hover:text-[#1E3A8A] transition-all duration-200 ${
         visible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'
       }`}
     >

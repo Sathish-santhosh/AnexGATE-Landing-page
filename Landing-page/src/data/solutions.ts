@@ -324,3 +324,133 @@ export const SOLUTIONS: SolutionItem[] = [
     ],
   },
 ];
+
+/** Additional solutions present in Website (anexgate.com) linked from /solutions & /products without altering header dropdowns. */
+export const ADDITIONAL_SOLUTIONS: SolutionItem[] = [
+  {
+    slug: 'integrated-security',
+    numberTag: '14 / INTEGRATED SURVEILLANCE',
+    title: 'Integrated Security & Surveillance',
+    category: 'Security & Surveillance',
+    summary:
+      'Unify multi-WAN branch connectivity, encrypted SSL VPN tunnels, remote DVR/NVR health checks, and IP surveillance monitoring onto one cost-effective network.',
+    challenges: [
+      'High capital investment deploying separate network security and surveillance infrastructures across locations',
+      'Uncertain broadband connectivity at remote ATM, highway, and warehouse sites breaking live CCTV monitoring',
+      'Lack of unified uptime/downtime alerts across cameras, biometric sensors, and branch links',
+    ],
+    approach: [
+      'Route NVR/DVR feeds through AnexGATE ACE Multi-WAN + Dual-SIM routers with near-100% auto failover',
+      'Transmit remote video securely over encrypted SSL VPN channels to authorized HQ monitoring desks',
+      'Combine AnexGATE perimeter security with AnexSECURE IP cameras, PoE, NVR/DVR & automated health reports',
+    ],
+    products: ['ACE SD-WAN Router', 'Unified Security Gateway (USG)', 'VPN Concentrators'],
+    blueprintDetails: [
+      'Multi-WAN + Dual 4G SIM auto-failover keeping remote surveillance continuously reachable',
+      'End-to-end encrypted SSL VPN camera monitoring from HQ centers',
+      'Integrated online camera/device health check-up and scheduled email reports',
+    ],
+  },
+  {
+    slug: 'mpls-replacement',
+    numberTag: '15 / WAN TRANSFORMATION',
+    title: 'MPLS Replacement',
+    category: 'Software-Defined WAN',
+    summary:
+      'Augment or replace costly, rigid single-carrier MPLS links with resilient broadband, bonded 4G/LTE SIMs, and encrypted SD-WAN overlays via AnexGATE ACE.',
+    challenges: [
+      'Single-provider MPLS unavailability across all branches forcing reliance on multiple MPLS clouds',
+      '10–15% of branch sites lacking MPLS feasibility altogether',
+      'High recurring MPLS bandwidth costs, slow coordination across ISPs, and total outages when links fail',
+    ],
+    approach: [
+      'Deploy AnexGATE ACE drop-in appliances alongside existing MPLS without network disruption',
+      'Automatically fail over from MPLS to local broadband, USB dongle, or 4G LTE SIMs and fail back upon restoration',
+      'Aggregate WAN capacity and prioritize ERP/video applications over encrypted SSL/IPsec VPN tunnels',
+    ],
+    products: ['ACE SD-WAN Router', 'AnexFUSE', 'AnexConnect'],
+    blueprintDetails: [
+      'Seamless drop-in integration alongside existing MPLS routers',
+      'Sub-second MPLS -> Broadband -> Dual-SIM cellular failover and automatic failback',
+      'Fraction of leased-line cost across multi-branch rollouts',
+    ],
+  },
+  {
+    slug: 'multilink-failover',
+    numberTag: '16 / CONTINUOUS UPTIME',
+    title: 'Multi-Link Failover',
+    category: 'WAN & Perimeter Security',
+    summary:
+      'Achieve near-100% internet uptime by automatically failing over and aggregating across MPLS, broadband, USB tethering, and Dual 4G SIM links.',
+    challenges: [
+      'Every hour of downtime on a single leased line or MPLS link stalling operations and revenue',
+      'Rural and semi-urban branch sites experiencing frequent primary broadband disconnections',
+      'Manual failover interruptions breaking active VoIP calls and VPN sessions',
+    ],
+    approach: [
+      'Configure primary broadband/MPLS with secondary USB tethering and tertiary 4G SIM failover hierarchies',
+      'Aggregate usable bandwidth across SIM and USB links simultaneously for higher sustained output',
+      'Automatically restore primary traffic seamlessly once the primary ISP recovers',
+    ],
+    products: ['ACE SD-WAN Router', 'AnexFUSE', 'Unified Security Gateway (USG)'],
+    blueprintDetails: [
+      'Multi-tier priority failover (MPLS/Broadband -> USB Tethering -> Dual 4G SIM)',
+      'Simultaneous USB + SIM bandwidth aggregation',
+      'Automatic primary-link cutback on circuit recovery',
+    ],
+  },
+  {
+    slug: 'internal-threat-management',
+    numberTag: '17 / INSIDER THREAT',
+    title: 'Internal Threat Management',
+    category: 'Endpoint & Data Governance',
+    summary:
+      'Prevent unauthorized copying, printing, uploading, or sharing of intellectual property and confidential corporate files from internal or remote systems.',
+    challenges: [
+      'Patented designs, bills, mails, and customer records exposed via internal misuse or unmonitored devices',
+      'Work-from-home endpoints accessing internal files outside office LAN perimeter controls',
+      'Need for flexible policies blocking USBs while selectively allowing permitted workflows',
+    ],
+    approach: [
+      'Deploy AnexGATE Patrol endpoint policies to block USB storage transfers, drag-and-drop/cut-copy, mail uploads & local printing',
+      'Customize backend exceptions per role—tracking all allowed USB and file transfer events',
+      'Scale economically across any organization size from centralized administration',
+    ],
+    products: ['AnexGATE Patrol', 'Unified Security Gateway (USG)'],
+    blueprintDetails: [
+      'USB transfer block & activity audit trail',
+      'Drag-and-drop, cut/copy, webmail attachment & local print prevention',
+      'Granular backend policy customization per department',
+    ],
+  },
+  {
+    slug: 'work-from-home',
+    numberTag: '18 / SECURE WFH',
+    title: 'Secure Work From Home (WFH)',
+    category: 'Zero-Trust Workforce Connectivity',
+    summary:
+      'Equip remote employees with reliable Multi-WAN/4G-backed ACE SSL VPN connectivity paired with AnexGATE Patrol intellectual-property protection.',
+    challenges: [
+      'Home broadband instability and outages disrupting video meetings and remote operations',
+      'Public home Wi-Fi security exposure when accessing corporate HQ servers and data centers',
+      'Risk of remote endpoints leaking confidential corporate files through local USBs, printouts, or personal uploads',
+    ],
+    approach: [
+      'Provide AnexGATE ACE Secure SSL VPN appliances with multi-link failover & bandwidth aggregation for WFH staff',
+      'Combine remote tunnel encryption with AnexGATE Patrol DLP controls blocking printing, USB copy & uploads',
+      'Maintain continuous, productive collaboration between hometown staff and HQ servers',
+    ],
+    products: ['ACE SD-WAN Router', 'AnexGATE Patrol', 'VPN Concentrators'],
+    blueprintDetails: [
+      '4G-backed AnexGATE ACE SSL VPN from remote / hometown offices to HQ servers',
+      'AnexGATE Patrol endpoint policies protecting corporate documents on home laptops',
+      'Continuous voice & video conference quality via Multi-Link Failover',
+    ],
+  },
+];
+
+export const ALL_SOLUTIONS: SolutionItem[] = [...SOLUTIONS, ...ADDITIONAL_SOLUTIONS];
+
+export function getSolutionBySlug(slug: string): SolutionItem | undefined {
+  return ALL_SOLUTIONS.find((s) => s.slug === slug);
+}

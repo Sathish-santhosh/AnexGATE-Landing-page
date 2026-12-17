@@ -65,6 +65,20 @@ export interface AceDatasheetSpecs {
   hardwareNote?: string;
 }
 
+export interface VpnDatasheetSpecs {
+  platform: string;
+  portSpeedMbps: string;
+  rj45Ports: number;
+  sfpPorts: number;
+  wanPorts: string;
+  lanPorts: string;
+  usbPorts: number;
+  vpnClients: string;
+  ipsecVpn: string;
+  sslVpnServers: string;
+  tier: 'Small' | 'Medium' | 'Large';
+}
+
 export interface DatasheetEntry {
   id: string;
   modelName: string;
@@ -77,6 +91,7 @@ export interface DatasheetEntry {
   highlights?: string[];
   specs?: DatasheetSpecs;
   aceSpecs?: AceDatasheetSpecs;
+  vpnSpecs?: VpnDatasheetSpecs;
 }
 
 const NGFW_UTM = 'NGFW+UTM';
@@ -727,12 +742,259 @@ export const DATASHEETS: DatasheetEntry[] = [
       ipsecTunnels: 10,
       greTunnels: 5,
       dimensions: '150 × 100 × 35 mm',
+      hardwareNote: 'Quad-SIM Active to Active · Built-in Stateful Firewall & Policy Routing',
     },
+  },
+  // ---------------- VPN Concentrator Series ----------------
+  {
+    id: 'vpn10',
+    modelName: 'VPN 10',
+    seriesLabel: 'VPN Concentrator · Small Enterprise Hub (~15 Clients)',
+    fileName: 'VPN_10__Datasheet_LQ.pdf',
+    kind: 'hardware-datasheet',
+    productSlugs: ['vpn-concentrators'],
+    vpnSpecs: {
+      platform: 'Intel',
+      portSpeedMbps: '10/100/1000',
+      rj45Ports: 5,
+      sfpPorts: 0,
+      wanPorts: '3*',
+      lanPorts: '1*',
+      usbPorts: 1,
+      vpnClients: '~15',
+      ipsecVpn: 'Yes',
+      sslVpnServers: '1',
+      tier: 'Small',
+    },
+  },
+  {
+    id: 'vpn25',
+    modelName: 'VPN 25',
+    seriesLabel: 'VPN Concentrator · Small Enterprise Hub (~30 Clients)',
+    fileName: 'VPN_25__Datasheet.pdf',
+    kind: 'hardware-datasheet',
+    productSlugs: ['vpn-concentrators'],
+    vpnSpecs: {
+      platform: 'Intel',
+      portSpeedMbps: '10/100/1000',
+      rj45Ports: 4,
+      sfpPorts: 0,
+      wanPorts: '3*',
+      lanPorts: '1*',
+      usbPorts: 2,
+      vpnClients: '~30',
+      ipsecVpn: 'Yes',
+      sslVpnServers: '20',
+      tier: 'Small',
+    },
+  },
+  {
+    id: 'vpn50',
+    modelName: 'VPN 50',
+    seriesLabel: 'VPN Concentrator · Medium Enterprise (~50 Clients)',
+    fileName: 'VPN  50 & 100 Datasheet.pdf',
+    kind: 'hardware-datasheet',
+    productSlugs: ['vpn-concentrators'],
+    vpnSpecs: {
+      platform: 'Intel',
+      portSpeedMbps: '10/100/1000',
+      rj45Ports: 6,
+      sfpPorts: 0,
+      wanPorts: '5*',
+      lanPorts: '1*',
+      usbPorts: 2,
+      vpnClients: '~50',
+      ipsecVpn: 'Yes',
+      sslVpnServers: '20',
+      tier: 'Medium',
+    },
+  },
+  {
+    id: 'vpn100',
+    modelName: 'VPN 100',
+    seriesLabel: 'VPN Concentrator · Medium Enterprise (~100 Clients)',
+    fileName: 'VPN  50 & 100 Datasheet.pdf',
+    kind: 'hardware-datasheet',
+    productSlugs: ['vpn-concentrators'],
+    vpnSpecs: {
+      platform: 'Intel',
+      portSpeedMbps: '10/100/1000',
+      rj45Ports: 6,
+      sfpPorts: 0,
+      wanPorts: '5*',
+      lanPorts: '1*',
+      usbPorts: 2,
+      vpnClients: '~100',
+      ipsecVpn: 'Yes',
+      sslVpnServers: 'Unlimited',
+      tier: 'Medium',
+    },
+  },
+  {
+    id: 'vpn200',
+    modelName: 'VPN 200',
+    seriesLabel: 'VPN Concentrator · High-Density Branch Aggregator (~400 Clients)',
+    fileName: 'VPN_200_Rev_1.0.pdf',
+    kind: 'hardware-datasheet',
+    productSlugs: ['vpn-concentrators'],
+    vpnSpecs: {
+      platform: 'Intel',
+      portSpeedMbps: '10/100/1000',
+      rj45Ports: 6,
+      sfpPorts: 0,
+      wanPorts: '5*',
+      lanPorts: '1*',
+      usbPorts: 2,
+      vpnClients: '~400',
+      ipsecVpn: 'Yes',
+      sslVpnServers: 'Unlimited',
+      tier: 'Large',
+    },
+  },
+  {
+    id: 'vpn250',
+    modelName: 'VPN 250',
+    seriesLabel: 'VPN Concentrator · Large Enterprise (~250 Clients)',
+    fileName: 'VPN  250 & 400 Datasheet.pdf',
+    kind: 'hardware-datasheet',
+    productSlugs: ['vpn-concentrators'],
+    vpnSpecs: {
+      platform: 'Intel',
+      portSpeedMbps: '10/100/1000',
+      rj45Ports: 6,
+      sfpPorts: 0,
+      wanPorts: '5*',
+      lanPorts: '1*',
+      usbPorts: 2,
+      vpnClients: '~250',
+      ipsecVpn: 'Yes',
+      sslVpnServers: 'Unlimited',
+      tier: 'Large',
+    },
+  },
+  {
+    id: 'vpn400',
+    modelName: 'VPN 400',
+    seriesLabel: 'VPN Concentrator · Large Enterprise with Dual SFP (~400 Clients)',
+    fileName: 'VPN_400_Rev_1.0_HQ.pdf',
+    kind: 'hardware-datasheet',
+    productSlugs: ['vpn-concentrators'],
+    vpnSpecs: {
+      platform: 'Intel',
+      portSpeedMbps: '10/100/1000',
+      rj45Ports: 6,
+      sfpPorts: 2,
+      wanPorts: '7*',
+      lanPorts: '1*',
+      usbPorts: 2,
+      vpnClients: '~400',
+      ipsecVpn: 'Yes',
+      sslVpnServers: 'Unlimited',
+      tier: 'Large',
+    },
+  },
+  {
+    id: 'vpn500',
+    modelName: 'VPN 500',
+    seriesLabel: 'VPN Concentrator · Flagship Enterprise Hub (~500 Clients, Dual SFP)',
+    fileName: 'VPN_500_Rev_1.0_LQ.pdf',
+    kind: 'hardware-datasheet',
+    productSlugs: ['vpn-concentrators'],
+    vpnSpecs: {
+      platform: 'Intel',
+      portSpeedMbps: '10/100/1000',
+      rj45Ports: 6,
+      sfpPorts: 2,
+      wanPorts: '7*',
+      lanPorts: '1*',
+      usbPorts: 2,
+      vpnClients: '~500',
+      ipsecVpn: 'Yes',
+      sslVpnServers: 'Unlimited',
+      tier: 'Large',
+    },
+  },
+  {
+    id: 'anexgate-patrol-datasheet',
+    modelName: 'AnexGATE Patrol',
+    seriesLabel: 'Endpoint DLP & Internal Threat Prevention Datasheet',
+    fileName: 'AnexGATE Patrol Datasheet.pdf',
+    kind: 'hardware-datasheet',
+    productSlugs: ['anexgate-patrol'],
+    solutionSlugs: ['internal-threat-management', 'data-loss-prevention', 'work-from-home'],
+    highlights: [
+      'USB / Removable Storage Blocking & Transfer Activity Monitoring',
+      'Block Print, Personal Mail Attachments, File Uploads & Drag-and-Drop',
+      'Integrated Secure VPN Tunnel over Head Office Server · Win 7/10 · 4GB RAM · 35MB Storage',
+    ],
   },
 ];
 
-/** Product guides and solution briefs matched to AnexConnect, AnexSPOT, AnexHub, and AnexShield. */
+/** Product guides and solution briefs matched to AnexConnect, AnexSPOT, AnexHub, AnexShield, ACE, VPN, and Portfolio. */
 export const SOLUTION_AND_GUIDE_DOCS: DatasheetEntry[] = [
+  {
+    id: 'solutions-portfolio',
+    modelName: 'AnexGATE Solutions Portfolio',
+    seriesLabel: 'Complete Enterprise Networking, Security & Industry Use-Case Portfolio',
+    fileName: 'Solutions Portfolio.pdf',
+    kind: 'solution-guide',
+    productSlugs: ['usg', 'ace-sdwan', 'vpn-concentrators', 'anexspot', 'anexstore', 'anexgate-patrol'],
+    solutionSlugs: [
+      'secure-branch-connectivity',
+      'sd-wan',
+      'unified-threat-management',
+      'vpn-connectivity',
+      'integrated-security',
+      'mpls-replacement',
+    ],
+    highlights: [
+      'Integrated Network Security & Surveillance Architecture (BFSI, Logistics, Manufacturing, Hospitals, Hospitality)',
+      'SSL vs IPsec VPN & Cloud-Based UTM / Fencing / Remote Surveillance Monitoring',
+      'Full AnexGATE Hardware & Software Ecosystem Overview',
+    ],
+  },
+  {
+    id: 'ace-comparison-sheet',
+    modelName: 'AnexGATE ACE Family Comparison Sheet',
+    seriesLabel: 'ACE Classic Plus through Advanced Pro Gigabit & AWP 4P Side-by-Side Specs',
+    fileName: 'ACE Comparision (1).pdf',
+    kind: 'solution-guide',
+    productSlugs: ['ace-sdwan'],
+    solutionSlugs: ['sd-wan', 'secure-branch-connectivity', 'mpls-replacement', 'multilink-failover'],
+    highlights: [
+      'Compares ACE Classic Plus, Classic Pro, Advanced, Advanced Pro & AWP 4P side-by-side',
+      'IPsec Tunnel Bandwidth (AES-128: 46–52 Mbps · AES-256: 40–45 Mbps) & SIM switching criteria',
+      'Routing (BGP, ECMP, Policy Route), Zone Firewall, QoS & AnexConnect NMS / SMS Management',
+    ],
+  },
+  {
+    id: 'vpn10-25-brochure',
+    modelName: 'VPN 10 & 25 Family Datasheet',
+    seriesLabel: 'Combined Small Enterprise VPN Concentrator Brochure (VPN 10 & VPN 25)',
+    fileName: 'VPN 10 & 25 Datasheet.pdf',
+    kind: 'solution-guide',
+    productSlugs: ['vpn-concentrators'],
+    solutionSlugs: ['vpn-connectivity', 'secure-remote-access'],
+    highlights: [
+      'Combined hardware comparison for VPN 10 (~15 clients) & VPN 25 (~30 clients)',
+      '19-point IPsec vs SSL VPN technical comparison matrix',
+      'Multi-virtual VPN servers & up to 5000+ scalable clients',
+    ],
+  },
+  {
+    id: 'vpn250-400-brochure',
+    modelName: 'VPN 250 & 400 Family Datasheet',
+    seriesLabel: 'Combined Large Enterprise VPN Concentrator Brochure (VPN 250 & VPN 400)',
+    fileName: 'VPN  250 & 400 Datasheet.pdf',
+    kind: 'solution-guide',
+    productSlugs: ['vpn-concentrators'],
+    solutionSlugs: ['vpn-connectivity', 'secure-remote-access'],
+    highlights: [
+      'Combined hardware comparison for VPN 250 (~250 clients) & VPN 400 (~400 clients, 2 × SFP)',
+      'Full encryption suite (AES, 3DES, Blowfish, RC2) & message integrity (SHA-512, MD5)',
+      'Unlimited SSL VPN server containers with real-time connected client telemetry',
+    ],
+  },
   {
     id: 'anexconnect-intro',
     modelName: 'AnexConnect Cloud Guide',
@@ -995,10 +1257,10 @@ export const USG_PLATFORM_COMMON_SPECS: PlatformSpecGroup[] = [
   {
     title: 'Access & Management',
     items: [
-      'AAA / Hotspot / BYOD captive portal with OTP, 2FA & SSO login',
+      'AAA / Hotspot / BYOD captive portal with OTP, 2FA, CAPTCHA & SSO login',
       'TLS 1.3 interception for AV, web security, DLP & IDS/IPS',
-      'Virtual firewalls, Web UI, CLI (SSH/Console) & API-key configuration',
-      'Integrates with AnexConnect NMS and AnexHub Zero Touch Deployment',
+      'Virtual firewalls, Web UI, CLI (SSH/Telnet/Console) & API-key configuration',
+      'HTTP SMS API Integration & AnexConnect NMS / AnexHub Zero Touch Deployment',
     ],
   },
   {
@@ -1093,6 +1355,52 @@ export const ACE_DATASHEETS: DatasheetEntry[] = [
   ...DATASHEETS.filter((d) => d.id === 'awp'),
 ];
 
+/** All 8 VPN Concentrator hardware specifications (VPN 10 through VPN 500). */
+export const VPN_SERIES_DATASHEETS: DatasheetEntry[] = DATASHEETS.filter((d) => Boolean(d.vpnSpecs));
+
+/** Official IPsec vs SSL VPN technical comparison matrix from the VPN Concentrator datasheets. */
+export const VPN_IPSEC_VS_SSL_COMPARISON: { feature: string; ipsec: string; sslVpn: string }[] = [
+  { feature: 'Ease of configuration / maintenance', ipsec: 'Hard', sslVpn: 'Easy' },
+  { feature: 'Encryption Strength', ipsec: 'Good', sslVpn: 'Good' },
+  { feature: 'Client Required', ipsec: 'Depends on Peer', sslVpn: 'Yes' },
+  { feature: 'Client-to-Site VPN (Road Warrior)', ipsec: 'Yes', sslVpn: 'Yes' },
+  { feature: 'Concentrator Load Balancing', ipsec: 'Hard', sslVpn: 'Easy' },
+  { feature: 'Concentrator Failover on Link Change', ipsec: 'Hard (External Load Balancer)', sslVpn: 'Easy (Built-in)' },
+  { feature: 'VPN Termination on Link change', ipsec: 'Yes', sslVpn: 'No' },
+  { feature: 'Multi-cast traffic', ipsec: 'No', sslVpn: 'Yes' },
+  { feature: 'Bridge interfaces', ipsec: 'No', sslVpn: 'Yes' },
+  { feature: 'Multi-Tunnel Load Balancing', ipsec: 'No', sslVpn: 'Yes' },
+  { feature: 'Tunnel Interface Routing', ipsec: 'No', sslVpn: 'Yes' },
+  { feature: 'IP Addressable Tunnel', ipsec: 'No', sslVpn: 'Yes' },
+  { feature: 'Certificate Based / PSK Authentication', ipsec: 'Yes', sslVpn: 'Yes' },
+  { feature: 'NAT Traversal', ipsec: 'Depends upon ISP of client', sslVpn: 'Yes' },
+  { feature: 'Works with Dynamic IP', ipsec: 'Only in Certain Scenarios', sslVpn: 'Yes' },
+  { feature: 'Number of Ports required', ipsec: '4', sslVpn: '1' },
+  { feature: 'Ports Required', ipsec: '50, 51, 500 and 4500', sslVpn: 'User Defined' },
+  { feature: 'Layer-2 Tunnel', ipsec: 'No', sslVpn: 'Yes' },
+  { feature: 'Dynamic Route Management', ipsec: 'No', sslVpn: 'Yes' },
+];
+
+/** Product features printed across the official VPN Concentrator datasheets (VPN 10 – VPN 500). */
+export const VPN_DATASHEET_FEATURES: string[] = [
+  'Multiple virtual VPN servers on the same hardware for scalability, performance, and failover between instances',
+  'SD-WAN support for application traffic QoS guarantees across multiple uplinks and VPN connections',
+  'Multi-ISP Aggregation, Load Balance, and Failover support',
+  'Load balance by load level or load percentage, and failover by weight / priority',
+  'Per-application load balancing and automatic link failover',
+  'Multi WAN, LAN, and VPN security zones',
+  'Bandwidth allocation provisioning for connected VPN site-to-site clients',
+  'VPN deployment over broadband and LTE wireless data links with multi-broadband failover',
+  'Perfect Forward Secrecy (PFS) preventing brute-force key compromise',
+  'Supported Encryption: DES, 3DES, AES-128, AES-192, AES-256, RC2, Blowfish',
+  'Supported Message Integrity: MD-5, SHA-1, SHA-2, SHA-512',
+  'Password-protected private key support for client certificates',
+  'Dynamic public IP address support for both VPN server and client peers',
+  'Support for NAT of VPN tunnel traffic',
+  'Site-to-site and road-warrior SSL / IPsec VPN clients scalable up to 5,000+ clients without hardware replacement',
+  'Real-time monitoring of connected and disconnected VPN clients',
+];
+
 /** Spec printed on a product's datasheet tags. */
 export type DatasheetTagMetric = 'firewall' | 'utm' | 'ips' | 'sessions' | 'ipsec';
 
@@ -1132,10 +1440,17 @@ export const PRODUCT_DATASHEET_PROFILES: Record<string, ProductDatasheetProfile>
   'ace-sdwan': {
     relation: 'models',
     tag: 'Model datasheets',
-    heading: 'ACE SD-WAN & AWP router datasheets',
+    heading: 'ACE SD-WAN, Comparison Sheet & AWP datasheets',
     basis:
-      'Official hardware datasheets for all 9 ACE SD-WAN editions (Classic Plus through Advanced Pro-Q) plus the AWP wireless & SD-WAN edition.',
+      'Official hardware datasheets for all 9 ACE SD-WAN editions (Classic Plus through Advanced Pro-Q), the AWP edition, plus the full ACE Comparison Sheet.',
     metric: 'firewall',
+  },
+  'vpn-concentrators': {
+    relation: 'models',
+    tag: 'Model datasheets',
+    heading: 'VPN Concentrator datasheets (VPN 10 – VPN 500)',
+    basis: 'Official VPN Concentrator datasheets covering Small (VPN 10/25), Medium (VPN 50/100), and Large Enterprise (VPN 200/250/400/500) appliances.',
+    metric: 'ipsec',
   },
   anexconnect: {
     relation: 'guides',
@@ -1165,22 +1480,38 @@ export const PRODUCT_DATASHEET_PROFILES: Record<string, ProductDatasheetProfile>
     basis: 'Official AnexSPOT Cloud Wi-Fi datasheet, ACE Multi-WAN AAA HotSpot solution sheet, and Kalyan Silks deployment case study.',
     metric: 'sessions',
   },
+  'anexgate-patrol': {
+    relation: 'models',
+    tag: 'Product datasheet',
+    heading: 'AnexGATE Patrol Datasheet',
+    basis: 'Official datasheet detailing USB/print/upload/drag-and-drop DLP controls, Integrated Secure VPN tunnel, and system requirements.',
+    metric: 'sessions',
+  },
 };
 
 export function getProductDatasheetProfile(slug: string): ProductDatasheetProfile | undefined {
   return PRODUCT_DATASHEET_PROFILES[slug];
 }
 
-/** Datasheets and guides belonging directly to a product (by `productSlugs`). */
+/** Datasheets and guides belonging directly to a product (by `productSlugs`), deduplicated by `fileName` when selecting downloads. */
 export function getModelDatasheetsForProduct(slug: string): DatasheetEntry[] {
-  if (slug === 'ace-sdwan') return ACE_DATASHEETS;
+  if (slug === 'ace-sdwan') {
+    const aceDocs = [...ACE_DATASHEETS, ...SOLUTION_AND_GUIDE_DOCS.filter((d) => d.id === 'ace-comparison-sheet')];
+    return aceDocs;
+  }
   return ALL_RESOURCE_DOCUMENTS.filter((d) => d.productSlugs.includes(slug));
 }
 
-/** Every verified PDF mapped to a product (no cross-dumping of unrelated AG sheets). */
+/** Every verified PDF mapped to a product (deduplicated by fileName so combined brochures like VPN 50 & 100 never repeat in download pickers). */
 export function getDatasheetsForProduct(slug: string): DatasheetEntry[] {
   if (!PRODUCT_DATASHEET_PROFILES[slug]) return [];
-  return getModelDatasheetsForProduct(slug);
+  const raw = getModelDatasheetsForProduct(slug);
+  const seen = new Set<string>();
+  return raw.filter((item) => {
+    if (seen.has(item.fileName)) return false;
+    seen.add(item.fileName);
+    return true;
+  });
 }
 
 /** Short label for ACE router tags in grids and modals. */

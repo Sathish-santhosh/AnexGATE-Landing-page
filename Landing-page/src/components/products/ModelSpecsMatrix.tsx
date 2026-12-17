@@ -28,6 +28,9 @@ import {
   EXPANSION_MODULE_OPTIONS,
   THROUGHPUT_TEST_NOTE,
   USG_PLATFORM_COMMON_SPECS,
+  VPN_DATASHEET_FEATURES,
+  VPN_IPSEC_VS_SSL_COMPARISON,
+  VpnDatasheetSpecs,
   describeInterfaces,
   formatCount,
   formatInt,
@@ -41,6 +44,7 @@ import {
 
 type UsgEntry = DatasheetEntry & { specs: DatasheetSpecs };
 type AceEntry = DatasheetEntry & { aceSpecs: AceDatasheetSpecs };
+type VpnEntry = DatasheetEntry & { vpnSpecs: VpnDatasheetSpecs };
 import DatasheetDownloadModal from '@/components/products/DatasheetDownloadModal';
 
 /* ------------------------------------------------------------------ */
@@ -398,11 +402,144 @@ function AceMatrixSection({
   );
 }
 
-interface ModelSpecsMatrixProps {
-  productSlug: string;
+function VpnMatrixSection({
+  vpnEntries,
+  onDownload,
+}: {
+  vpnEntries: VpnEntry[];
+  onDownload: (entry: DatasheetEntry) => void;
+}) {
+  return (
+    <div className="space-y-8">
+      {/* Hardware Specifications Matrix across VPN 10 through VPN 500 */}
+      <div className="overflow-x-auto rounded-xl border border-slate-200/90 bg-white/95">
+        <table className="w-full text-xs">
+          <caption className="sr-only">
+            AnexGATE VPN Concentrator hardware specifications from VPN 10 through VPN 500.
+          </caption>
+          <thead>
+            <tr className="bg-slate-50 text-[10px] font-mono uppercase tracking-wider text-slate-500 border-b border-slate-200">
+              <th scope="col" className="sticky left-0 z-10 bg-slate-50 text-left px-3 py-2.5 border-r border-slate-200">
+                Model
+              </th>
+              <th scope="col" className="px-3 py-2.5 text-left whitespace-nowrap">Family Tier</th>
+              <th scope="col" className="px-3 py-2.5 text-left whitespace-nowrap">Platform</th>
+              <th scope="col" className="px-3 py-2.5 text-left whitespace-nowrap">Port Speed (Mbps)</th>
+              <th scope="col" className="px-3 py-2.5 text-center whitespace-nowrap">RJ45 Ports</th>
+              <th scope="col" className="px-3 py-2.5 text-center whitespace-nowrap">SFP Ports</th>
+              <th scope="col" className="px-3 py-2.5 text-center whitespace-nowrap">WAN / LAN</th>
+              <th scope="col" className="px-3 py-2.5 text-center whitespace-nowrap">USB Ports</th>
+              <th scope="col" className="px-3 py-2.5 text-right whitespace-nowrap">VPN Clients</th>
+              <th scope="col" className="px-3 py-2.5 text-center whitespace-nowrap">IPSec VPN</th>
+              <th scope="col" className="px-3 py-2.5 text-right whitespace-nowrap">SSL VPN Servers</th>
+              <th scope="col" className="px-3 py-2.5 text-center whitespace-nowrap">PDF</th>
+            </tr>
+          </thead>
+          <tbody>
+            {vpnEntries.map((e) => {
+              const v = e.vpnSpecs;
+              return (
+                <tr key={e.id} className="group border-b border-slate-100 last:border-b-0 hover:bg-slate-50/80">
+                  <th
+                    scope="row"
+                    className="sticky left-0 z-10 px-3 py-2.5 text-left font-mono font-bold whitespace-nowrap border-r border-slate-200 bg-white group-hover:bg-slate-50 text-slate-900"
+                  >
+                    AnexGATE {e.modelName}
+                  </th>
+                  <td className="px-3 py-2.5 whitespace-nowrap">
+                    <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-violet-50 border border-violet-200/80 text-[#7C3AED]">
+                      {v.tier} Enterprise
+                    </span>
+                  </td>
+                  <td className="px-3 py-2.5 font-mono text-slate-700 whitespace-nowrap">{v.platform}</td>
+                  <td className="px-3 py-2.5 font-mono text-slate-700 whitespace-nowrap">{v.portSpeedMbps}</td>
+                  <td className="px-3 py-2.5 text-center font-mono text-slate-800">{v.rj45Ports}</td>
+                  <td className="px-3 py-2.5 text-center font-mono text-slate-800">{v.sfpPorts}</td>
+                  <td className="px-3 py-2.5 text-center font-mono text-slate-800 whitespace-nowrap">
+                    {v.wanPorts} / {v.lanPorts}
+                  </td>
+                  <td className="px-3 py-2.5 text-center font-mono text-slate-800">{v.usbPorts}</td>
+                  <td className="px-3 py-2.5 text-right font-mono font-bold text-[#1E3A8A] whitespace-nowrap">
+                    {v.vpnClients}
+                  </td>
+                  <td className="px-3 py-2.5 text-center font-mono text-[#059669] font-semibold">{v.ipsecVpn}</td>
+                  <td className="px-3 py-2.5 text-right font-mono font-semibold text-slate-800 whitespace-nowrap">
+                    {v.sslVpnServers}
+                  </td>
+                  <td className="px-3 py-2.5 text-center">
+                    <button
+                      type="button"
+                      onClick={() => onDownload(e)}
+                      aria-label={`Download ${e.modelName} datasheet PDF`}
+                      className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase px-2 py-1 rounded bg-sky-100 text-[#1E3A8A] hover:bg-[#1D4ED8] hover:text-white transition-colors cursor-pointer"
+                    >
+                      <FileDown className="w-3 h-3" />
+                      <span>PDF</span>
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      {/* IPSec vs SSL VPN Official Comparison Matrix + Datasheet Product Features */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-7 overflow-x-auto rounded-xl border border-slate-200/90 bg-white/95">
+          <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <h3 className="text-xs font-mono uppercase tracking-wider font-bold text-[#1E3A8A]">
+              IPSec vs SSL VPN · Official Datasheet Comparison
+            </h3>
+            <span className="text-[11px] font-mono text-slate-500">{VPN_IPSEC_VS_SSL_COMPARISON.length} Parameters</span>
+          </div>
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="bg-slate-50/70 text-[10px] font-mono uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                <th scope="col" className="text-left px-3 py-2">Feature</th>
+                <th scope="col" className="text-left px-3 py-2">IPSec VPN</th>
+                <th scope="col" className="text-left px-3 py-2 text-[#059669]">SSL VPN</th>
+              </tr>
+            </thead>
+            <tbody>
+              {VPN_IPSEC_VS_SSL_COMPARISON.map((row) => (
+                <tr key={row.feature} className="border-b border-slate-100 last:border-b-0 hover:bg-slate-50/70">
+                  <td className="px-3 py-2 font-medium text-slate-800">{row.feature}</td>
+                  <td className="px-3 py-2 font-mono text-slate-600">{row.ipsec}</td>
+                  <td className="px-3 py-2 font-mono font-semibold text-slate-900">{row.sslVpn}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="lg:col-span-5 p-5 rounded-xl glossy-inset space-y-3">
+          <h3 className="text-xs font-mono uppercase tracking-wider font-bold text-[#7C3AED]">
+            VPN Concentrator Datasheet Product Features
+          </h3>
+          <ul className="space-y-2">
+            {VPN_DATASHEET_FEATURES.map((feat) => (
+              <li key={feat} className="flex items-start gap-2 text-xs text-slate-700 leading-relaxed">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED] shrink-0 mt-1.5" />
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="pt-2 border-t border-slate-200/80 text-[11px] text-slate-500">
+            * Hardware specifications and port mappings (`WAN` / `LAN`) are configurable based on deployment requirements.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }
 
-export default function ModelSpecsMatrix({ productSlug }: ModelSpecsMatrixProps) {
+interface ModelSpecsMatrixProps {
+  productSlug: string;
+  hideCommonSpecs?: boolean;
+}
+
+export default function ModelSpecsMatrix({ productSlug, hideCommonSpecs = false }: ModelSpecsMatrixProps) {
   const allEntries = useMemo(() => getModelDatasheetsForProduct(productSlug), [productSlug]);
   const usgEntries = useMemo(
     () => allEntries.filter((e): e is UsgEntry => Boolean(e.specs)),
@@ -410,6 +547,10 @@ export default function ModelSpecsMatrix({ productSlug }: ModelSpecsMatrixProps)
   );
   const aceEntries = useMemo(
     () => allEntries.filter((e): e is AceEntry => Boolean(e.aceSpecs)),
+    [allEntries]
+  );
+  const vpnEntries = useMemo(
+    () => allEntries.filter((e): e is VpnEntry => Boolean(e.vpnSpecs)),
     [allEntries]
   );
   const [metricKey, setMetricKey] = useState(METRICS[0].key);
@@ -430,9 +571,10 @@ export default function ModelSpecsMatrix({ productSlug }: ModelSpecsMatrixProps)
     ];
   }, [usgEntries]);
 
-  if (usgEntries.length === 0 && aceEntries.length === 0) return null;
+  if (usgEntries.length === 0 && aceEntries.length === 0 && vpnEntries.length === 0) return null;
 
   const isAceProduct = aceEntries.length > 0;
+  const isVpnProduct = vpnEntries.length > 0;
   const isCatalog = usgEntries.length > 1;
   const metric = METRICS.find((m) => m.key === metricKey) ?? METRICS[0];
   const metricMax = usgEntries.length > 0 ? Math.max(...usgEntries.map((e) => metric.get(e.specs))) : 0;
@@ -457,12 +599,16 @@ export default function ModelSpecsMatrix({ productSlug }: ModelSpecsMatrixProps)
             <span>
               {isAceProduct
                 ? `Official ACE & AWP datasheets · ${aceEntries.length + usgEntries.length} Models`
+                : isVpnProduct
+                ? `Official VPN Concentrator datasheets · ${vpnEntries.length} Models`
                 : `Official datasheet data · ${DATASHEET_VERSION}`}
             </span>
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
             {isAceProduct
               ? 'ACE SD-WAN Router & AWP Spec Matrix'
+              : isVpnProduct
+              ? 'VPN Concentrator Spec Matrix & IPSec vs SSL Comparison'
               : isCatalog
               ? 'Model Spec Matrix & Sizing Guide'
               : `${usgEntries[0].modelName} Datasheet Specifications`}
@@ -470,18 +616,26 @@ export default function ModelSpecsMatrix({ productSlug }: ModelSpecsMatrixProps)
           <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
             {isAceProduct
               ? `Compare all ${aceEntries.length} ACE SD-WAN editions alongside the AWP wireless & SD-WAN edge appliance. Every figure is transcribed from the official PDF datasheets.`
+              : isVpnProduct
+              ? `Compare all ${vpnEntries.length} VPN Concentrator models (VPN 10 through VPN 500), protocol capabilities, and IPSec vs SSL VPN comparisons from the official datasheets.`
               : isCatalog
               ? `Compare all ${usgEntries.length} models side by side. Every figure below is taken from the official AnexGATE PDF datasheets.`
               : 'Key figures from the official AnexGATE PDF datasheet for this edition.'}
           </p>
         </div>
         <span className="self-start md:self-auto text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 glossy-pill px-3 py-1 rounded-full">
-          {isAceProduct ? 'Type · Multi-WAN SD-WAN + AWP' : 'Type · NGFW + UTM'}
+          {isAceProduct
+            ? 'Type · Multi-WAN SD-WAN + AWP'
+            : isVpnProduct
+            ? 'Type · IPSec + SSL VPN Concentrator'
+            : 'Type · NGFW + UTM'}
         </span>
       </div>
 
       {isAceProduct ? (
         <AceMatrixSection aceEntries={aceEntries} awpEntry={usgEntries[0]} onDownload={setDownloadEntry} />
+      ) : isVpnProduct ? (
+        <VpnMatrixSection vpnEntries={vpnEntries} onDownload={setDownloadEntry} />
       ) : isCatalog ? (
         <>
           {/* KPI row */}
@@ -727,9 +881,11 @@ export default function ModelSpecsMatrix({ productSlug }: ModelSpecsMatrixProps)
             <span>{THROUGHPUT_TEST_NOTE}</span>
           </p>
 
-          <div className="mt-8 pt-6 border-t border-slate-200/80">
-            <PlatformCommonSpecs entries={usgEntries} gridClass="grid-cols-1 md:grid-cols-2 xl:grid-cols-3" />
-          </div>
+          {!hideCommonSpecs && (
+            <div className="mt-8 pt-6 border-t border-slate-200/80">
+              <PlatformCommonSpecs entries={usgEntries} gridClass="grid-cols-1 md:grid-cols-2 xl:grid-cols-3" />
+            </div>
+          )}
         </>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

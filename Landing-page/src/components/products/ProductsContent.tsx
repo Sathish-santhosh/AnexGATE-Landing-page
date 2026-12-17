@@ -2,13 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { PRODUCTS, ProductItem } from '@/data/products';
-import { getDatasheetsForProduct } from '@/data/datasheets';
-import FlipCard from '@/components/ui/FlipCard';
-import ProductDatasheetTag, {
-  getDatasheetAnchor,
-  useProductDatasheetDialog,
-} from '@/components/products/ProductDatasheetTag';
+import { ALL_PRODUCTS, PRODUCT_INSIDE_DATA } from '@/data/productsInsideData';
+import { ProductItem } from '@/data/products';
+import { DatasheetEntry, getDatasheetsForProduct } from '@/data/datasheets';
+import { WEBSITE_LINKS } from '@/data/ecosystem';
+import DatasheetDownloadModal from '@/components/products/DatasheetDownloadModal';
 import {
   ShieldCheck,
   Router,
@@ -21,10 +19,13 @@ import {
   Factory,
   Cpu,
   ArrowRight,
+  ArrowUpRight,
   Layers,
-  RotateCw,
   CheckCircle2,
   FileDown,
+  HardDrive,
+  ShieldAlert,
+  Share2,
 } from 'lucide-react';
 
 const FAMILIES = ['All', 'Firewalls & Gateways', 'SD-WAN & VPN', 'Cloud & Access', 'Industrial OT'] as const;
@@ -49,6 +50,12 @@ function getProductIcon(slug: string) {
       return <Activity className="w-5 h-5" />;
     case 'ot-security':
       return <Factory className="w-5 h-5" />;
+    case 'anexfuse-controller':
+      return <Share2 className="w-5 h-5" />;
+    case 'anexgate-patrol':
+      return <ShieldAlert className="w-5 h-5" />;
+    case 'anexstore':
+      return <HardDrive className="w-5 h-5" />;
     default:
       return <Cpu className="w-5 h-5" />;
   }
@@ -69,49 +76,67 @@ function getAccentHex(accent: ProductItem['accent']) {
 
 export default function ProductsContent() {
   const [selectedFamily, setSelectedFamily] = useState<string>('All');
-  const { open: openDatasheets, dialog: datasheetDialog } = useProductDatasheetDialog();
+  const [modalTarget, setModalTarget] = useState<{
+    slug: string;
+    entry: DatasheetEntry;
+    list: DatasheetEntry[];
+  } | null>(null);
+
   const filtered =
-    selectedFamily === 'All' ? PRODUCTS : PRODUCTS.filter((p) => p.family === selectedFamily);
+    selectedFamily === 'All' ? ALL_PRODUCTS : ALL_PRODUCTS.filter((p) => p.family === selectedFamily);
+
+  const openDatasheet = (slug: string) => {
+    const list = getDatasheetsForProduct(slug);
+    if (list.length > 0) {
+      setModalTarget({ slug, entry: list[0], list });
+    }
+  };
 
   return (
     <main id="main-content" className="min-h-screen bg-[#F4F8FD] text-slate-900 cyber-grid pt-12 pb-24">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-10">
-          <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#1E3A8A] glossy-pill px-3 py-1 rounded-full">
-            <Layers className="w-3.5 h-3.5" />
-            <span>AnexGATE Product Portfolio · Flip Cards</span>
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mt-4">
-            Every Layer, <span className="text-gradient-tricolor">Working As One.</span>
-          </h1>
-          <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Explore indigenous Unified Security Gateways (USG), ACE SD-WAN routers, VPN Concentrators, cloud
-            management utilities, captive portal AAA, and OT isolation architectures.
-          </p>
-        </div>
-
-        {/* Portfolio Reference Infographic Bar */}
-        <div className="mb-8 p-4 sm:p-5 rounded-2xl glossy-surface">
-          <div className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold mb-3">
-            Full Stack Architecture Flow · Edge → Core → Cloud
+        {/* Page Header matching Website Product Overview in Landing-page theme */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#1E3A8A] glossy-pill px-3 py-1 rounded-full">
+              <Layers className="w-3.5 h-3.5" />
+              <span>AnexGATE Product Portfolio · {ALL_PRODUCTS.length} Verified Platforms</span>
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mt-4">
+              Every Security &amp; Connectivity Layer,{' '}
+              <span className="text-gradient-tricolor">Working As One.</span>
+            </h1>
+            <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+              Explore Unified Security Gateways (USG AG25–AG5000 Plus &amp; AWP), ACE SD-WAN routers, VPN Concentrators
+              (VPN 10–500), AnexConnect cloud NMS, AnexHub Zero-Touch Deployment, AnexShield (AnexDNS), AnexSPOT AAA,
+              AnexFUSE bandwidth bonding, AnexGATE Patrol endpoint DLP, AnexSTORE NAS, Nexus SIEM, and OT-Shield.
+            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-            <div className="p-3 rounded-xl glossy-inset border-l-2 border-l-[#1E3A8A]">
-              <strong className="text-slate-900 block">1. Branch &amp; Access Edge</strong>
-              <span className="text-slate-600 text-xs">ACE SD-WAN + AnexSPOT Guest AAA</span>
-            </div>
-            <div className="p-3 rounded-xl glossy-inset border-l-2 border-l-[#E11D48]">
-              <strong className="text-slate-900 block">2. Perimeter &amp; OT Shield</strong>
-              <span className="text-slate-600 text-xs">Unified Security Gateway (AG25–AG5000+ · 1.8–170 Gbps)</span>
-            </div>
-            <div className="p-3 rounded-xl glossy-inset border-l-2 border-l-[#7C3AED]">
-              <strong className="text-slate-900 block">3. Encrypted Mesh Hub</strong>
-              <span className="text-slate-600 text-xs">VPN Concentrators (VPN 10–500)</span>
-            </div>
-            <div className="p-3 rounded-xl glossy-inset border-l-2 border-l-[#059669]">
-              <strong className="text-slate-900 block">4. Central Orchestration</strong>
-              <span className="text-slate-600 text-xs">AnexConnect NMS · AnexHub · AnexShield</span>
-            </div>
+
+          <div className="flex flex-wrap gap-2.5">
+            <Link
+              href="/resources"
+              className="px-4 py-2.5 rounded-xl glossy-surface hover:bg-white text-xs font-semibold text-slate-800 inline-flex items-center gap-2 transition-all"
+            >
+              <FileDown className="w-4 h-4 text-[#1E3A8A]" />
+              <span>All Datasheets &amp; Guides</span>
+            </Link>
+            <Link
+              href="/products/appliances"
+              className="px-4 py-2.5 rounded-xl glossy-pill text-xs font-semibold text-[#1E3A8A] hover:border-[#1D4ED8]/60 inline-flex items-center gap-1.5 transition-all"
+            >
+              <span>Interactive 3D Overview</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <a
+              href={WEBSITE_LINKS.portals.docs}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2.5 rounded-xl glossy-pill text-xs font-semibold text-slate-700 hover:text-[#1E3A8A] inline-flex items-center gap-1.5 transition-all"
+            >
+              <span>Product Docs</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
 
@@ -124,10 +149,10 @@ export default function ProductsContent() {
                 key={family}
                 type="button"
                 onClick={() => setSelectedFamily(family)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-mono uppercase tracking-wider border transition-all cursor-pointer ${
                   active
-                    ? 'bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] text-white border-[#1D4ED8] glossy-btn-primary'
-                    : 'glossy-pill text-slate-700 hover:text-slate-900'
+                    ? 'bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] text-white border-[#1D4ED8] font-bold shadow-[0_6px_18px_rgba(10,156,255,0.28)]'
+                    : 'glossy-pill text-slate-700 hover:text-slate-900 hover:border-[#1D4ED8]/50'
                 }`}
               >
                 {family}
@@ -136,113 +161,146 @@ export default function ProductsContent() {
           })}
         </div>
 
+        {/* Clean Inside-Data Product Portfolio Cards (No FlipCards) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((prod) => {
             const accentHex = getAccentHex(prod.accent);
+            const inside = PRODUCT_INSIDE_DATA[prod.slug];
             const productDatasheets = getDatasheetsForProduct(prod.slug);
+            const visualSrc = inside?.coverImage || prod.image;
+
             return (
-              <FlipCard
+              <article
                 key={prod.slug}
-                heightClass={prod.image ? 'h-[400px]' : 'h-[325px]'}
-                accentColor={accentHex}
-                ariaLabel={`${prod.name} card. Flip for capabilities.`}
-                front={
-                  <>
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-4">
-                        <div className="w-10 h-10 rounded-xl glossy-inset flex items-center justify-center" style={{ color: accentHex }}>
-                          {getProductIcon(prod.slug)}
-                        </div>
-                        <span className="text-xs font-mono uppercase px-2.5 py-1 rounded-full glossy-pill text-slate-600 font-semibold">
+                className="group rounded-2xl cyber-card hover:border-[#1D4ED8]/50 p-6 flex flex-col justify-between gap-5 transition-all"
+              >
+                <div className="space-y-4">
+                  {/* Card Top Meta */}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <div
+                        className="w-10 h-10 rounded-xl glossy-inset flex items-center justify-center shrink-0"
+                        style={{ color: accentHex }}
+                      >
+                        {getProductIcon(prod.slug)}
+                      </div>
+                      <div>
+                        <span className="text-[11px] font-mono uppercase tracking-wider font-bold block" style={{ color: accentHex }}>
                           {prod.family}
                         </span>
+                        <span className="text-[11px] font-mono text-slate-500">{prod.category}</span>
                       </div>
+                    </div>
+                  </div>
 
-                      <h2 className="text-lg font-bold text-slate-900 mb-2">{prod.name}</h2>
-                      {prod.image && (
-                        <div className="mb-2.5 h-24 w-full rounded-xl bg-gradient-to-b from-white to-[#EEF4FC]/85 border border-sky-100/90 p-1.5 flex items-center justify-center overflow-hidden shadow-inner">
-                          <img
-                            src={prod.image}
-                            alt={prod.name}
-                            className="light-theme-product-img max-h-full max-w-full object-contain rounded-lg"
-                          />
-                        </div>
-                      )}
-                      <p className={`text-xs sm:text-sm text-slate-600 leading-relaxed ${prod.image ? 'line-clamp-2' : 'line-clamp-3'}`}>
-                        {prod.tagline}
-                      </p>
-                    </div>
-
-                    <div className="space-y-3">
-                      <div className="flex flex-wrap gap-1.5 overflow-hidden max-h-[54px]">
-                        <ProductDatasheetTag
-                          productSlug={prod.slug}
-                          productName={prod.shortName}
-                          onOpen={openDatasheets}
-                        />
-                        {prod.models.slice(0, 3).map((m) => (
-                          <span
-                            key={m}
-                            title={m}
-                            className="text-xs font-mono text-slate-700 bg-sky-50 border border-sky-200/70 px-2 py-0.5 rounded truncate max-w-full"
-                          >
-                            {m}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-mono font-semibold text-[#1E3A8A]">
-                        <span>Flip for specs &amp; architecture</span>
-                        <RotateCw className="w-3.5 h-3.5" />
-                      </div>
-                    </div>
-                  </>
-                }
-                back={
-                  <>
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between pb-2 border-b border-slate-200/80">
-                        <span className="text-sm font-bold text-slate-900 truncate">{prod.shortName}</span>
-                        <span className="text-xs font-mono font-bold" style={{ color: accentHex }}>CAPABILITIES</span>
-                      </div>
-                      <ul className="space-y-2">
-                        {prod.capabilities.slice(0, 4).map((cap) => (
-                          <li key={cap} className="flex items-start gap-2 text-xs text-slate-700 leading-snug">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
-                            <span className="line-clamp-2">{cap}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="space-y-2">
-                      {productDatasheets.length > 0 && (
-                        <Link
-                          href={`/products/${prod.slug}#${getDatasheetAnchor(prod.slug)}`}
-                          className="w-full py-2 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#059669] text-xs font-bold flex items-center justify-center gap-2 transition-all"
-                        >
-                          <FileDown className="w-3.5 h-3.5" />
-                          <span>
-                            {getDatasheetAnchor(prod.slug) === 'product-resources'
-                              ? `Resources (${productDatasheets.length} PDF)`
-                              : `Download Datasheets (${productDatasheets.length} PDF)`}
-                          </span>
-                        </Link>
-                      )}
+                  {/* Title & Image */}
+                  <div>
+                    <h2 className="text-xl font-extrabold text-slate-900 group-hover:text-[#1E3A8A] transition-colors">
+                      <Link href={`/products/${prod.slug}`}>{prod.name}</Link>
+                    </h2>
+                    {visualSrc && (
                       <Link
                         href={`/products/${prod.slug}`}
-                        className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] hover:brightness-110 text-white text-xs font-bold flex items-center justify-center gap-2 transition-all glossy-btn-primary"
+                        className="mt-3 h-40 w-full rounded-xl bg-gradient-to-b from-white to-[#EEF4FC]/85 border border-sky-100/90 p-3 flex items-center justify-center overflow-hidden shadow-inner"
                       >
-                        <span>Explore Product Details</span>
-                        <ArrowRight className="w-4 h-4" />
+                        <img
+                          src={visualSrc}
+                          alt={inside?.coverAlt || prod.name}
+                          loading="lazy"
+                          className="max-h-full max-w-full object-contain rounded-lg group-hover:scale-[1.02] transition-transform duration-300"
+                        />
                       </Link>
+                    )}
+                  </div>
+
+                  {/* Authentic Inside Summary */}
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                    {inside?.introParagraphs[0] || prod.description}
+                  </p>
+
+                  {/* Key Highlights */}
+                  <ul className="space-y-1.5 pt-2 border-t border-slate-200/80">
+                    {(inside?.highlights?.slice(0, 3) || prod.capabilities.slice(0, 3)).map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-xs text-slate-700 leading-snug">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
+                        <span className="line-clamp-2">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Model Tags */}
+                  {prod.models.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {prod.models.slice(0, 4).map((m) => (
+                        <span
+                          key={m}
+                          className="text-[11px] font-mono text-slate-700 bg-sky-50/90 border border-sky-200/70 px-2 py-0.5 rounded"
+                        >
+                          {m}
+                        </span>
+                      ))}
+                      {prod.models.length > 4 && (
+                        <span className="text-[11px] font-mono text-slate-500 px-1.5 py-0.5">
+                          +{prod.models.length - 4} more
+                        </span>
+                      )}
                     </div>
-                  </>
-                }
-              />
+                  )}
+                </div>
+
+                {/* Actions Footer */}
+                <div className="pt-4 border-t border-slate-200/80 space-y-2.5">
+                  <div className="flex flex-wrap gap-2">
+                    {productDatasheets.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => openDatasheet(prod.slug)}
+                        className="flex-1 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#059669] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      >
+                        <FileDown className="w-3.5 h-3.5" />
+                        <span>
+                          {productDatasheets.length === 1
+                            ? 'Download Datasheet (PDF)'
+                            : `Datasheets (${productDatasheets.length} PDF)`}
+                        </span>
+                      </button>
+                    )}
+                    {inside?.externalLinks?.[0]?.external && (
+                      <a
+                        href={inside.externalLinks[0].href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="py-2 px-3 rounded-xl glossy-pill text-xs font-semibold text-slate-700 hover:text-[#1E3A8A] inline-flex items-center gap-1 transition-colors"
+                      >
+                        <span>{inside.externalLinks[0].label.replace('Open ', '')}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+
+                  <Link
+                    href={`/products/${prod.slug}`}
+                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] hover:brightness-110 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all glossy-btn-primary"
+                  >
+                    <span>Explore {prod.shortName} Details &amp; Specs</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </article>
             );
           })}
         </div>
       </div>
-      {datasheetDialog}
+
+      <DatasheetDownloadModal
+        datasheet={modalTarget?.entry ?? null}
+        availableDatasheets={modalTarget?.list}
+        productSlug={modalTarget?.slug}
+        onSelectDatasheet={(entry) =>
+          setModalTarget((prev) => (prev ? { ...prev, entry } : prev))
+        }
+        onClose={() => setModalTarget(null)}
+      />
     </main>
   );
 }

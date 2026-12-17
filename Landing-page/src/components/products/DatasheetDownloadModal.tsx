@@ -325,6 +325,15 @@ export default function DatasheetDownloadModal({
                         `IPsec ${datasheet.aceSpecs.ipsecTunnels} · SSL ${datasheet.aceSpecs.sslTunnels} · GRE ${datasheet.aceSpecs.greTunnels}`,
                         datasheet.aceSpecs.dimensions,
                       ]
+                    : datasheet.vpnSpecs
+                    ? [
+                        datasheet.vpnSpecs.platform,
+                        `${datasheet.vpnSpecs.portSpeedMbps} Mbps`,
+                        `${datasheet.vpnSpecs.rj45Ports} RJ45${datasheet.vpnSpecs.sfpPorts ? ` + ${datasheet.vpnSpecs.sfpPorts} SFP` : ''}`,
+                        `WAN ${datasheet.vpnSpecs.wanPorts} · LAN ${datasheet.vpnSpecs.lanPorts}`,
+                        `${datasheet.vpnSpecs.vpnClients} Clients`,
+                        `SSL Servers: ${datasheet.vpnSpecs.sslVpnServers}`,
+                      ]
                     : datasheet.highlights ?? []
                   ).map((chip) => (
                     <li

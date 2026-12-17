@@ -14,6 +14,7 @@ import {
   DatasheetSpecs,
   SOLUTION_AND_GUIDE_DOCS,
   USG_DATASHEETS,
+  VPN_SERIES_DATASHEETS,
   describeInterfaces,
   formatCount,
   formatInt,
@@ -24,18 +25,17 @@ import {
 import DatasheetDownloadModal from '@/components/products/DatasheetDownloadModal';
 
 type UsgEntry = DatasheetEntry & { specs: DatasheetSpecs };
-type CatalogCategory = 'all' | 'usg' | 'ace-sdwan' | 'cloud-solutions' | 'case-studies';
+type CatalogCategory = 'all' | 'usg' | 'ace-sdwan' | 'vpn' | 'cloud-solutions' | 'case-studies';
 
 const AG_WITH_SPECS = AG_SERIES_DATASHEETS.filter((d): d is UsgEntry => Boolean(d.specs));
 const AG_FIREWALL_RANGE = getSpecRange(AG_WITH_SPECS, (s) => s.throughputMbps.firewall);
 const AG_SESSION_RANGE = getSpecRange(AG_WITH_SPECS, (s) => s.concurrentSessions);
-const VPN_IPSEC_RANGE = getSpecRange(AG_WITH_SPECS, (s) => s.vpnPeers.ipsecSiteToSite);
-const VPN_SSL_RANGE = getSpecRange(AG_WITH_SPECS, (s) => s.vpnPeers.sslClientToSite);
 
 const CATEGORY_TABS: { id: CatalogCategory; label: string; count: number }[] = [
   { id: 'all', label: 'All PDFs', count: ALL_RESOURCE_DOCUMENTS.length },
   { id: 'usg', label: 'USG Firewalls', count: USG_DATASHEETS.length },
   { id: 'ace-sdwan', label: 'ACE SD-WAN', count: ACE_DATASHEETS.length },
+  { id: 'vpn', label: 'VPN Concentrators', count: VPN_SERIES_DATASHEETS.length },
   { id: 'cloud-solutions', label: 'Cloud & Solutions', count: SOLUTION_AND_GUIDE_DOCS.length },
   { id: 'case-studies', label: 'Case Studies', count: CASE_STUDY_DOCS.length },
 ];
@@ -60,6 +60,15 @@ const datasheetSearchText = (d: DatasheetEntry): string => {
       d.aceSpecs.wifi,
       d.aceSpecs.dimensions,
       d.aceSpecs.hardwareNote ?? ''
+    );
+  }
+  if (d.vpnSpecs) {
+    parts.push(
+      d.vpnSpecs.platform,
+      d.vpnSpecs.portSpeedMbps,
+      d.vpnSpecs.vpnClients,
+      `${d.vpnSpecs.tier} enterprise`,
+      d.vpnSpecs.sfpPorts > 0 ? `${d.vpnSpecs.sfpPorts} sfp` : ''
     );
   }
   return parts.join(' ').toLowerCase();
@@ -118,19 +127,12 @@ const DOCUMENTATION_ITEMS: {
   },
   {
     category: 'VPN Concentrators',
-    title: 'VPN 10 – VPN 500 Appliance Specifications',
-    description: `Dedicated VPN 10 – VPN 500 concentrator datasheets are shared on request (USG head-end VPN peer capacities of ${formatRange(
-      VPN_IPSEC_RANGE.min,
-      VPN_IPSEC_RANGE.max,
-      formatInt
-    )} IPsec / ${formatRange(
-      VPN_SSL_RANGE.min,
-      VPN_SSL_RANGE.max,
-      formatInt
-    )} SSL peers are detailed in the USG PDFs below).`,
-    actionLabel: 'Request VPN Datasheets',
-    href: '/work-with-us',
-    status: 'OFFICIAL REQUEST',
+    title: 'VPN 10 – VPN 500 Appliance Datasheets',
+    description: `Official VPN Concentrator hardware specifications from VPN 10 (~15 clients) through VPN 500 (~500 baseline clients, scalable to 5,000+), including Intel Gigabit ports, SFP uplinks, and IPSec vs SSL VPN comparisons.`,
+    actionLabel: `Browse ${VPN_SERIES_DATASHEETS.length} VPN Datasheets ↓`,
+    href: '#datasheets',
+    filterCategory: 'vpn',
+    status: `${VPN_SERIES_DATASHEETS.length} PDFS READY`,
   },
   {
     category: 'Client Utilities & Lab',
@@ -155,6 +157,8 @@ export default function ResourcesContent() {
         return USG_DATASHEETS;
       case 'ace-sdwan':
         return ACE_DATASHEETS;
+      case 'vpn':
+        return VPN_SERIES_DATASHEETS;
       case 'cloud-solutions':
         return SOLUTION_AND_GUIDE_DOCS;
       case 'case-studies':
@@ -370,6 +374,25 @@ export default function ResourcesContent() {
                         </dl>
                         <p className="text-[10px] font-mono text-slate-600 mt-1.5 leading-snug">
                           Wi-Fi {ds.aceSpecs.wifi} · {ds.aceSpecs.dimensions}
+                        </p>
+                      </>
+                    ) : ds.vpnSpecs ? (
+                      <>
+                        <dl className="grid grid-cols-2 gap-x-3 gap-y-1 mt-2.5 pt-2.5 border-t border-slate-200/70">
+                          {[
+                            ['Platform', `${ds.vpnSpecs.platform} · ${ds.vpnSpecs.portSpeedMbps}`],
+                            ['Clients', ds.vpnSpecs.vpnClients],
+                            ['Ports', `${ds.vpnSpecs.rj45Ports} RJ45${ds.vpnSpecs.sfpPorts ? ` + ${ds.vpnSpecs.sfpPorts} SFP` : ''}`],
+                            ['SSL Servers', ds.vpnSpecs.sslVpnServers],
+                          ].map(([label, value]) => (
+                            <div key={label}>
+                              <dt className="text-[10px] text-slate-500">{label}</dt>
+                              <dd className="text-[11px] font-mono font-bold text-slate-800 truncate">{value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                        <p className="text-[10px] font-mono text-slate-600 mt-1.5 leading-snug">
+                          WAN {ds.vpnSpecs.wanPorts} · LAN {ds.vpnSpecs.lanPorts} · {ds.vpnSpecs.usbPorts} USB · IPSec {ds.vpnSpecs.ipsecVpn}
                         </p>
                       </>
                     ) : (
