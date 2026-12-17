@@ -12,6 +12,7 @@ Unified repository containing the **AnexGATE** corporate cybersecurity & network
 |---|---|---|---|---|
 | **AnexGATE Web Platform** | [`Landing page/`](./Landing%20page/) | Next.js 13 (App Router), React 18, TypeScript (Strict), Tailwind CSS, Three.js / React Three Fiber, GSAP, Lenis, Lucide React | `3000` | Official enterprise corporate site, verified product/solution/industry catalog, SSSPL ecosystem hub & interactive **Learning Lab** |
 | **AnexDRAW Studio** | [`AnexDraw/`](./AnexDraw/) | NestJS 10, TypeScript 5, Express, Swagger OpenAPI, Vanilla JS Canvas Studio, Vitest | `4000` | Dark-first network & architecture diagramming platform with 197 templates, animated packet flow, walkthrough/quiz modes, CIDR/topology tools, diagram storage API & print spooling |
+| **AnexGATE.com Website** | [`Website/`](./Website/) | npm workspaces: Next.js 16 (`web/`), NestJS 12 form API (`api/`, SQLite via `node:sqlite`), shared Zod contracts (`packages/contracts/`); Node 22 | `3007` (API `4010`, internal) | Rebuild of anexgate.com: 42 statically generated pages, product flow diagrams, captcha-protected enquiry/support/partner/download forms |
 
 ---
 
@@ -48,6 +49,12 @@ Unified repository containing the **AnexGATE** corporate cybersecurity & network
   - `GET /api/printers` & `POST /api/printers/print` for Windows printer discovery/direct spooling alongside cross-platform Browser/PDF print preview.
   - Interactive Swagger / OpenAPI docs available at `/docs` and `/docs-json`.
 
+### 3. AnexGATE.com Website (`Website/`)
+- **`web/`:** Next.js site on port `3007`; `/api/*` is rewritten to the NestJS API, so browsers only talk to the site.
+- **`api/`:** NestJS form API on port `4010`: captcha, contact / support / partner / download forms, SQLite storage in `api/var/`, mail notifications, admin CSV export.
+- **`packages/contracts/`:** Zod schemas shared by the browser and the API.
+- Details, production settings and checks: [`Website/README.md`](./Website/README.md).
+
 ---
 
 ## Repository Structure
@@ -77,6 +84,11 @@ AnexGATE/
 │   ├── Dockerfile
 │   ├── .dockerignore
 │   └── .env.example
+├── Website/                              # anexgate.com: Next.js web (port 3007) + NestJS form API (4010)
+│   ├── web/  api/  packages/contracts/
+│   ├── Dockerfile                        # Targets: api, web
+│   └── .dockerignore
+├── .github/workflows/deploy.yml          # CI checks + self-hosted deploy on push to test
 ├── docker-compose.yml                    # Production multi-container setup
 ├── .env.example                          # Compose host port configuration
 ├── .gitignore                            # Excludes node_modules, .next, dist, .env, runtime data/
@@ -94,6 +106,18 @@ This repository uses a strict 3-branch deployment flow:
 | **`dev`** | Feature Development | Active development branches & new UI/API features |
 | **`test`** | Local & Staging Verification | Local Docker testing & QA verification prior to release |
 | **`main`** | Production Release | Production builds & live deployments |
+
+### CI/CD (`.github/workflows/deploy.yml`)
+
+Every push to `test` runs three check jobs in parallel on GitHub-hosted runners:
+
+| Job | Directory | Node | Steps |
+|---|---|---|---|
+| `landing-page-checks` | `Landing-page/` | 20 | `npm ci`, `tsc --noEmit`, `npm run lint`, `npm run build` |
+| `anexdraw-checks` | `AnexDraw/` | 20 | `npm ci`, `npm run build`, `npm test` |
+| `website-checks` | `Website/` | 22 | `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` |
+
+When all three pass, `deploy` runs on the self-hosted runner: it resets `~/landing-page` to `origin/test` and runs `docker compose up -d --build`, which (re)starts `landing-page` (3005), `anexdraw` (3006), `website` (3007) and `website-api` (internal 4010).
 
 ### Promoting Changes Across Branches
 
@@ -129,6 +153,7 @@ docker compose up --build -d
 - **AnexGATE Website & Learning Lab:** `http://localhost:3000`
 - **AnexDRAW Studio:** `http://localhost:4000`
 - **AnexDRAW Swagger API Docs:** `http://localhost:4000/docs`
+- **AnexGATE.com Website:** `http://localhost:3007` (form API `website-api:4010` is reachable only inside the compose network)
 
 Stop containers:
 
@@ -179,15 +204,35 @@ Run automated Vitest suite (`tests/netlab.test.ts` & `tests/server.test.ts`):
 npm test
 ```
 
+### 3. Run `Website/` (`http://localhost:3007`)
+
+Needs Node.js 22.13 or newer.
+
+```bash
+cd Website
+npm install
+npm run dev        # contracts (watch), API on 4010, web on 3007
+```
+
+Checks (same as the `website-checks` CI job):
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
 ---
 
 ## Key Environment Variables
 
-- **Root (`docker-compose.yml`):** `LANDING_PORT` (`3000`), `ANEXDRAW_PORT` (`4000`)
+- **Root (`docker-compose.yml`):** `LANDING_PORT` (`3000`), `ANEXDRAW_PORT` (`4000`), `WEBSITE_PORT` (`3007`), `WEBSITE_SITE_URL` (`http://localhost:3007`; an `https://` URL also turns on HSTS and upgrade-insecure-requests), `WEBSITE_MAIL_TRANSPORT` (`file`), `WEBSITE_SMTP_URL`, `WEBSITE_MAIL_TO`, `WEBSITE_ADMIN_API_KEY`
+- **`Website/api/.env`, `Website/web/.env.local`:** see `Website/api/.env.example` and `Website/web/.env.example`
 - **`AnexDraw/.env`:** `PORT` (`4000`), `WEBAPP_DIR` (`./webapp`), `DIAGRAMS_DATA_DIR` (defaults to `./data/diagrams`), `ENABLE_DRAWIO_PROXY` (`1`)
 - **`Landing page/.env.local`:** `PORT` (`3000`), `NEXT_PUBLIC_ANEXDRAW_URL` (`http://localhost:4000`)
 
-Never commit `.env`, runtime `AnexDraw/data/`, or build outputs (`node_modules/`, `.next/`, `dist/`)—all are excluded via [`.gitignore`](./.gitignore).
+Never commit `.env`, runtime `AnexDraw/data/` or `Website/api/var/`, or build outputs (`node_modules/`, `.next/`, `dist/`)—all are excluded via [`.gitignore`](./.gitignore).
 
 ---
 

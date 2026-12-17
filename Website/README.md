@@ -46,6 +46,18 @@ Set in `api/.env`: `NODE_ENV=production`, `MAIL_TRANSPORT=smtp` with `SMTP_URL` 
 `NEXT_PUBLIC_SITE_URL` (and the analytics IDs, if wanted) before `npm run build`, because they
 are built into the pages.
 
+### Docker and CI/CD
+
+`Dockerfile` builds two images: `--target api` (port 4010) and `--target web` (port 3000).
+The root `docker-compose.yml` runs them as `website-api` (internal only, SQLite and mail in the
+`website_api_data` volume) and `website` (published on `WEBSITE_PORT`, default 3007). The
+`website-checks` job in `.github/workflows/deploy.yml` runs `npm ci`, `typecheck`, `lint`, `test`
+and `build` on every push to `test`; the deploy job waits for it.
+
+`NEXT_PUBLIC_SITE_URL` (compose: `WEBSITE_SITE_URL`) also decides the HTTPS headers: with an
+`https://` URL the site sends HSTS and `upgrade-insecure-requests`; with `http://` it does not,
+so a plain-HTTP server still loads its CSS and images.
+
 Put a reverse proxy (nginx, Caddy, a load balancer) in front of port 3007 for TLS. The API only
 needs to be reachable from the Next.js server. Keep `api/var/` (the SQLite database) on a
 persistent disk and back it up.

@@ -1,0 +1,18 @@
+**/node_modules
+**/.next
+**/dist
+**/out
+**/coverage
+**/*.tsbuildinfo
+**/*.log
+**/.env
+**/.env.*
+!**/.env.example
+.git
+docs
+tools
+api/var
+api/.claude
+api/.agents
+# Over GitHub's 100 MB limit and not in git; the site links the live copy on anexgate.com
+web/public/static/document/SSSPL Profile.pdf

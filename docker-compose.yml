@@ -49,8 +49,71 @@ services:
     networks:
       - anexgate-net
 
+  website-api:
+    build:
+      context: ./Website
+      dockerfile: Dockerfile
+      target: api
+    image: anexgate-website-api:latest
+    container_name: anexgate-website-api
+    restart: unless-stopped
+    expose:
+      - "4010"
+    environment:
+      NODE_ENV: production
+      PORT: "4010"
+      # Browsers reach the API only through the website container: one proxy hop.
+      TRUST_PROXY: "1"
+      DATABASE_FILE: var/anexgate.sqlite
+      MAIL_TRANSPORT: "${WEBSITE_MAIL_TRANSPORT:-file}"
+      MAIL_DIRECTORY: var/mail
+      SMTP_URL: "${WEBSITE_SMTP_URL:-}"
+      MAIL_TO: "${WEBSITE_MAIL_TO:-info@anexgate.com}"
+      ADMIN_API_KEY: "${WEBSITE_ADMIN_API_KEY:-}"
+    volumes:
+      - website_api_data:/app/api/var
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4010/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - anexgate-net
+
+  website:
+    build:
+      context: ./Website
+      dockerfile: Dockerfile
+      target: web
+      args:
+        API_URL: http://website-api:4010
+        NEXT_PUBLIC_SITE_URL: "${WEBSITE_SITE_URL:-http://localhost:3007}"
+    image: anexgate-website:latest
+    container_name: anexgate-website
+    restart: unless-stopped
+    depends_on:
+      website-api:
+        condition: service_healthy
+    ports:
+      - "${WEBSITE_PORT:-3007}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      NEXT_TELEMETRY_DISABLED: "1"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - anexgate-net
+
 volumes:
   anexdraw_data:
+    driver: local
+  website_api_data:
     driver: local
 
 networks:

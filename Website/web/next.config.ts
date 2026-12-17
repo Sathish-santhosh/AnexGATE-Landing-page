@@ -3,6 +3,10 @@ import type { NextConfig } from 'next';
 /** Where the NestJS API listens; the browser calls it through /api on this site. */
 const API_URL = process.env.API_URL ?? 'http://127.0.0.1:4010';
 const isDev = process.env.NODE_ENV !== 'production';
+// Upgrade-insecure-requests and HSTS only when the site is served over HTTPS. On a plain-HTTP
+// deployment (e.g. the internal test server) they make browsers fetch CSS and images over https.
+const isHttps = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://anexgate.com').startsWith('https://');
+const enforceHttps = !isDev && isHttps;
 
 // What the pages load: everything is self-hosted except the Google Maps embed on the contact
 // page and the optional marketing tags (Meta Pixel, Apollo) when they are switched on.
@@ -19,7 +23,7 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  ...(isDev ? [] : ['upgrade-insecure-requests']),
+  ...(enforceHttps ? ['upgrade-insecure-requests'] : []),
 ].join('; ');
 
 const nextConfig: NextConfig = {
@@ -44,9 +48,9 @@ const nextConfig: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-          ...(isDev
-            ? []
-            : [{ key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' }]),
+          ...(enforceHttps
+            ? [{ key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' }]
+            : []),
         ],
       },
       {
