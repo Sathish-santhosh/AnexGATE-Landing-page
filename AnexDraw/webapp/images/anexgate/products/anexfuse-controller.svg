@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 97" width="520" height="97">
+<defs>
+<linearGradient id="fuse-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0444B"/><stop offset="1" stop-color="#C8161E"/></linearGradient>
+<linearGradient id="fuse-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF2F7"/></linearGradient>
+</defs>
+<path d="M30 6 H490 L516 24 H4 Z" fill="url(#fuse-top)"/>
+<rect x="4" y="24" width="512" height="68" rx="3" fill="#E31B23"/>
+<rect x="10" y="29" width="500" height="58" rx="2" fill="url(#fuse-face)" stroke="#B91C1C" stroke-width="1"/>
+<text x="24" y="58" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#1E2A78">AnexFUSE</text>
+<text x="25" y="74" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="#E31B23">CONTROLLER</text>
+<g fill="#1F2937" stroke="#9CA3AF" stroke-width="1">
+<rect x="150" y="44" width="14" height="13" rx="1"/>
+<rect x="170" y="42" width="10" height="17" rx="2" fill="#E5E7EB"/>
+<rect x="190" y="44" width="16" height="13" rx="1"/><rect x="210" y="44" width="16" height="13" rx="1"/>
+<rect x="230" y="44" width="16" height="13" rx="1"/><rect x="250" y="44" width="16" height="13" rx="1"/>
+<rect x="276" y="44" width="16" height="13" rx="1"/><rect x="296" y="44" width="16" height="13" rx="1"/>
+<rect x="316" y="44" width="16" height="13" rx="1"/><rect x="336" y="44" width="16" height="13" rx="1"/>
+<rect x="364" y="46" width="22" height="9" rx="1"/><rect x="392" y="46" width="22" height="9" rx="1"/>
+</g>
+<g fill="#FBBF24"><rect x="192" y="45" width="3" height="2"/><rect x="212" y="45" width="3" height="2"/><rect x="232" y="45" width="3" height="2"/><rect x="252" y="45" width="3" height="2"/><rect x="278" y="45" width="3" height="2"/><rect x="298" y="45" width="3" height="2"/><rect x="318" y="45" width="3" height="2"/><rect x="338" y="45" width="3" height="2"/></g>
+<g fill="#22C55E"><rect x="201" y="45" width="3" height="2"/><rect x="221" y="45" width="3" height="2"/><rect x="241" y="45" width="3" height="2"/><rect x="261" y="45" width="3" height="2"/><rect x="287" y="45" width="3" height="2"/><rect x="307" y="45" width="3" height="2"/><rect x="327" y="45" width="3" height="2"/><rect x="347" y="45" width="3" height="2"/></g>
+<g font-family="Arial, Helvetica, sans-serif" font-size="6" fill="#475569" text-anchor="middle">
+<text x="157" y="67">CON</text><text x="208" y="67">WAN1-2</text><text x="248" y="67">WAN3-4</text><text x="294" y="67">LAN1-2</text><text x="334" y="67">LAN3-4</text><text x="389" y="67">SFP+ 1-2</text>
+</g>
+<circle cx="430" cy="47" r="2.6" fill="#22C55E"/><circle cx="430" cy="56" r="2.6" fill="#F59E0B"/>
+<circle cx="480" cy="51" r="14" fill="none" stroke="#1E2A78" stroke-width="3"/>
+<path d="M471 60 L479 41 L487 60 M474 54 H484" fill="none" stroke="#E31B23" stroke-width="2.6" stroke-linejoin="round"/>
+</svg>

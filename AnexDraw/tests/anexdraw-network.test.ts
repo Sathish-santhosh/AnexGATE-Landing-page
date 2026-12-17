@@ -67,13 +67,14 @@ describe('AnexDraw network catalog', () => {
   const catalog = AnexDraw.catalog;
 
   it('groups AnexGATE products and network infrastructure palettes', () => {
-    expect(catalog.listCategories('anexgate').map((c: any) => c.id)).toEqual(['anexgate-usg', 'anexgate-ace', 'anexgate-cloud', 'anexgate-rear']);
+    expect(catalog.listCategories('anexgate').map((c: any) => c.id)).toEqual(['anexgate-usg', 'anexgate-ace', 'anexgate-edge', 'anexgate-cloud', 'anexgate-rear']);
     expect(catalog.listCategories('network').map((c: any) => c.id)).toEqual(['net-core', 'net-dc', 'net-endpoints', 'net-iot', 'net-sites']);
   });
 
   it('registers every AnexGATE product and network device', () => {
     expect(catalog.itemsIn('anexgate-usg')).toHaveLength(20);
     expect(catalog.itemsIn('anexgate-ace')).toHaveLength(9);
+    expect(catalog.itemsIn('anexgate-edge').map((item: any) => item.id)).toEqual(['anexfuse-controller', 'anex-vpn10', 'anex-vpn25', 'anex-vpn50', 'anex-vpn100', 'anex-vpn250', 'anex-vpn400']);
     expect(catalog.itemsIn('anexgate-cloud')).toHaveLength(6);
     const networkItems = catalog.listCategories('network').flatMap((c: any) => catalog.itemsIn(c.id));
     expect(networkItems).toHaveLength(39);
@@ -92,7 +93,8 @@ describe('AnexDraw network catalog', () => {
   });
 
   it.skipIf(!fs.existsSync(LANDING_DATASHEETS))('points products at datasheets that exist', () => {
-    const products = ['anexgate-usg', 'anexgate-ace'].flatMap((id) => catalog.itemsIn(id));
+    const products = ['anexgate-usg', 'anexgate-ace', 'anexgate-edge'].flatMap((id) => catalog.itemsIn(id)).filter((item: any) => item.datasheet);
+    expect(products.filter((item: any) => item.family === 'anexgate-edge')).toHaveLength(6);
     for (const item of products) {
       expect(fs.existsSync(path.join(LANDING_DATASHEETS, item.datasheet)), item.id + ': ' + item.datasheet).toBe(true);
     }
@@ -166,6 +168,56 @@ describe('AnexDraw network blueprints', () => {
 
   it('rejects unknown blueprints', () => {
     expect(() => blueprints.toXml('missing')).toThrow(/unknown blueprint/);
+  });
+});
+
+describe('AnexDraw product-page (website) blueprints', () => {
+  const sandbox: { window: Record<string, any> } = { window: {} };
+  vm.createContext(sandbox);
+  for (const name of [...MODULES, 'blueprint-renderers', 'blueprints-website']) {
+    vm.runInContext(fs.readFileSync(path.join(WEBAPP, 'js/anexdraw', name + '.js'), 'utf8'), sandbox, { filename: name + '.js' });
+  }
+  const { blueprints, catalog } = sandbox.window.AnexDraw;
+  const list = blueprints.list({ collection: 'website' });
+
+  it('ships every diagram from the anexgate.com product pages', () => {
+    expect(list.map((bp: any) => bp.id)).toEqual([
+      'web-anexconnect-city-fleet',
+      'web-vpn-concentrator-failover',
+      'web-anexfuse-combined-throughput',
+      'web-anexfuse-active-passive',
+      'web-anexfuse-fault-tolerance',
+      'web-flow-dns-web-filtering',
+      'web-flow-anexhub-config-sync',
+      'web-anexspot-ho-remote',
+    ]);
+    expect(blueprints.listCollections().find((c: any) => c.id === 'website').count).toBe(8);
+    for (const bp of list) {
+      expect(bp.source.page, bp.id + ' page').toMatch(/^https:\/\/anexgate\.com\/products\//);
+      expect(bp.notes.length, bp.id + ' notes').toBeGreaterThan(0);
+    }
+  });
+
+  it.each(list.map((bp: any) => [bp.id]))('renders %s to consistent mxGraph XML', (id: string) => {
+    const cells = parseXmlElements(blueprints.toXml(id)).filter((el) => el.name === 'mxCell');
+    const ids = new Set(cells.map((cell) => cell.attrs.id));
+
+    expect(ids.size).toBe(cells.length);
+    for (const cell of cells) {
+      if (cell.attrs.parent) expect(ids.has(cell.attrs.parent), `${id}: parent of ${cell.attrs.id}`).toBe(true);
+      if (cell.attrs.edge === '1') {
+        expect(ids.has(cell.attrs.source), `${id}: source of ${cell.attrs.id}`).toBe(true);
+        expect(ids.has(cell.attrs.target), `${id}: target of ${cell.attrs.id}`).toBe(true);
+      }
+      const itemId = /anexItem=([^;]+)/.exec(cell.attrs.style || '');
+      if (itemId) expect(catalog.getItem(itemId[1]), `${id}: item ${itemId[1]}`).not.toBeNull();
+    }
+    expect(cells.some((cell) => /anexNote=practices/.test(cell.attrs.style || ''))).toBe(true);
+  });
+
+  it('uses the new AnexFUSE and VPN concentrator elements', () => {
+    expect(blueprints.billOfMaterials('web-anexfuse-active-passive').map((row: any) => row.item.id)).toContain('anexfuse-controller');
+    expect(blueprints.billOfMaterials('web-vpn-concentrator-failover').map((row: any) => row.item.id)).toContain('anex-vpn100');
   });
 });
 

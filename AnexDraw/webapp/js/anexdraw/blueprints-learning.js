@@ -203,6 +203,7 @@
 			'Each application class has an SLA; traffic is steered to the best path that meets it.',
 			'Cellular (4G / 5G) is often reserved for critical applications to control data costs.',
 			'Fail-back waits for several healthy probes so the path does not flap.',
+			'With an AnexFUSE Controller in the data center the ACE can also bond links per packet or send every packet twice (zero packet loss) - see the AnexFUSE product flows.',
 		],
 		practices: [
 			'Use providers with different last-mile media (fiber + broadband + cellular).',
@@ -261,15 +262,15 @@
 
 	flow({
 		id: 'flow-zero-touch-branch',
-		title: 'Zero-Touch Branch Rollout (AnexCONNECT)',
-		subtitle: 'Bring a new branch online without sending an engineer: templates at HQ, plug-and-play at the site, configuration pushed from the cloud.',
+		title: 'Zero-Touch Branch Rollout (AnexHUB)',
+		subtitle: 'Bring a new branch online without sending an engineer: templates at HQ, plug-and-play at the site, configuration pushed from the AnexHUB zero-touch deployment cloud.',
 		category: 'SD-WAN',
-		tags: 'zero touch provisioning ztp branch rollout anexconnect cloud managed swimlane',
+		tags: 'zero touch provisioning ztp branch rollout anexhub anexconnect cloud managed swimlane',
 		grid: { dx: 270 },
 		lanes: [
 			{ id: 'it', label: 'HQ IT team', color: '#0284C7', fill: '#F0F9FF' },
 			{ id: 'site', label: 'Branch site', color: '#EA580C', fill: '#FFF7ED' },
-			{ id: 'cloud', label: 'AnexCONNECT cloud', color: '#7C3AED', fill: '#F5F3FF' },
+			{ id: 'cloud', label: 'AnexHUB cloud', color: '#7C3AED', fill: '#F5F3FF' },
 		],
 		steps: [
 			{ id: 'approved', kind: 'start', text: 'New branch approved', lane: 'it', row: 0 },
@@ -300,6 +301,7 @@
 			'The router is pre-registered by serial number, so only your device can claim the site profile.',
 			'Templates keep every branch identical; only site values (subnet, name) change.',
 			'Health checks confirm the VPN and application SLAs before the site goes to operations.',
+			'Later changes made in AnexHUB or on the router are synced both ways - see the "How Does AnexHUB Work?" product flow.',
 		],
 		practices: [
 			'Use dual WAN (ISP + 4G) from day one so the router can call home even if the ISP is late.',
@@ -703,10 +705,10 @@
 			{ title: 'AnexGATE component', width: 250 },
 		],
 		rows: [
-			{ color: '#7C3AED', cells: ['Management & orchestration', 'One place to design and operate the WAN', 'Templates, zero-touch provisioning, firmware, dashboards & alerts', 'AnexCONNECT · AnexHUB · NMS'] },
+			{ color: '#7C3AED', cells: ['Management & orchestration', 'One place to design and operate the WAN', 'Templates, zero-touch provisioning, firmware, dashboards & alerts', 'AnexHUB (zero-touch) · AnexCONNECT · NMS'] },
 			{ color: '#3B82F6', cells: ['Control plane', 'Decides where traffic should go', 'Builds overlay tunnels, exchanges routes, application SLAs & path policy', 'ACE & USG policy engine'] },
-			{ color: '#0EA5E9', cells: ['Data plane', 'Moves packets at every site', 'Encrypts, steers per application, QoS, local internet breakout', 'AnexGATE ACE (branch) · USG (hub)'] },
-			{ color: '#E11D48', cells: ['Security', 'Protects every site and path', 'Next-gen firewall, IPS, web filtering, VPN encryption', 'AnexGATE USG · AnexSHIELD'] },
+			{ color: '#0EA5E9', cells: ['Data plane', 'Moves packets at every site', 'Encrypts, steers per application, QoS, local internet breakout', 'AnexGATE ACE (branch) · USG / VPN Concentrator / AnexFUSE Controller (hub)'] },
+			{ color: '#E11D48', cells: ['Security', 'Protects every site and path', 'Next-gen firewall, IPS, web filtering, VPN encryption', 'AnexGATE USG · AnexSHIELD (DNS filtering)'] },
 			{ color: '#22C55E', cells: ['Transport (underlay)', 'The physical WAN links', 'Fiber, broadband, MPLS, 4G / 5G - in any mix', 'Dual SIM on ACE · multi-ISP on USG'] },
 		],
 		rowHeight: 62,
