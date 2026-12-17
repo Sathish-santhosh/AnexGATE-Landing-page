@@ -63,7 +63,7 @@ export default function Footer() {
             <li>
               <a
                 href={ANEXDRAW_URL}
-                target="_  ank"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#1E3A8A] transition-colors"
               >

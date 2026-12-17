@@ -1,8 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, ShieldCheck, CheckCircle2, Send, Copy } from 'lucide-react';
+import { Mail, Phone, MapPin, ShieldCheck, CheckCircle2, Send, Copy, Loader2 } from 'lucide-react';
 import { COMPANY_INFO, OFFICE_LOCATIONS } from '@/data/ecosystem';
+import { api, ApiFailure } from '@/lib/api';
+
+interface ContactApiResponse {
+  ok: boolean;
+  id: string;
+  message: string;
+}
 
 export default function WorkWithUsContent() {
   const [name, setName] = useState('');
@@ -11,6 +18,9 @@ export default function WorkWithUsContent() {
   const [phone, setPhone] = useState('');
   const [interest, setInterest] = useState('Unified Security Gateway (USG / AG Series)');
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submissionNote, setSubmissionNote] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -20,9 +30,29 @@ export default function WorkWithUsContent() {
   );
   const mailtoHref = `mailto:${COMPANY_INFO.salesEmail}?subject=${mailtoSubject}&body=${mailtoBody}`;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (submitting) return;
+    setSubmitError(null);
+    setSubmitting(true);
+    try {
+      const res = await api.post<ContactApiResponse>('/api/contact', {
+        name,
+        email,
+        organization,
+        phone,
+        interest,
+        message,
+      });
+      setSubmissionNote(res.message);
+      setSubmitted(true);
+    } catch (err) {
+      const msg =
+        err instanceof ApiFailure ? err.message : 'Unable to submit enquiry right now. Please try again.';
+      setSubmitError(msg);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleCopySummary = () => {
@@ -63,11 +93,11 @@ export default function WorkWithUsContent() {
               <div className="p-6 rounded-xl bg-emerald-50/80 border border-emerald-300 space-y-4">
                 <div className="flex items-center gap-2.5 text-[#059669] font-bold text-base">
                   <CheckCircle2 className="w-5 h-5" />
-                  <span>Collaboration Brief Ready</span>
+                  <span>Enquiry Submitted</span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  Since this static portal operates without external form relay trackers, send your prepared brief
-                  directly to <strong className="text-slate-900">{COMPANY_INFO.salesEmail}</strong> or copy it below.
+                  {submissionNote ||
+                    `Thank you for contacting us. Your enquiry has been recorded via /api/contact for ${COMPANY_INFO.salesEmail}.`}
                 </p>
 
                 <div className="flex flex-wrap gap-3 pt-2">
@@ -192,12 +222,19 @@ export default function WorkWithUsContent() {
                   />
                 </div>
 
+                {submitError && (
+                  <p role="alert" className="text-xs sm:text-sm font-medium text-[#E11D48] bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5">
+                    {submitError}
+                  </p>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#1D4ED8] via-[#7C3AED] to-[#E11D48] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition-all glossy-btn-primary"
+                  disabled={submitting}
+                  className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#1D4ED8] via-[#7C3AED] to-[#E11D48] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition-all glossy-btn-primary disabled:opacity-70 cursor-pointer"
                 >
-                  <Send className="w-4 h-4" />
-                  <span>Send Your Enquiry</span>
+                  {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                  <span>{submitting ? 'Submitting Enquiry…' : 'Send Your Enquiry'}</span>
                 </button>
               </form>
             )}

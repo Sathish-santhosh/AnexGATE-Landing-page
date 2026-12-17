@@ -3,6 +3,7 @@ import './globals.css';
 import SmoothScroll from '@/components/SmoothScroll';
 import PageTransition from '@/components/PageTransition';
 import ScrollToTop from '@/components/ScrollToTop';
+import FloatingContactUs from '@/components/FloatingContactUs';
 import OffscreenAnimationPause from '@/components/OffscreenAnimationPause';
 
 export const metadata: Metadata = {
@@ -49,6 +50,7 @@ export default function RootLayout({
         <SmoothScroll>
           <PageTransition>{children}</PageTransition>
           <ScrollToTop />
+          <FloatingContactUs />
           <OffscreenAnimationPause />
         </SmoothScroll>
       </body>

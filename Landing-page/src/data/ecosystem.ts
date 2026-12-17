@@ -41,6 +41,38 @@ export const COMPANY_INFO = {
   websiteDomain: 'anexgate.com',
 };
 
+/** Verified links from Website (anexgate.com) for portals, apps, contact CTA, and social channels. */
+export const WEBSITE_LINKS = {
+  whatsapp:
+    'https://api.whatsapp.com/send?phone=919066764493&text=Hello%2C%20I%20want%20to%20know%20more%20about%20some%20AnexGate%20products',
+  vcard: '/contact.vcf',
+  salesTel: 'tel:+919066764493',
+  supportTel: 'tel:+919986464197',
+  portals: {
+    anexConnect: 'https://connect.anexgate.com',
+    supportPortal: 'https://support.anexgate.com',
+    docs: 'https://docs.anexgate.com',
+    cloudStatus: 'https://status.anexgate.com',
+    blog: 'https://blog.anexgate.com/',
+  },
+  apps: {
+    vpnAndroid: 'https://play.google.com/store/apps/details?id=com.anexgate.anexgatevpn',
+    vpnIosAndMac: 'https://apps.apple.com/in/app/anexgate-vpn-client/id6746161253',
+    anexHubAndroid: 'https://play.google.com/store/apps/details?id=com.anexhub.notification&hl=en',
+    anexHubIos: 'https://apps.apple.com/in/app/anexhub/id6754831195',
+    anexConnectAndroid: 'https://play.google.com/store/apps/details?id=com.anexconnect.notification&pcampaignid=web_share',
+    anexConnectIos: 'https://apps.apple.com/in/app/anexconnect/id6754837513',
+  },
+  social: {
+    twitter: 'https://twitter.com/ANEXGATE',
+    facebook: 'https://www.facebook.com/anexgate',
+    linkedin: 'https://www.linkedin.com/showcase/anexgate',
+    youtube: 'https://www.youtube.com/channel/UC0WEshTCv38Xh01SkStMJ5Q',
+    maps: 'https://maps.app.goo.gl/sG9BSJsYWahf1HmM6',
+    googleBusiness: 'https://g.page/anexgate-bengaluru?share',
+  },
+} as const;
+
 export const OFFICE_LOCATIONS: OfficeLocation[] = [
   {
     label: 'Headquarters',

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
-import { PRODUCTS } from '@/data/products';
-import { SOLUTIONS } from '@/data/solutions';
+import { ALL_PRODUCTS } from '@/data/productsInsideData';
+import { ALL_SOLUTIONS } from '@/data/solutions';
 import { INDUSTRIES } from '@/data/industries';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -25,14 +25,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === '' ? 1.0 : 0.8,
   }));
 
-  const productRoutes = PRODUCTS.map((p) => ({
+  const productRoutes = ALL_PRODUCTS.map((p) => ({
     url: `${baseUrl}/products/${p.slug}`,
     lastModified: now,
     changeFrequency: 'monthly' as const,
     priority: 0.75,
   }));
 
-  const solutionRoutes = SOLUTIONS.map((s) => ({
+  const solutionRoutes = ALL_SOLUTIONS.map((s) => ({
     url: `${baseUrl}/solutions/${s.slug}`,
     lastModified: now,
     changeFrequency: 'monthly' as const,
