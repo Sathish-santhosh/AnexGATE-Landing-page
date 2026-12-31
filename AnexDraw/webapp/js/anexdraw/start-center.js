@@ -81,7 +81,7 @@
 			this.prefs = options.prefs;
 			this.actions = options.actions;
 			this.thumbs = new ThumbnailRenderer(options.blueprints);
-			this.dismissed = false;
+			this.dismissed = Boolean(options.startDismissed);
 			this.forced = false;
 			this.filter = 'all';
 		}
@@ -219,6 +219,10 @@
 		}
 
 		shouldShow() {
+			if (global.__anexStartupTarget && !this.forced) {
+				return false;
+			}
+
 			return this.isCanvasEmpty() && !this.dismissed && (this.forced || this.prefs.get(PREF_SHOW, true));
 		}
 
@@ -235,6 +239,10 @@
 		}
 
 		open() {
+			if (typeof global.__anexClearStartupTarget === 'function') {
+				global.__anexClearStartupTarget();
+			}
+
 			this.dismissed = false;
 			this.forced = true;
 

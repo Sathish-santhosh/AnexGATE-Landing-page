@@ -31,7 +31,28 @@
 			this.inspector = new AnexDraw.Inspector({ ui, catalog, shapes, checker: designChecker, layout, prefs, toast });
 			this.inspector.mount();
 
-			this.startCenter = new AnexDraw.StartCenter({ ui, blueprints, prefs, actions: this.startActions() });
+			const requestedBlueprint = this.getRequestedBlueprintId();
+			const requestedSharedDiagram = this.getRequestedSharedDiagramId();
+			const hasRawBlueprintParam = Boolean(this.getRawQueryParam('blueprint'));
+			const hasStartupTarget = Boolean(requestedBlueprint || requestedSharedDiagram || global.__anexStartupTarget);
+
+			// If ?blueprint= was passed with an unknown id, clear the startup suppression so Start Center can appear normally.
+			if (hasRawBlueprintParam && !requestedBlueprint && !requestedSharedDiagram && global.__anexStartupTarget && !global.__anexStartupTarget.url && !global.__anexStartupTarget.hasHash) {
+				if (typeof global.__anexClearStartupTarget === 'function') {
+					global.__anexClearStartupTarget();
+				}
+				if (typeof global.__anexDismissBootCover === 'function') {
+					global.__anexDismissBootCover();
+				}
+			}
+
+			this.startCenter = new AnexDraw.StartCenter({
+				ui,
+				blueprints,
+				prefs,
+				actions: this.startActions(),
+				startDismissed: Boolean(requestedBlueprint || requestedSharedDiagram || (global.__anexStartupTarget && (global.__anexStartupTarget.url || global.__anexStartupTarget.hasHash))),
+			});
 			this.startCenter.mount();
 
 			this.guard = new AnexDraw.DocumentGuard({ ui, settings: AnexDraw.settings, toast }).mount();
@@ -46,40 +67,72 @@
 			events.on('layout:change', () => this.syncFloatingWidgets());
 			events.emit('app:ready', this);
 
-			const requestedBlueprint = this.getRequestedBlueprintId();
-
 			if (requestedBlueprint) {
-				if (this.startCenter) {
-					this.startCenter.dismiss();
-				}
-
-				global.setTimeout(() => this.openBlueprintFromUrl(requestedBlueprint), 150);
+				global.setTimeout(() => this.openBlueprintFromUrl(requestedBlueprint), 30);
+			} else if (hasStartupTarget && !requestedSharedDiagram) {
+				global.setTimeout(() => {
+					if (typeof global.__anexDismissBootCover === 'function') {
+						global.__anexDismissBootCover();
+					}
+					if (this.startCenter && this.startCenter.isCanvasEmpty()) {
+						if (typeof global.__anexClearStartupTarget === 'function') {
+							global.__anexClearStartupTarget();
+						}
+						this.startCenter.dismissed = false;
+						this.startCenter.sync();
+					}
+				}, 900);
 			}
 
 			return this;
 		}
 
-		getRequestedBlueprintId() {
+		getRawQueryParam(name) {
 			try {
-				const id = new global.URLSearchParams(global.location.search).get('blueprint');
-
-				return id && AnexDraw.blueprints.get(id) ? id : null;
+				return (new global.URLSearchParams(global.location.search).get(name) || '').trim();
 			} catch (err) {
-				return null;
+				return '';
 			}
+		}
+
+		getRequestedBlueprintId() {
+			const id = this.getRawQueryParam('blueprint');
+
+			return id && AnexDraw.blueprints.get(id) ? id : null;
+		}
+
+		getRequestedSharedDiagramId() {
+			const id = this.getRawQueryParam('diagram');
+
+			return id || null;
 		}
 
 		openBlueprintFromUrl(id) {
 			if (!id || !AnexDraw.blueprints.get(id)) {
+				if (typeof global.__anexClearStartupTarget === 'function') {
+					global.__anexClearStartupTarget();
+				}
+				if (typeof global.__anexDismissBootCover === 'function') {
+					global.__anexDismissBootCover();
+				}
 				return;
 			}
 
 			if (this.startCenter && !this.startCenter.isCanvasEmpty()) {
+				if (typeof global.__anexDismissBootCover === 'function') {
+					global.__anexDismissBootCover();
+				}
 				return;
 			}
 
 			if (this.startCenter) {
 				this.startCenter.dismiss();
+			}
+
+			const studio = this.studio();
+
+			if (studio && typeof studio.hideAutosaveRestorePrompt === 'function') {
+				studio.hideAutosaveRestorePrompt();
 			}
 
 			if (this.guard && typeof this.guard.beginLoad === 'function') {
