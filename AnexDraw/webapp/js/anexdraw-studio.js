@@ -72,6 +72,7 @@
 	};
 
 	AnexStudioController.prototype.loadXmlString = function(xmlStr) {
+		this.hideAutosaveRestorePrompt();
 		var doc = global.mxUtils.parseXml(xmlStr);
 		this.exitAllModes();
 		if (doc && doc.documentElement && doc.documentElement.nodeName === 'mxfile' && this.ui && typeof this.ui.setFileData === 'function') {
@@ -537,9 +538,16 @@
 	AnexStudioController.prototype.handleStartupRestoreOrShare = function() {
 		var params = new URLSearchParams(window.location.search);
 		var sharedId = params.get('diagram');
+		var blueprintId = params.get('blueprint');
 		var self = this;
 
+		if (blueprintId) {
+			this.hideAutosaveRestorePrompt();
+			return;
+		}
+
 		if (sharedId) {
+			this.hideAutosaveRestorePrompt();
 			fetch('/api/diagrams/' + encodeURIComponent(sharedId))
 				.then(function(r) { return r.ok ? r.json() : null; })
 				.then(function(data) {
@@ -547,9 +555,26 @@
 						self.currentShareId = data.id;
 						self.loadXmlString(data.xml);
 						self.showToast('Loaded shared diagram: ' + data.title);
+					} else if (typeof global.__anexClearStartupTarget === 'function') {
+						global.__anexClearStartupTarget();
+					}
+					if (typeof global.__anexDismissBootCover === 'function') {
+						global.requestAnimationFrame(function() { global.__anexDismissBootCover(); });
 					}
 				})
-				.catch(function() {});
+				.catch(function() {
+					if (typeof global.__anexClearStartupTarget === 'function') {
+						global.__anexClearStartupTarget();
+					}
+					if (typeof global.__anexDismissBootCover === 'function') {
+						global.__anexDismissBootCover();
+					}
+				});
+			return;
+		}
+
+		if (global.__anexStartupTarget) {
+			this.hideAutosaveRestorePrompt();
 			return;
 		}
 
@@ -688,6 +713,14 @@
 		autoToast.id = 'anex-autosave-toast';
 		document.body.appendChild(autoToast);
 		this.autoToastEl = autoToast;
+
+		if (this.graph && this.graph.getModel) {
+			this.graph.getModel().addListener(global.mxEvent.CHANGE, function() {
+				if (self.autoToastEl && self.autoToastEl.style.display === 'flex' && self.getAllCells().length > 0) {
+					self.hideAutosaveRestorePrompt();
+				}
+			});
+		}
 
 		// Dock Listeners
 		document.getElementById('anex-flow-toggle').onclick = function() {
@@ -829,16 +862,23 @@
 		this.syncPositions();
 	};
 
+	AnexStudioController.prototype.hideAutosaveRestorePrompt = function() {
+		if (this.autoToastEl) {
+			this.autoToastEl.style.display = 'none';
+		}
+	};
+
 	AnexStudioController.prototype.showAutosaveRestorePrompt = function(saved) {
 		var self = this;
+		if (!this.autoToastEl || this.getAllCells().length > 0) return;
 		this.autoToastEl.innerHTML = '<span>Unsaved session found: <strong>' + escapeHtml(saved.title) + '</strong> (' + saved.count + ' items)</span>';
 		this.autoToastEl.appendChild(makeMiniBtn('Restore', function() {
 			self.loadXmlString(saved.xml);
-			self.autoToastEl.style.display = 'none';
+			self.hideAutosaveRestorePrompt();
 			self.showToast('Session restored');
 		}));
 		this.autoToastEl.appendChild(makeMiniBtn('Dismiss', function() {
-			self.autoToastEl.style.display = 'none';
+			self.hideAutosaveRestorePrompt();
 		}));
 		this.autoToastEl.style.display = 'flex';
 	};

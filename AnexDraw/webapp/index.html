@@ -97,6 +97,29 @@
 		.anex-splash-bar i { display: block; width: 40%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #38BDF8, #0284C7); animation: anexBar 1.3s ease-in-out infinite; }
 		#geInfo:has(#geStatus:not(:empty)) .anex-splash *, #geInfo:has(#geStatus:not(:empty)) .anex-splash::before { animation: none; }
 		@media (prefers-reduced-motion: reduce), (scripting: none) { .anex-splash *, .anex-splash::before, .anex-splash-brand, .anex-splash-bar i { animation: none !important; } }
+		html.anex-startup-target #anex-start-center,
+		html.anex-startup-target #anex-autosave-toast {
+			display: none !important;
+			visibility: hidden !important;
+			opacity: 0 !important;
+			pointer-events: none !important;
+		}
+		#anex-boot-cover {
+			position: fixed;
+			inset: 0;
+			z-index: 99999;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 22px;
+			background: radial-gradient(ellipse at 50% 40%, #F0F9FF 0%, #E0F2FE 45%, #F8FAFC 100%);
+			transition: opacity 0.22s ease;
+		}
+		#anex-boot-cover.is-done {
+			opacity: 0;
+			pointer-events: none;
+		}
 		@keyframes anexSpin { to { transform: rotate(360deg); } }
 		@keyframes anexGlow { 0%, 100% { transform: scale(.9); opacity: .6; } 50% { transform: scale(1.15); opacity: 1; } }
 		@keyframes anexFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
@@ -226,6 +249,54 @@
 		</p>
 	</noscript>
 </div>
+<script>
+(function() {
+	var coverTimer = null;
+	window.__anexClearStartupTarget = function() {
+		window.__anexStartupTarget = null;
+		if (document.documentElement) {
+			document.documentElement.classList.remove('anex-startup-target');
+		}
+	};
+	window.__anexDismissBootCover = function() {
+		if (coverTimer) {
+			clearTimeout(coverTimer);
+			coverTimer = null;
+		}
+		var cover = document.getElementById('anex-boot-cover');
+		if (!cover) return;
+		cover.classList.add('is-done');
+		setTimeout(function() {
+			if (cover && cover.parentNode) cover.parentNode.removeChild(cover);
+		}, 260);
+	};
+	try {
+		var sp = new URLSearchParams(window.location.search);
+		var bp = (sp.get('blueprint') || '').trim();
+		var dg = (sp.get('diagram') || '').trim();
+		var url = (sp.get('url') || '').trim();
+		var hasHash = Boolean(window.location.hash && window.location.hash.length > 1);
+		if (bp || dg || url || hasHash) {
+			window.__anexStartupTarget = { blueprint: bp, diagram: dg, url: url, hasHash: hasHash };
+			if (document.documentElement) {
+				document.documentElement.classList.add('anex-startup-target');
+			}
+			var splash = document.getElementById('geInfo');
+			if (splash && splash.parentNode) {
+				var cover = splash.cloneNode(true);
+				cover.id = 'anex-boot-cover';
+				cover.setAttribute('aria-hidden', 'true');
+				var status = cover.querySelector('#geStatus');
+				if (status) status.parentNode.removeChild(status);
+				var ns = cover.querySelector('noscript');
+				if (ns) ns.parentNode.removeChild(ns);
+				splash.parentNode.insertBefore(cover, splash.nextSibling);
+				coverTimer = setTimeout(window.__anexDismissBootCover, 4500);
+			}
+		}
+	} catch (e) {}
+})();
+</script>
 <script>
 window.urlParams = window.urlParams || {};
 window.urlParams['page'] = '0';
@@ -881,8 +952,16 @@ document.addEventListener('click', function(e) {
 				if (item.kind === 'blueprint' && activeUi.editor && typeof activeUi.editor.setFilename === 'function') {
 					activeUi.editor.setFilename(item.label + '.anexdraw');
 				}
+				if (typeof window.__anexDismissBootCover === 'function') {
+					window.requestAnimationFrame(function() {
+						window.__anexDismissBootCover();
+					});
+				}
 			})
-			.catch(function(err) { console.error('Failed to load template:', err); });
+			.catch(function(err) {
+				console.error('Failed to load template:', err);
+				if (typeof window.__anexDismissBootCover === 'function') window.__anexDismissBootCover();
+			});
 	};
 
 	// Ask to save the current diagram before a template replaces it (AnexDraw document guard).
