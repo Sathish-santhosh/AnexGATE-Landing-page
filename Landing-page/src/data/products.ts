@@ -70,7 +70,7 @@ export const PRODUCTS: ProductItem[] = [
     ],
     relatedSolutions: ['unified-threat-management', 'secure-branch-connectivity', 'data-loss-prevention'],
     specsNote:
-      'The Model Spec Matrix above is transcribed from the official AG-series and AWP datasheets (v1.0_12-2025): 1.8 – 170.1 Gbps firewall throughput, 1.5M – 50M concurrent sessions, up to 20,000 IPsec site-to-site peers, and 1U / 2U form factors. Throughput figures are measured under controlled lab test conditions, so confirm final sizing against the PDF datasheet (click any model under Verified Models & Editions). Hardware compliance: FCC Class B, CE Emission, UL/cUL and RoHS. Product compliance: TEC (MTCTE-ER) UTM variant, with Common Criteria in progress.',
+      'Download the official AG-series and AWP PDF datasheets (v1.0_12-2025) for full hardware specifications, throughput figures, and sizing details. Hardware compliance: FCC Class B, CE Emission, UL/cUL and RoHS. Product compliance: TEC (MTCTE-ER) UTM variant, with Common Criteria in progress.',
     image: '/products/usg-series-stack.jpg',
     gallery: [
       {
@@ -125,7 +125,7 @@ export const PRODUCTS: ProductItem[] = [
     ],
     relatedSolutions: ['sd-wan', 'secure-branch-connectivity', 'zero-touch-deployment'],
     specsNote:
-      'Official PDF datasheets are available above and in the Model Spec Matrix for all 9 ACE router models (Classic Plus, Classic Plus Gigabit, Classic Pro, Classic Pro Gigabit, Classic Pro (OD), Advanced, Advanced Pro, Advanced Pro Gigabit, Advanced Pro-Q) as well as the AWP edition (v1.0_12-2025: 1.8 Gbps firewall, 1.5M concurrent sessions, 4 × 1GbE). Specifications cover WAN/LAN port speed (10/100 vs. Gigabit), 0–4 SIM slots (Active/Passive, Active/Active, and Quad-SIM All Active), Wi-Fi radio arrays, and SSL/IPsec/GRE tunnel limits.',
+      'Official PDF datasheets are available for all 9 ACE router models (Classic Plus, Classic Plus Gigabit, Classic Pro, Classic Pro Gigabit, Classic Pro (OD), Advanced, Advanced Pro, Advanced Pro Gigabit, Advanced Pro-Q) as well as the AWP edition (v1.0_12-2025). Download the relevant datasheet for full port, SIM, Wi-Fi, and tunnel specifications.',
     image: '/products/ace-sdwan-6ant.jpg',
     gallery: [
       {
