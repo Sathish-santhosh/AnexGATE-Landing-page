@@ -13,48 +13,11 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO, WEBSITE_LINKS } from '@/data/ecosystem';
 
-/** Matches Website CallToAction timing: auto-open once after 20s idle without mouse/key/scroll/touch. */
-const FIRST_IDLE_SECONDS = 20;
-const ACTIVITY_EVENTS = ['mousemove', 'keydown', 'scroll', 'touchstart'] as const;
-
+/** Floating Contact Us widget — opens only on explicit user click (no idle auto-open). */
 export default function FloatingContactUs() {
   const [open, setOpen] = useState(false);
 
   const closePopup = useCallback(() => setOpen(false), []);
-
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let triggered = false;
-    let lastActivity = Date.now();
-
-    const cleanup = () => {
-      clearTimeout(timer);
-      ACTIVITY_EVENTS.forEach((ev) => window.removeEventListener(ev, resetTimer));
-    };
-
-    function schedule() {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        if (triggered) return;
-        if ((Date.now() - lastActivity) / 1000 < FIRST_IDLE_SECONDS - 0.1) {
-          schedule();
-          return;
-        }
-        triggered = true;
-        setOpen(true);
-        cleanup();
-      }, FIRST_IDLE_SECONDS * 1000);
-    }
-
-    function resetTimer() {
-      lastActivity = Date.now();
-      if (!triggered) schedule();
-    }
-
-    ACTIVITY_EVENTS.forEach((ev) => window.addEventListener(ev, resetTimer, { passive: true }));
-    schedule();
-    return cleanup;
-  }, []);
 
   useEffect(() => {
     if (!open) return;

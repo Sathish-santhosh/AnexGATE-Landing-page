@@ -3,6 +3,7 @@ import { promises as fs } from 'fs';
 import os from 'os';
 import path from 'path';
 import { findDatasheetByFileName, getDatasheetUrl } from '@/data/datasheets';
+import { sendDatasheetLeadAdminEmail } from '@/lib/email';
 
 interface LeadPayload {
   name?: unknown;
@@ -85,6 +86,16 @@ export async function POST(request: Request) {
 
   console.info('[Datasheet Lead]', JSON.stringify(record));
   await persistLeadRecord(`${JSON.stringify(record)}\n`);
+
+  // Notify admin via Brevo with the submitted customer details (non-blocking if mail fails or is unconfigured)
+  try {
+    await sendDatasheetLeadAdminEmail({
+      ...record,
+      seriesLabel: entry.seriesLabel,
+    });
+  } catch (err) {
+    console.error('[Datasheet Lead] Admin email error:', err instanceof Error ? err.message : err);
+  }
 
   return NextResponse.json({
     ok: true,

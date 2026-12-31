@@ -1,11 +1,13 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { persistJsonlRecord } from '@/app/api/health/route';
+import { sendContactEnquiryAdminEmail } from '@/lib/email';
 
 interface ContactPayload {
   name?: unknown;
   email?: unknown;
   organization?: unknown;
+  countryCode?: unknown;
   phone?: unknown;
   interest?: unknown;
   message?: unknown;
@@ -28,7 +30,13 @@ export async function POST(request: Request) {
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
   const organization = typeof body.organization === 'string' ? body.organization.trim() : '';
-  const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
+  const countryCode = typeof body.countryCode === 'string' ? body.countryCode.trim() : '+91';
+  const rawPhone = typeof body.phone === 'string' ? body.phone.trim() : '';
+  const phone = rawPhone
+    ? rawPhone.startsWith('+')
+      ? rawPhone
+      : `${countryCode} ${rawPhone}`.trim()
+    : '';
   const interest = typeof body.interest === 'string' ? body.interest.trim() : '';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
 
@@ -55,6 +63,7 @@ export async function POST(request: Request) {
     name,
     email,
     organization,
+    countryCode,
     phone,
     interest,
     message,
@@ -62,6 +71,13 @@ export async function POST(request: Request) {
 
   console.info('[Contact Enquiry]', JSON.stringify(record));
   await persistJsonlRecord('contact-enquiries.jsonl', `${JSON.stringify(record)}\n`);
+
+  // Notify admin via Brevo with the submitted Collaborate With Us details (non-blocking if mail fails or is unconfigured)
+  try {
+    await sendContactEnquiryAdminEmail(record);
+  } catch (err) {
+    console.error('[Contact Enquiry] Admin email error:', err instanceof Error ? err.message : err);
+  }
 
   return NextResponse.json(
     {
