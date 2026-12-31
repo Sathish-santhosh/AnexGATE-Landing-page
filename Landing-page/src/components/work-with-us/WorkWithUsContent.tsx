@@ -1,9 +1,29 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Mail, Phone, MapPin, ShieldCheck, CheckCircle2, Send, Copy, Loader2 } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  ShieldCheck,
+  Send,
+  Loader2,
+  ChevronDown,
+  Search,
+  Check,
+} from 'lucide-react';
 import { COMPANY_INFO, OFFICE_LOCATIONS } from '@/data/ecosystem';
+import {
+  COUNTRY_DIAL_CODES,
+  CountryDialCode,
+  DEFAULT_COUNTRY_ISO,
+} from '@/data/countryCodes';
 import { api, ApiFailure } from '@/lib/api';
+
+const DEFAULT_COUNTRY =
+  COUNTRY_DIAL_CODES.find((c) => c.iso === DEFAULT_COUNTRY_ISO) || COUNTRY_DIAL_CODES[0];
+const DEFAULT_INTEREST = 'Unified Security Gateway (USG / AG Series)';
+const SUCCESS_DISPLAY_MS = 2200;
 
 interface ContactApiResponse {
   ok: boolean;
@@ -15,20 +35,78 @@ export default function WorkWithUsContent() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [organization, setOrganization] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState<CountryDialCode>(DEFAULT_COUNTRY);
+  const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
+  const [countrySearch, setCountrySearch] = useState('');
   const [phone, setPhone] = useState('');
-  const [interest, setInterest] = useState('Unified Security Gateway (USG / AG Series)');
+  const [interest, setInterest] = useState(DEFAULT_INTEREST);
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submissionNote, setSubmissionNote] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
 
-  const mailtoSubject = encodeURIComponent(`[AnexGATE Collaboration] ${interest} — ${organization || name}`);
-  const mailtoBody = encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\nOrganization: ${organization}\nPhone: ${phone || 'Not provided'}\nFocus Area: ${interest}\n\nDetails:\n${message}`
-  );
-  const mailtoHref = `mailto:${COMPANY_INFO.salesEmail}?subject=${mailtoSubject}&body=${mailtoBody}`;
+  const countryWrapperRef = useRef<HTMLDivElement | null>(null);
+  const countrySearchRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!submitted) return;
+    const timer = window.setTimeout(() => {
+      setSubmitted(false);
+    }, SUCCESS_DISPLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [submitted]);
+
+  useEffect(() => {
+    if (!countryDropdownOpen) return;
+    const onPointerDown = (evt: MouseEvent) => {
+      if (countryWrapperRef.current && !countryWrapperRef.current.contains(evt.target as Node)) {
+        setCountryDropdownOpen(false);
+      }
+    };
+    const onKeyDown = (evt: KeyboardEvent) => {
+      if (evt.key === 'Escape') setCountryDropdownOpen(false);
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    const focusTimer = window.setTimeout(() => countrySearchRef.current?.focus(), 0);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [countryDropdownOpen]);
+
+  const filteredCountries = useMemo(() => {
+    const q = countrySearch.trim().toLowerCase();
+    if (!q) return COUNTRY_DIAL_CODES;
+    return COUNTRY_DIAL_CODES.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.iso.toLowerCase().includes(q) ||
+        c.dialCode.toLowerCase().includes(q) ||
+        c.dialCode.replace(/\D/g, '').includes(q.replace(/\D/g, '') || '__no_digits__')
+    );
+  }, [countrySearch]);
+
+  const cleanLocalPhone = phone.trim();
+  const formattedPhone = cleanLocalPhone
+    ? cleanLocalPhone.startsWith('+')
+      ? cleanLocalPhone
+      : `${selectedCountry.dialCode} ${cleanLocalPhone}`
+    : '';
+
+  const resetForm = () => {
+    setName('');
+    setEmail('');
+    setOrganization('');
+    setSelectedCountry(DEFAULT_COUNTRY);
+    setCountryDropdownOpen(false);
+    setCountrySearch('');
+    setPhone('');
+    setInterest(DEFAULT_INTEREST);
+    setMessage('');
+    setSubmitError(null);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,15 +114,16 @@ export default function WorkWithUsContent() {
     setSubmitError(null);
     setSubmitting(true);
     try {
-      const res = await api.post<ContactApiResponse>('/api/contact', {
+      await api.post<ContactApiResponse>('/api/contact', {
         name,
         email,
         organization,
-        phone,
+        countryCode: selectedCountry.dialCode,
+        phone: formattedPhone,
         interest,
         message,
       });
-      setSubmissionNote(res.message);
+      resetForm();
       setSubmitted(true);
     } catch (err) {
       const msg =
@@ -52,16 +131,6 @@ export default function WorkWithUsContent() {
       setSubmitError(msg);
     } finally {
       setSubmitting(false);
-    }
-  };
-
-  const handleCopySummary = () => {
-    const summaryText = `Name: ${name}\nEmail: ${email}\nOrganization: ${organization}\nPhone: ${phone || '-'}\nFocus: ${interest}\nDetails: ${message}`;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(summaryText).then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2500);
-      });
     }
   };
 
@@ -84,49 +153,76 @@ export default function WorkWithUsContent() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Interactive Collaboration Brief Composer */}
           <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl cyber-card">
-            <h2 className="text-xl font-bold text-slate-900 mb-2">Start Your Conversation</h2>
-            <p className="text-xs text-slate-500 mb-6">
-              Outline your environment below to compose a structured brief for our pre-sales architects.
-            </p>
-
             {submitted ? (
-              <div className="p-6 rounded-xl bg-emerald-50/80 border border-emerald-300 space-y-4">
-                <div className="flex items-center gap-2.5 text-[#059669] font-bold text-base">
-                  <CheckCircle2 className="w-5 h-5" />
-                  <span>Enquiry Submitted</span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  {submissionNote ||
-                    `Thank you for contacting us. Your enquiry has been recorded via /api/contact for ${COMPANY_INFO.salesEmail}.`}
-                </p>
-
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <a
-                    href={mailtoHref}
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] hover:brightness-110 text-white font-bold text-xs inline-flex items-center gap-2 transition-all glossy-btn-primary"
+              <div
+                role="status"
+                aria-live="polite"
+                aria-label="Enquiry submitted"
+                className="min-h-[380px] flex flex-col items-center justify-center py-10"
+              >
+                <style>{`
+                  @keyframes anexTickCircle {
+                    from { stroke-dashoffset: 166; }
+                    to { stroke-dashoffset: 0; }
+                  }
+                  @keyframes anexTickCheck {
+                    from { stroke-dashoffset: 48; }
+                    to { stroke-dashoffset: 0; }
+                  }
+                  @keyframes anexTickPop {
+                    0% { transform: scale(0.75); opacity: 0; }
+                    60% { transform: scale(1.06); opacity: 1; }
+                    100% { transform: scale(1); opacity: 1; }
+                  }
+                  @keyframes anexTickRing {
+                    0% { transform: scale(0.85); opacity: 0.55; }
+                    100% { transform: scale(1.45); opacity: 0; }
+                  }
+                `}</style>
+                <div className="relative flex items-center justify-center w-24 h-24">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full bg-emerald-400/35"
+                    style={{ animation: 'anexTickRing 0.9s ease-out forwards' }}
+                  />
+                  <svg
+                    viewBox="0 0 64 64"
+                    className="relative w-24 h-24 drop-shadow-[0_10px_24px_rgba(5,150,105,0.28)]"
+                    style={{ animation: 'anexTickPop 0.45s cubic-bezier(0.22,1,0.36,1) forwards' }}
                   >
-                    <Mail className="w-4 h-4" />
-                    <span>Send via Email ({COMPANY_INFO.salesEmail})</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopySummary}
-                    className="px-4 py-2.5 rounded-xl glossy-pill text-xs font-semibold text-slate-800 inline-flex items-center gap-2 hover:border-[#1D4ED8]/50"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>{copied ? 'Copied Brief!' : 'Copy Brief Text'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="px-4 py-2.5 rounded-xl bg-white/60 border border-slate-200 text-xs text-slate-600 hover:text-slate-900"
-                  >
-                    Revise Details
-                  </button>
+                    <circle
+                      cx="32"
+                      cy="32"
+                      r="26"
+                      fill="#ECFDF5"
+                      stroke="#059669"
+                      strokeWidth="3.5"
+                      strokeDasharray="166"
+                      strokeDashoffset="166"
+                      strokeLinecap="round"
+                      style={{ animation: 'anexTickCircle 0.55s ease-out forwards' }}
+                    />
+                    <path
+                      d="M21 33.5 L28.5 41 L44 24.5"
+                      fill="none"
+                      stroke="#059669"
+                      strokeWidth="4.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeDasharray="48"
+                      strokeDashoffset="48"
+                      style={{ animation: 'anexTickCheck 0.4s 0.35s ease-out forwards' }}
+                    />
+                  </svg>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <>
+                <h2 className="text-xl font-bold text-slate-900 mb-2">Start Your Conversation</h2>
+                <p className="text-xs text-slate-500 mb-6">
+                  Outline your environment below to compose a structured brief for our pre-sales architects.
+                </p>
+                <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="enquiry-name" className="block text-xs font-semibold text-slate-700 mb-1.5">
@@ -177,14 +273,87 @@ export default function WorkWithUsContent() {
                     <label htmlFor="enquiry-phone" className="block text-xs font-semibold text-slate-700 mb-1.5">
                       Phone Number
                     </label>
-                    <input
-                      id="enquiry-phone"
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+91 9XXXX XXXXX"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-white/90 border border-slate-300/80 text-slate-900 placeholder:text-slate-400 shadow-inner focus:border-[#1D4ED8]"
-                    />
+                    <div className="flex items-stretch gap-2">
+                      <div ref={countryWrapperRef} className="relative shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCountryDropdownOpen((prev) => !prev);
+                            setCountrySearch('');
+                          }}
+                          aria-haspopup="listbox"
+                          aria-expanded={countryDropdownOpen}
+                          aria-label="Select country code"
+                          className="h-full px-2.5 py-2.5 rounded-xl bg-white/90 border border-slate-300/80 hover:border-[#1D4ED8]/60 text-xs sm:text-sm font-semibold text-slate-800 shadow-inner inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                        >
+                          <span className="font-mono text-[11px] text-slate-500">{selectedCountry.iso}</span>
+                          <span>{selectedCountry.dialCode}</span>
+                          <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                        </button>
+
+                        {countryDropdownOpen && (
+                          <div
+                            role="listbox"
+                            aria-label="Country dial codes"
+                            className="absolute left-0 top-full mt-1.5 z-40 w-64 rounded-xl bg-white border border-slate-200 shadow-xl overflow-hidden"
+                          >
+                            <div className="p-2 border-b border-slate-100 relative">
+                              <Search className="w-3.5 h-3.5 text-slate-400 pointer-events-none absolute left-4 top-1/2 -translate-y-1/2" />
+                              <input
+                                ref={countrySearchRef}
+                                type="text"
+                                value={countrySearch}
+                                onChange={(e) => setCountrySearch(e.target.value)}
+                                placeholder="Search country or code..."
+                                className="w-full pl-7 pr-2.5 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-[#1D4ED8]"
+                              />
+                            </div>
+                            <div className="max-h-52 overflow-y-auto divide-y divide-slate-50">
+                              {filteredCountries.length === 0 ? (
+                                <p className="px-3 py-3 text-xs text-slate-400 text-center">No country found</p>
+                              ) : (
+                                filteredCountries.map((country) => {
+                                  const active = country.iso === selectedCountry.iso;
+                                  return (
+                                    <button
+                                      key={`${country.iso}-${country.dialCode}`}
+                                      type="button"
+                                      role="option"
+                                      aria-selected={active}
+                                      onClick={() => {
+                                        setSelectedCountry(country);
+                                        setCountryDropdownOpen(false);
+                                        setCountrySearch('');
+                                      }}
+                                      className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 hover:bg-sky-50 cursor-pointer ${
+                                        active ? 'bg-sky-50/80 text-[#1E3A8A] font-semibold' : 'text-slate-700'
+                                      }`}
+                                    >
+                                      <span className="truncate">
+                                        {country.name} <span className="text-slate-400">({country.iso})</span>
+                                      </span>
+                                      <span className="inline-flex items-center gap-1 font-mono font-semibold shrink-0">
+                                        <span>{country.dialCode}</span>
+                                        {active && <Check className="w-3.5 h-3.5 text-[#1D4ED8]" />}
+                                      </span>
+                                    </button>
+                                  );
+                                })
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      <input
+                        id="enquiry-phone"
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="9XXXX XXXXX"
+                        className="flex-1 min-w-0 px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-white/90 border border-slate-300/80 text-slate-900 placeholder:text-slate-400 shadow-inner focus:border-[#1D4ED8]"
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -237,6 +406,7 @@ export default function WorkWithUsContent() {
                   <span>{submitting ? 'Submitting Enquiry…' : 'Send Your Enquiry'}</span>
                 </button>
               </form>
+              </>
             )}
           </div>
 

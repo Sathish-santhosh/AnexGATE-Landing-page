@@ -44,7 +44,7 @@ async function bootstrap() {
     })
   );
 
-  const port = Number(process.env.PORT) || 4000;
+  const port = Number(process.env.PORT) || 3006;
   await app.listen(port);
   console.log(`AnexDRAW server listening on http://localhost:${port}`);
   console.log(`Swagger UI available at http://localhost:${port}/docs`);

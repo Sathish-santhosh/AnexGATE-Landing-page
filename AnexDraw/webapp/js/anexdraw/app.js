@@ -46,7 +46,47 @@
 			events.on('layout:change', () => this.syncFloatingWidgets());
 			events.emit('app:ready', this);
 
+			const requestedBlueprint = this.getRequestedBlueprintId();
+
+			if (requestedBlueprint) {
+				if (this.startCenter) {
+					this.startCenter.dismiss();
+				}
+
+				global.setTimeout(() => this.openBlueprintFromUrl(requestedBlueprint), 150);
+			}
+
 			return this;
+		}
+
+		getRequestedBlueprintId() {
+			try {
+				const id = new global.URLSearchParams(global.location.search).get('blueprint');
+
+				return id && AnexDraw.blueprints.get(id) ? id : null;
+			} catch (err) {
+				return null;
+			}
+		}
+
+		openBlueprintFromUrl(id) {
+			if (!id || !AnexDraw.blueprints.get(id)) {
+				return;
+			}
+
+			if (this.startCenter && !this.startCenter.isCanvasEmpty()) {
+				return;
+			}
+
+			if (this.startCenter) {
+				this.startCenter.dismiss();
+			}
+
+			if (this.guard && typeof this.guard.beginLoad === 'function') {
+				this.guard.beginLoad(4000);
+			}
+
+			this.loadBlueprint(id);
 		}
 
 		workspace() {

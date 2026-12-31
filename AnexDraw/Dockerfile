@@ -17,7 +17,7 @@ FROM node:20-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV PORT=4000
+ENV PORT=3006
 ENV WEBAPP_DIR=./webapp
 ENV DIAGRAMS_DATA_DIR=/app/data/diagrams
 
@@ -30,9 +30,9 @@ COPY --from=builder --chown=node:node /app/webapp ./webapp
 
 USER node
 
-EXPOSE 4000
+EXPOSE 3006
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:4000/docs-json').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+  CMD node -e "fetch('http://127.0.0.1:3006/docs-json').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
 
 CMD ["node", "dist/main.js"]

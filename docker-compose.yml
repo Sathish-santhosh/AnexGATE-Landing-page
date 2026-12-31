@@ -14,6 +14,11 @@ services:
       NODE_ENV: production
       PORT: "3000"
       NEXT_TELEMETRY_DISABLED: "1"
+      BREVO_API_KEY: "${BREVO_API_KEY:-}"
+      EMAIL_SENDER_NAME: "${EMAIL_SENDER_NAME:-AnexGATE}"
+      EMAIL_SENDER_EMAIL: "${EMAIL_SENDER_EMAIL:-}"
+      DATASHEET_ADMIN_EMAIL: "${DATASHEET_ADMIN_EMAIL:-}"
+      DATASHEET_ADMIN_NAME: "${DATASHEET_ADMIN_NAME:-AnexGATE Admin}"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 30s
@@ -31,17 +36,17 @@ services:
     container_name: anexdraw-server
     restart: unless-stopped
     ports:
-      - "${ANEXDRAW_PORT:-3006}:4000"
+      - "${ANEXDRAW_PORT:-3006}:3006"
     environment:
       NODE_ENV: production
-      PORT: "4000"
+      PORT: "3006"
       WEBAPP_DIR: ./webapp
       DIAGRAMS_DATA_DIR: /app/data/diagrams
       ENABLE_DRAWIO_PROXY: "1"
     volumes:
       - anexdraw_data:/app/data
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/docs-json').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3006/docs-json').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 30s
       timeout: 5s
       retries: 3
