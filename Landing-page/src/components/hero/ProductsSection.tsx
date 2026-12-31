@@ -223,7 +223,11 @@ export default function ProductsSection() {
                       <div className="space-y-2">
                         {productDatasheets.length > 0 && (
                           <Link
-                            href={`/products/${prod.slug}#${getDatasheetAnchor(prod.slug)}`}
+                            href={
+                              getDatasheetAnchor(prod.slug) === 'product-resources'
+                                ? `/products/${prod.slug}#product-resources`
+                                : `/products/${prod.slug}`
+                            }
                             className="w-full py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#059669] text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
                           >
                             <FileDown className="w-3.5 h-3.5" />

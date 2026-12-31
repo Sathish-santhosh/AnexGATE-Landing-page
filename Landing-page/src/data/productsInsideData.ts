@@ -184,8 +184,41 @@ export const PRODUCT_INSIDE_DATA: Record<string, ProductInsideContent> = {
       'The appliances are built compact, reliable, and energy-efficient (1U/2U rackmount), complete with redundant fans, dual/single power supplies on enterprise models, and integrated logs and graphical reports on every feature so UTM operates proactively rather than as a passive box.',
       'VPN-ready UTM gateways link any number of remote locations securely and provide native multi-OS dial-up VPN access with Two-Factor Authentication for roaming users.',
     ],
-    featureAccordionHeading: 'Features (Website & AG Datasheet Unified Matrix)',
+    featureAccordionHeading: 'Key Features & Capabilities',
     featureAccordionGroups: [
+      {
+        title: 'NETWORK SECURITY & DLP',
+        items: [
+          'Stateful Inspection Firewall with Zone-based Access Control Lists, DMZ & Access Scheduling',
+          'Application Visibility & Control (AVC) backed by an hourly-updated 2,000+ Applications & L7 Protocols engine',
+          'Intrusion Detection & Prevention System [IPS], Flooding detection & DDoS attack protection',
+          'Automatic P2P Detection & Filtering, Dynamic Protocol Detection & Reverse Shell Detection',
+          'Strict DHCP Control & Enforcement (prohibits unauthorized static IP usage) and fake service detection on ports',
+          'LAN User Isolation (Zero Trust) and Country-based GeoIP, MAC/Device, User, Subnet & Time-based security rules',
+          'Zero-Day / Gateway Anti-Virus: stream-based scanning with Dynamic Protocol Analysis, scanning HTTP(S), (S)FTP, (Secure)SMTP, (S)IMAP, POP3, plus Cloud/On-Prem Sandbox & AnexAI Malware Analysis Agent',
+          'AI-Assisted Data Leak Prevention (DLP): detects Aadhaar, PAN, Passport, IFSC, US SSN, Credit Cards (with validation), hardcoded IPv4 URLs, custom regex/keywords, OCR scanning & email header/attachment filtering via full TLS 1.3 interception and AnexAI DLP Agent',
+        ],
+      },
+      {
+        title: 'IDS / IPS',
+        items: [
+          'Run in Detection (Alert Only) or Prevention (Blocking) mode; 15,000 – 35,000 NGIPS signatures by model',
+          'Automatic Hourly Threat Intelligence & Signature Updates from AnexGate Cloud (2,00,000+ threats/hour)',
+          'Custom IoC definitions, IoC database search & attack packet capture (250 MB storage, up to 5 MB PCAP/trigger)',
+          'Deep scanning across HTTP, HTTPS, FTP, SFTP, POP3(S), IMAP(S) & SMTP(S) over TLS/SSL',
+        ],
+      },
+      {
+        title: 'WEB SECURITY',
+        items: [
+          'Explicit, Transparent and SSL/TLS Intercepting Proxy (HTTP, HTTPS, FTP, SFTP, IMAP, POP3, SMTP) with Web Cache',
+          'Inbuilt Web Category Database plus custom category upload, trusted URLs/wildcards & domain whitelists',
+          'Safe Search Enforcement (Google, YouTube, DuckDuckGo, Yandex, Facebook) & Private Browsing for management teams',
+          'Group, User, Time-based & Device-based (MAC/Linux) Web Access Policies with HSTS-aware proxy',
+          'Content filtering using Weighted Phrase, Keyword & File-Type inspection plus TLS 1.3 & L3–L7 DPI controls',
+          'Real-time Threat Intelligence integration from AnexGate Cloud',
+        ],
+      },
       {
         title: 'NETWORKING',
         items: [
@@ -205,27 +238,11 @@ export const PRODUCT_INSIDE_DATA: Record<string, ProductInsideContent> = {
         ],
       },
       {
-        title: 'NETWORK SECURITY & DLP',
+        title: 'ROUTING',
         items: [
-          'Stateful Inspection Firewall with Zone-based Access Control Lists, DMZ & Access Scheduling',
-          'Application Visibility & Control (AVC) backed by an hourly-updated 2,000+ Applications & L7 Protocols engine',
-          'Intrusion Detection & Prevention System [IPS], Flooding detection & DDoS attack protection',
-          'Automatic P2P Detection & Filtering, Dynamic Protocol Detection & Reverse Shell Detection',
-          'Strict DHCP Control & Enforcement (prohibits unauthorized static IP usage) and fake service detection on ports',
-          'LAN User Isolation (Zero Trust) and Country-based GeoIP, MAC/Device, User, Subnet & Time-based security rules',
-          'Zero-Day / Gateway Anti-Virus: stream-based scanning with Dynamic Protocol Analysis, scanning HTTP(S), (S)FTP, (Secure)SMTP, (S)IMAP, POP3, plus Cloud/On-Prem Sandbox & AnexAI Malware Analysis Agent',
-          'AI-Assisted Data Leak Prevention (DLP): detects Aadhaar, PAN, Passport, IFSC, US SSN, Credit Cards (with validation), hardcoded IPv4 URLs, custom regex/keywords, OCR scanning & email header/attachment filtering via full TLS 1.3 interception and AnexAI DLP Agent',
-        ],
-      },
-      {
-        title: 'WEB SECURITY',
-        items: [
-          'Explicit, Transparent and SSL/TLS Intercepting Proxy (HTTP, HTTPS, FTP, SFTP, IMAP, POP3, SMTP) with Web Cache',
-          'Inbuilt Web Category Database plus custom category upload, trusted URLs/wildcards & domain whitelists',
-          'Safe Search Enforcement (Google, YouTube, DuckDuckGo, Yandex, Facebook) & Private Browsing for management teams',
-          'Group, User, Time-based & Device-based (MAC/Linux) Web Access Policies with HSTS-aware proxy',
-          'Content filtering using Weighted Phrase, Keyword & File-Type inspection plus TLS 1.3 & L3–L7 DPI controls',
-          'Real-time Threat Intelligence integration from AnexGate Cloud',
+          'Static Routing & Floating Routes for dynamic WAN links',
+          'Priority-based, Policy-based & Application-aware Routing',
+          'Dynamic protocols: RIP v1/v2, OSPF, BGP with Prefix-List & Route-Map support',
         ],
       },
       {
@@ -262,22 +279,20 @@ export const PRODUCT_INSIDE_DATA: Record<string, ProductInsideContent> = {
         ],
       },
       {
+        title: 'QoS & BANDWIDTH MANAGEMENT',
+        items: [
+          'User, Group, Subnet, IP & Priority-based Quality of Service (QoS)',
+          'Application-based bandwidth allocation, guarantee reservation & custom application definitions',
+          'Dynamic sharing of leftover bandwidth across lower-priority traffic post reservation',
+        ],
+      },
+      {
         title: 'HIGH AVAILABILITY',
         items: [
           'Active-Active with Clustering & State Synchronization, Active-Active Hot Spare & Active-Passive Cold Spare',
           'Supports up to 32 devices in an HA cluster with VRRP failover & Preempt mode',
           'Heartbeat link failure detection, link & path health checks & Auto-Sync configurations',
           'Virtual MAC, Floating IP or Virtual IP clustering ensuring zero packet loss failover & recovery',
-        ],
-      },
-      {
-        title: 'LOGGING / MONITORING',
-        items: [
-          'Comprehensive local logging and on-appliance graphical reporting',
-          'Real-time traffic monitoring via Live Network Meter, real-time port status & top bandwidth-consuming users',
-          'Built-in Daily/Weekly/Monthly reports with scheduled automated email alerts to multiple addresses',
-          'Graphical Bandwidth Reports (Time, Date, Week, Month) exportable to PDF, Excel & HTML',
-          'Built-in diagnostic tools (nmap, ping, traceroute, speedtest), Syslog, SNMP monitoring & audit/activity logs',
         ],
       },
       {
@@ -291,28 +306,13 @@ export const PRODUCT_INSIDE_DATA: Record<string, ProductInsideContent> = {
         ],
       },
       {
-        title: 'ROUTING',
+        title: 'LOGGING / MONITORING',
         items: [
-          'Static Routing & Floating Routes for dynamic WAN links',
-          'Priority-based, Policy-based & Application-aware Routing',
-          'Dynamic protocols: RIP v1/v2, OSPF, BGP with Prefix-List & Route-Map support',
-        ],
-      },
-      {
-        title: 'IDS / IPS',
-        items: [
-          'Run in Detection (Alert Only) or Prevention (Blocking) mode; 15,000 – 35,000 NGIPS signatures by model',
-          'Automatic Hourly Threat Intelligence & Signature Updates from AnexGate Cloud (2,00,000+ threats/hour)',
-          'Custom IoC definitions, IoC database search & attack packet capture (250 MB storage, up to 5 MB PCAP/trigger)',
-          'Deep scanning across HTTP, HTTPS, FTP, SFTP, POP3(S), IMAP(S) & SMTP(S) over TLS/SSL',
-        ],
-      },
-      {
-        title: 'QoS & BANDWIDTH MANAGEMENT',
-        items: [
-          'User, Group, Subnet, IP & Priority-based Quality of Service (QoS)',
-          'Application-based bandwidth allocation, guarantee reservation & custom application definitions',
-          'Dynamic sharing of leftover bandwidth across lower-priority traffic post reservation',
+          'Comprehensive local logging and on-appliance graphical reporting',
+          'Real-time traffic monitoring via Live Network Meter, real-time port status & top bandwidth-consuming users',
+          'Built-in Daily/Weekly/Monthly reports with scheduled automated email alerts to multiple addresses',
+          'Graphical Bandwidth Reports (Time, Date, Week, Month) exportable to PDF, Excel & HTML',
+          'Built-in diagnostic tools (nmap, ping, traceroute, speedtest), Syslog, SNMP monitoring & audit/activity logs',
         ],
       },
       {

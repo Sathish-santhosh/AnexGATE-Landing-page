@@ -11,19 +11,16 @@ import {
 } from '@/data/datasheets';
 import { ANEXDRAW_URL } from '@/data/ecosystem';
 import {
-  ProductFeatureGroup,
   ProductInsideContent,
 } from '@/data/productsInsideData';
 import VerifiedModelsSection from '@/components/products/VerifiedModelsSection';
-import ModelSpecsMatrix from '@/components/products/ModelSpecsMatrix';
-import DatasheetNoticeBox from '@/components/products/DatasheetNoticeBox';
+import FeatureExplorer from '@/components/products/FeatureExplorer';
 import DatasheetDownloadModal from '@/components/products/DatasheetDownloadModal';
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  ChevronDown,
   Cpu,
   ExternalLink,
   FileDown,
@@ -56,7 +53,6 @@ export default function ProductInsideDetail({
 }: ProductInsideDetailProps) {
   const productDatasheets = getDatasheetsForProduct(product.slug);
   const [selectedDatasheet, setSelectedDatasheet] = useState<DatasheetEntry | null>(null);
-  const [expandAllFeatures, setExpandAllFeatures] = useState(false);
 
   const openModalByLabelOrFirst = (label?: string) => {
     if (label) {
@@ -72,7 +68,6 @@ export default function ProductInsideDetail({
   };
 
   const hasAccordion = Boolean(inside?.featureAccordionGroups?.length);
-  const isUsg = product.slug === 'usg';
 
   return (
     <>
@@ -205,72 +200,12 @@ export default function ProductInsideDetail({
           </div>
         ))}
 
-        {/* 12 Collapsible Feature Categories (USG Website + AG Datasheets reconciled without duplicates) */}
+        {/* Interactive Feature Explorer (USG grouped categories + live search + view all) */}
         {hasAccordion && inside?.featureAccordionGroups && (
-          <section className="mb-8 p-6 sm:p-8 rounded-2xl cyber-card">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-200/80">
-              <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E11D48]">
-                  Complete Feature Matrix
-                </span>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
-                  {inside.featureAccordionHeading || 'Features'}
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setExpandAllFeatures((prev) => !prev)}
-                className="self-start sm:self-auto px-3.5 py-2 rounded-xl glossy-pill text-xs font-mono font-bold text-[#1E3A8A] hover:border-[#1D4ED8]/60 cursor-pointer"
-              >
-                {expandAllFeatures ? 'Collapse All Categories' : 'Expand All 12 Categories'}
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
-              {inside.featureAccordionGroups.map((group: ProductFeatureGroup) => (
-                <details
-                  key={group.title}
-                  open={expandAllFeatures || group.title === 'NETWORKING'}
-                  className="group rounded-xl glossy-inset border border-slate-200/90 overflow-hidden"
-                >
-                  <summary className="list-none cursor-pointer px-4 py-3.5 flex items-center justify-between gap-2 bg-white/75 hover:bg-sky-50/70 transition-colors">
-                    <span className="text-xs sm:text-sm font-mono font-bold text-[#1E3A8A]">
-                      {group.title}
-                    </span>
-                    <ChevronDown className="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform shrink-0" />
-                  </summary>
-                  <div className="px-4 py-3.5 bg-white/95 border-t border-slate-200/80 space-y-3">
-                    {group.items && (
-                      <ul className="space-y-1.5">
-                        {group.items.map((item) => (
-                          <li key={item} className="flex items-start gap-2 text-xs text-slate-700 leading-relaxed">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#1D4ED8] shrink-0 mt-1.5" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {group.subGroups &&
-                      group.subGroups.map((sub) => (
-                        <div key={sub.title} className="pt-2 first:pt-0 border-t first:border-t-0 border-slate-100">
-                          <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#7C3AED] mb-1.5">
-                            {sub.title}
-                          </h3>
-                          <ul className="space-y-1.5">
-                            {sub.items.map((item) => (
-                              <li key={item} className="flex items-start gap-2 text-xs text-slate-700 leading-relaxed">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED] shrink-0 mt-1.5" />
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                  </div>
-                </details>
-              ))}
-            </div>
-          </section>
+          <FeatureExplorer
+            heading={inside.featureAccordionHeading}
+            groups={inside.featureAccordionGroups}
+          />
         )}
 
         {/* Visual Feature Pillars (ACE 6 Cards, VPN 4 Pillars, AnexSPOT Salient Features, Patrol 4 Blocks, AnexFUSE Apps) */}
@@ -631,13 +566,8 @@ export default function ProductInsideDetail({
           </div>
         )}
 
-        {/* Verified Models & Interactive Gated Datasheet Tags */}
-        <section className="mb-8 p-6 sm:p-8 rounded-2xl cyber-card">
-          <VerifiedModelsSection productSlug={product.slug} models={product.models} />
-        </section>
-
-        {/* Interactive Model Spec Matrix (USG, ACE & VPN Concentrators — without repeating USG 12 categories!) */}
-        <ModelSpecsMatrix productSlug={product.slug} hideCommonSpecs={isUsg} />
+        {/* Product Guides & Solution Briefs (rendered only for guide-backed products) */}
+        <VerifiedModelsSection productSlug={product.slug} />
 
         {/* Official Portals, App Downloads & Related Solutions */}
         {(inside?.externalLinks?.length || matchingSolutions.length > 0) && (
@@ -700,9 +630,6 @@ export default function ProductInsideDetail({
             )}
           </div>
         )}
-
-        {/* Datasheet Confirmation Box (uses gated DatasheetDownloadModal with all fields intact!) */}
-        <DatasheetNoticeBox productSlug={product.slug} specsNote={product.specsNote} />
 
         {/* Bottom CTAs */}
         <div className="flex flex-wrap items-center gap-4">
